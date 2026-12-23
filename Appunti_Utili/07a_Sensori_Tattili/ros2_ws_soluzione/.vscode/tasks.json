@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ROS2: build",
+      "type": "shell",
+      "command": "pixi run build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "ROS2: launch pipeline",
+      "type": "shell",
+      "command": "pixi run launch",
+      "problemMatcher": []
+    },
+    {
+      "label": "ROS2: launch (senza viewer)",
+      "type": "shell",
+      "command": "pixi run launch-noviewer",
+      "problemMatcher": []
+    }
+  ]
+}

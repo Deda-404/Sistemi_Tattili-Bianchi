@@ -1,0 +1,46 @@
+[workspace]
+name = "ros2_ws"
+channels = ["https://prefix.dev/conda-forge", "https://prefix.dev/robostack-humble"]
+platforms = ["win-64"]
+
+[dependencies]
+ros-humble-rclpy = "*"
+ros-humble-launch = "*"
+ros-humble-launch-ros = "*"
+colcon-common-extensions = "*"
+setuptools = "<80"
+opencv = "*"
+numpy = "*"
+compilers = "*"
+ros-humble-ros2cli = ">=0.18.20,<0.19"
+ros-humble-ros2launch = ">=0.19.14,<0.20"
+ros-humble-ros2pkg = ">=0.18.20,<0.19"
+ros-humble-ros2run = ">=0.18.20,<0.19"
+ros-humble-ros2topic = ">=0.18.20,<0.19"
+ros-humble-std-srvs = ">=4.9.2,<5"
+ros-humble-sensor-msgs = ">=4.9.2,<5"
+ros-humble-std-msgs = ">=4.9.2,<5"
+ros-humble-geometry-msgs = ">=4.9.2,<5"
+ros-humble-image-tools = "*"
+
+[tasks]
+build = "colcon build"
+
+[tasks.launch]
+description = "Lancia la pipeline TacTip. Opzionale: pixi run launch <percorso_video>"
+cmd = 'cmd /c "call install\local_setup.bat && ros2 launch tactip_processing tactip.launch.py video_path:={{ video }}"'
+args = [{ arg = "video", default = "data/video_prova.mp4" }]
+
+[tasks.launch-noviewer]
+description = "Come launch ma senza la finestra della camera"
+cmd = 'cmd /c "call install\local_setup.bat && ros2 launch tactip_processing tactip.launch.py viewer:=false video_path:={{ video }}"'
+args = [{ arg = "video", default = "data/video_prova.mp4" }]
+
+[tasks.topics]
+description = "Elenca i topic attivi (con la pipeline in esecuzione)"
+cmd = 'cmd /c "call install\local_setup.bat && ros2 topic list"'
+
+[tasks.launch-live]
+description = "Lancia la pipeline con il sensore reale. Opzionale: pixi run launch-live <indice_camera>"
+cmd = 'cmd /c "call install\local_setup.bat && ros2 launch tactip_processing live_tactip.launch.py device_id:={{ camera }}"'
+args = [{ arg = "camera", default = "2" }]
