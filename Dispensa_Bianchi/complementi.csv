@@ -1,0 +1,121 @@
+﻿percorso,pagine_PDF,blocco,rinvio,uso
+Appunti_Utili/03a_Derivation_of_compliance_matrix_Minimal_Realization_Notes.pdf,4,C,3.5,Mensola · pp. 1–4
+Appunti_Utili/03b_Least-Squares Regression_2026.pdf,22,"C, E","3.3, 5.4",Regressione · pp. 1–22
+Appunti_Utili/03c_Calibration_and_Intrinsic_Tactile_Sensing.pdf,4,"C, D","3, 4.7",Calibrazione e contatto · pp. 1–4
+Appunti_Utili/03d_Avvio_laboratori.pdf,2,appendice,10.1,Istruzioni · pp. 1–2
+Appunti_Utili/03e_Calibrazione/ati_driver/ati_driver.py,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03e_Calibrazione/data/dataset_pesi.csv,,D,4.7,Dati utilizzati per stima o validazione
+Appunti_Utili/03e_Calibrazione/data/dataset_pesi_valid.csv,,D,4.7,Dati utilizzati per stima o validazione
+Appunti_Utili/03e_Calibrazione/doc/ATI Snapshot.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03e_Calibrazione/doc/calib_setup.jpeg,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03e_Calibrazione/doc/config manual ip.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03e_Calibrazione/doc/open_web_interface.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03e_Calibrazione/doc/Set ip.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03e_Calibrazione/main.py,,D,4.7,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/03e_Calibrazione/main_completo.py,,D,4.7,Soluzione eseguita sui dati locali
+Appunti_Utili/03e_Calibrazione/README.md,,D,"4.7, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/03e_Calibrazione/README.pdf,2,D,"4.7, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/03f_ITS/doc/ahand_grasp_rendering.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/ATI Snapshot.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/config manual ip.png,,D,4.7,Materiale di supporto censito
+"Appunti_Utili/03f_ITS/doc/Contact Sensing from Force Measurments, 1993.pdf",44,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/fig1_cantilever.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/fig2_contact_centroid.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/fig4_notation.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/its_shells.jpeg,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/open_web_interface.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/real_grasp.jpeg,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/doc/Set ip.png,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/INSTALL.md,,D,"4.7, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/03f_ITS/INSTALL.pdf,4,D,"4.7, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/03f_ITS/its/__init__.py,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/its/its_solver.py,,D,4.7,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/03f_ITS/its/its_solver_completo.py,,D,4.7,Prova in copia isolata · 13 successi e 4 errori di interfaccia
+Appunti_Utili/03f_ITS/its/sensor.py,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/its/surface.py,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/its/types.py,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/its/visualizer.py,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/main.py,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/pyproject.toml,,D,4.7,Materiale di supporto censito
+Appunti_Utili/03f_ITS/README.md,,D,"4.7, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/03f_ITS/README.pdf,5,D,"4.7, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/03f_ITS/tests/test_its.py,,D,4.7,Prova in copia isolata · 13 successi e 4 errori di interfaccia
+Appunti_Utili/03f_ITS/tests/test_netft.py,,D,4.7,"Censito, prova di rete non eseguita"
+Appunti_Utili/04a_Optical_Flow/da-completare/draw_utils_student.py,,E,5.12,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/04a_Optical_Flow/da-completare/horn_schunck_student.py,,E,5.12,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/04a_Optical_Flow/da-completare/lucas_kanade_student.py,,E,5.12,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/04a_Optical_Flow/da-completare/main_student.py,,E,5.12,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/04a_Optical_Flow/draw_utils.py,,E,5.12,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/04a_Optical_Flow/horn_schunck.py,,E,5.12,Funzioni provate su dati sintetici
+Appunti_Utili/04a_Optical_Flow/lucas_kanade.py,,E,5.12,Funzioni provate su dati sintetici
+Appunti_Utili/04a_Optical_Flow/main.py,,E,5.12,Codice per il confronto fra esercizio e soluzione
+Appunti_Utili/04a_Optical_Flow/README.md,,E,"5.12, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/04a_Optical_Flow/slow_traffic_small.mp4,,E,5.12,"Censito, nessun intervallo video usato"
+Appunti_Utili/04a_Optical_Flow/tactip_pin_expansion.mp4,,E,5.12,"Censito, nessun intervallo video usato"
+Appunti_Utili/07a_Sensori_Tattili/README.md,,F,"6.10, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/07a_Sensori_Tattili/README.pdf,3,F,"6.10, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/tactip_2.webm,,F,6.10,"Censito, nessun intervallo video usato"
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/tactip_3.mp4,,F,6.10,"Censito, nessun intervallo video usato"
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/video_prova.mp4,,F,6.10,"Censito, nessun intervallo video usato"
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/pixi.lock,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/pixi.toml,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/launch/live_tactip.launch.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/launch/tactip.launch.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/package.xml,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/resource/tactip_processing,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/setup.cfg,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/setup.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/__init__.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/divergence.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/draw_utils.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/gaussian_kernel.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/horn_schunck.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/image_processing.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/image_viewer.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/lucas_kanade.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/utils.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/tactip_processing/video_manager.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/.gitignore,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/.vscode/extensions.json,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/.vscode/settings.json,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/.vscode/tasks.json,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/data/video_prova.mp4,,F,6.10,"Censito, nessun intervallo video usato"
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/pixi.lock,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/pixi.toml,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/README.md,,F,"6.10, 10.1",Guida di laboratorio o sua copia
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/launch/live_tactip.launch.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/launch/tactip.launch.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/package.xml,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/setup.cfg,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/setup.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/__init__.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/divergence.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/draw_utils.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/gaussian_kernel.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/horn_schunck.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/image_processing.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/image_viewer.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/lucas_kanade.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/utils.py,,F,6.10,Materiale di supporto censito
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_soluzione/src/tactip_processing/tactip_processing/video_manager.py,,F,6.10,Elaborazione delle immagini · sola analisi del codice
+Appunti_Utili/08a_Positive_Realness_Notes.pdf,6,G,"7.4, 7.8–7.9",Realtà positiva · pp. 1–6
+Appunti_Utili/README.md,,guida,1.1,Guida letta per orientamento
+Appunti_Approfondimento/03a_A Criterion for Optimal Design.pdf,25,C,3.2–3.5,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/03b_Bicchi_Intrinsic_Contact_Sensing.pdf,44,D,4.2–4.4,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04a-01_GelSight_pp001-007.pdf,7,E,5.1,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04a-02_GelSight_pp008-014.pdf,7,E,5.1,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04a-03_GelSight_pp015-021.pdf,7,E,5.1,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04b_A survey of optical flow techniques.pdf,12,E,5.2–5.4,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04c_Horn and Schunk 1981.pdf,19,E,5.3,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04d_Lucas_Kanade_1981.pdf,11,E,5.4,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04e_Controlling_Robot_Sliding_Relying_on_Tactile_Sensors_and_Computational_Models_of_Human_Touch.pdf,10,E,5.5–5.8,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/04f_Model-Based_Compliance_Discrimination_via_Soft_Tactile_Optical_Sensing_and_Optical_Flow_Computation_A_Biomimetic_Approach.pdf,8,E,5.5,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/05a_Enabling_Intrinsic_Tactile_Sensing_with_Soft_Optical_Tactile_Sensors.pdf,7,F,6.1–6.3,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/07a_transient_ionogels.pdf,16,F,6.9,Consultata p. 1 · composizione
+Appunti_Approfondimento/08a_Refs.docx,,G,7.9,"Elenco di riferimenti consultato, libro non esaminato"
+Appunti_Approfondimento/09a_Time-domain_passivity_control_of_haptic_interfaces.pdf,10,H,8.1–8.3,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/09b_Stable_teleoperation_with_time-domain_passivity_control.pdf,9,H,8.2–8.4,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/09c_Bilateral_Telemanipulation_With_Time_Delays_A_Two-Layer_Approach_Combining_Passivity_and_Transparency.pdf,16,H,8.4,Passaggio evidenziato a p. 3 (743)
+Appunti_Approfondimento/09d_Notes.docx,,H,8.4,Nota letta prima di 09c
+Appunti_Approfondimento/09e_Enhancing_the_Performance_of_Passive_Teleoperation_Systems_via_Cutaneous_Feedback.pdf,13,H,8.6,Censimento bibliografico · lettura facoltativa
+Appunti_Approfondimento/README.md,,guida,1.1,Guida letta per orientamento
