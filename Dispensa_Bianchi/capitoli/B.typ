@@ -548,22 +548,140 @@ Il vantaggio è che si regola il guadagno mediante $R_G$ lasciando invariati i r
 Resta il problema evidenziato a p. 130. Il segnale amplificato può contenere componenti ad alta frequenza che si ripiegheranno nella banda utile. Occorre tradurre banda da conservare, attenuazione richiesta e frequenza di campionamento in un passa-basso realizzabile.
 
 == Dalla specifica di Butterworth al circuito
-#fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 131-138 / loc. 14-21")
+#fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 131–138 / loc. 14–21")
 
-Un passa-basso deve lasciare la banda di misura e attenuare prima delle repliche. Per ordine $n$ e pulsazione di taglio $omega_f$ la risposta di Butterworth è massimamente piatta in banda passante.
-$ abs(F_a(j omega))=1/sqrt(1+(omega/omega_f)^(2n)), quad s_k=omega_f e^(j pi (n+1+2k)/(2n)). $ <butter>
-#nota("Modulo o modulo al quadrato?")[A p. 131 compare $abs(F_B(j omega))=1/(1+(omega/omega_f)^(2n))$. A p. 132 il membro destro corrisponde a $F_a(j omega) F_a(-j omega)$, cioè al modulo *quadrato* per coefficienti reali. Con $n=2$ la p. 134 esplicita la radice e il valore al taglio. In @butter si è seguito questo secondo significato per il modulo.]
-A taglio il modulo vale $1/sqrt(2)$. Il prodotto $F_a(s) F_a(-s)$ ha denominatore $1+(s/(j omega_f))^(2n)$. Imponendo la potenza uguale a $-1=e^(j pi(1+2k))$ si ottengono le $2n$ radici con $k=0,...,2n-1$. Si prendono quelle a parte reale negativa. Aumentare $n$ rende più ripida la transizione, con maggiore rotazione di fase e sovraelongazione nelle risposte illustrate a p. 133.
+=== Quale parte dello spettro va protetta?
 
-Per ritrovare i denominatori senza ricalcolare ogni radice, si usa la variabile normalizzata $s'=s/omega_f$ e si legge la riga dell’ordine scelto. La colonna $alpha_i$ moltiplica $(s')^i$.
-#ill("polinomi", 73%, [Coefficienti del denominatore di Butterworth dagli ordini 1 a 8 · 02-03, p. 131]) <fig-polinomi>
-Per esempio, per l’ordine quattro si ottiene $(s')^4+2.613(s')^3+3.414(s')^2+2.613s'+1$. Lo stesso polinomio, a meno degli arrotondamenti, si ottiene moltiplicando le due sezioni della catena di acquisizione. La p. 131 propone idealmente un taglio a metà fra banda utile e Nyquist. L’esempio di p. 157 richiede che sia compreso fra le due, senza imporre la media aritmetica.
+Il rumore di un sensore può modificare anche la forza effettivamente applicata. Nella @fig-rumore il processo produce $y(t)$ e il segnale di misura è $y_n (t)=y(t)+n(t)$. Il controllore reagisce allo scarto $r(t)-y_n (t)$. Anche quando $y(t)=r(t)$ rimane l'errore $-n(t)$. Se il controllore lo amplifica, il comando può far vibrare l'attuatore.
 
-Si osservino i due nodi del circuito. Il morsetto invertente è a massa virtuale e il condensatore di retroazione è $C_2$.
-#ill("butter", 62%, [Sezione attiva invertente · 02-03, p. 134]) <fig-butter>
-Al morsetto invertente $v_x/R+s C_2 V_o=0$. Al nodo $v_x$ le tre correnti resistive uscenti e quella capacitiva danno $(3+s R C_1)v_x=V_i+V_o$. Sostituendo e dividendo per il coefficiente quadratico,
-$ V_o/V_i=(-1)/(1+3s R C_2+s^2 R^2 C_1 C_2)=(-omega_f^2)/(s^2+2xi omega_f s+omega_f^2). $ <sezione>
-Scelto $omega_f=1/(R C)$ si impongono $C_1 C_2=C^2$ e $3 C_2=2xi C$. Quindi $C_1=3C/(2xi)$, $C_2=2xi C/3$, $Q=1/(2xi)$. Il numeratore positivo della funzione obiettivo a p. 134 descrive il passa-basso a guadagno statico unitario. Il circuito riportato ne inverte la polarità.  Per il secondo ordine Butterworth $xi=Q=1/sqrt(2) approx 0,7071$ e si trovano $2,121C$ e $0,4714C$.
+#ill("rumore", 82%, [Rumore additivo nella misura riportata in retroazione. Fonte 02-03, p. 131.]) <fig-rumore>
+
+*Ricostruzione per un anello lineare.* Indichiamo con $C(s)$ e $P(s)$ le funzioni di trasferimento di controllore e processo, con $s$ variabile di Laplace. Con condizioni iniziali nulle poniamo $L=C P$ e chiamiamo $R,Y,N$ le trasformate di riferimento, uscita e rumore. Sostituendo l'errore nel comando si ottiene $Y=L(R-Y-N)$. Portando $L Y$ a sinistra e dividendo per $1+L$ si ricava
+$ Y=L/(1+L) R-L/(1+L) N, quad Y_n=Y+N=L/(1+L) R+1/(1+L) N . $ <rumore-anello>
+Alle frequenze in cui $abs(L) >> 1$ e l'anello è stabile, il rumore può apparire piccolo nella misura restituita e tuttavia indurre nell'uscita reale una variazione prossima a $-N$. Aggiungere un filtro nel ramo di misura cambia anche la fase dell'anello. Per questo il progetto del filtro e la dinamica del controllo vanno considerati insieme.
+
+La @fig-alias mostra la seconda difficoltà. I triangoli sono centrati sui multipli di $omega_s$, come in @fig-repliche, ma ora si intersecano. La scala verticale $1/T$ è ancora quella del campionatore impulsivo. In prossimità delle intersezioni contributi di bande diverse finiscono sugli stessi dati.
+
+#ill("alias", 78%, [Sovrapposizione delle copie spettrali. Fonte 02-03, p. 131.]) <fig-alias>
+
+Un filtro antiripiegamento (_anti-aliasing_) deve attenuare le componenti pericolose prima del campionamento. Chiamiamo $omega_c$ l'estremo della banda utile, $omega_N$ la pulsazione di Nyquist e $omega_f$ la pulsazione di taglio del filtro. Il suggerimento di p. 131 di collocare il taglio a metà strada fra le prime due è un criterio preliminare. Fissare il taglio non determina ancora l'attenuazione alle frequenze indesiderate.
+
+=== Modulo e modulo al quadrato
+
+Il prototipo di Butterworth è un passa-basso tutto poli, con modulo unitario in continua. Poniamo $r=omega/omega_f$ e indichiamo con $n$ l'ordine intero positivo. Per un sistema a coefficienti reali il valore in $-j omega$ è il complesso coniugato del valore in $j omega$. Il prodotto dei due è dunque il quadrato del modulo.
+$ abs(F_a (j omega))^2=F_a (j omega) F_a (-j omega)=1/(1+r^(2n)), quad
+ abs(F_a (j omega))=1/sqrt(1+r^(2n)) . $ <butter>
+
+#nota("Verifica delle pp. 131, 132 e 134")[
+A p. 131 si legge $abs(F_B (j omega))=1/(1+(omega/omega_f)^(2n))$. Al taglio ciò darebbe un modulo di 1/2, ossia −6,02 dB. Il prodotto di p. 132 e il modulo esplicito di p. 134 per $n=2$ danno invece $1/sqrt(2)$, ossia −3,01 dB. Il membro destro di p. 131 è quello del *modulo quadrato*. Per il modulo si deve prendere la radice positiva.
+]
+
+Per $abs(r) << 1$, sviluppando $1/(1+r^(2n))$ il primo scostamento dall'unità è $-r^(2n)$. Tutte le derivate di ordine da 1 a $2n-1$ del modulo quadrato si annullano nell'origine. Questo è il significato della massima piattezza in continua. Per $r >> 1$ il modulo tende invece a $r^(-n)$. Su scala logaritmica la pendenza asintotica è di $-20n$ dB per decade. Raddoppiare l'ordine raddoppia la pendenza lontano dal taglio ma lascia invariato il guadagno al taglio.
+
+*Approfondimento progettuale.* Definiamo l'attenuazione positiva $A(omega)=-20 log_10 abs(F_a (j omega))=10 log_10 (1+r^(2n))$ in dB. Imporre una perdita massima $A_p>0$ alla pulsazione $omega_p$ e un'attenuazione minima $A_b>A_p$ alla pulsazione $omega_b>omega_p>0$ dà due vincoli. Eleviamo 10 alla potenza $A/10$ e sottraiamo 1,
+$ (omega_p/omega_f)^(2n) <= 10^(A_p/10)-1, quad
+ (omega_b/omega_f)^(2n) >= 10^(A_b/10)-1 . $ <vincoli-butter>
+Dividendo il secondo termine di sinistra per il primo otteniamo un limite inferiore per $(omega_b/omega_p)^(2n)$. Poiché il logaritmo del rapporto fra le pulsazioni è positivo possiamo isolare $n$ senza invertire il verso. Risolvendo poi i due vincoli per il taglio,
+$ n >= (ln ((10^(A_b/10)-1)/(10^(A_p/10)-1)))/(2 ln (omega_b/omega_p)), quad
+ omega_p/(10^(A_p/10)-1)^(1/(2n)) <= omega_f <= omega_b/(10^(A_b/10)-1)^(1/(2n)) . $ <ordine-butter>
+
+*Esempio costruito.* Richiediamo al massimo 1 dB di perdita a 50 Hz e almeno 40 dB di attenuazione a 200 Hz. I rapporti fra frequenze sono gli stessi che fra pulsazioni. Il limite è $n>="3,809"$, dunque l'ordine minimo è 4. Con questo ordine il taglio può andare da circa 59,2 Hz a 63,25 Hz. Scegliendo 60 Hz si ottengono circa 0,91 dB a 50 Hz e 41,83 dB a 200 Hz. L'esempio impone specifiche proprie, diverse da quelle della scheda di acquisizione che studieremo fra poco.
+
+=== Dal prodotto spettrale ai poli stabili
+
+Per ricavare il denominatore facciamo il passaggio inverso da $s=j omega$ a $omega=s/j$. Nel prodotto di @butter ciò dà la relazione di p. 132. I poli del prodotto si trovano imponendo nullo il denominatore,
+$ F_a (s) F_a (-s)=1/(1+(s/(j omega_f))^(2n)), quad
+ (s/(j omega_f))^(2n)=-1=e^(j(pi+2 k pi)) . $ <prodotto-butter>
+Le $2n$ radici distinte hanno modulo unitario nella variabile $s/(j omega_f)$ e argomento $(pi+2 k pi)/(2n)$. Moltiplicare per $j omega_f$ riporta il raggio a $omega_f$ e aggiunge $pi/2$ all'argomento. Otteniamo
+$ s_k=omega_f e^(j theta_k), quad theta_k=pi/2+((2k+1)pi)/(2n)=((n+1+2k)pi)/(2n), quad k=0,...,2n-1 . $ <poli-butter>
+
+I punti si susseguono con passo $pi/n$. Un polo $s_k=sigma_k+j omega_k$ contribuisce con un termine temporale proporzionale a $e^(sigma_k t)e^(j omega_k t)$. Per avere decadimento per $t>0$ scegliamo i soli poli con $sigma_k<0$, ossia $k=0,...,n-1$. Gli altri appartengono al fattore $F_a (-s)$. La scelta è quella del prototipo causale stabile tutto poli. Il modulo da solo non fissa un segno globale e non esclude fattori ulteriori di modulo unitario.
+
+Nella @fig-poli l'asse orizzontale è la parte reale $sigma$, il verticale è la parte immaginaria $omega$. Il raggio indicato con $omega_0$ corrisponde alla pulsazione di scala, qui $omega_f$. Consideriamo i cerchi vuoti posti alle estremità dei raggi tratteggiati nel semipiano sinistro.
+
+#ill("poli", 42%, [Costruzione angolare per il quarto ordine. Fonte 02-03, p. 132.]) <fig-poli>
+
+Per $n=4$ la forma normalizzata di p. 132 è $s_k/omega_f=e^((j 5 pi)/8)e^((j k pi)/4)$. Si ottengono otto punti per $k=0,...,7$. I quattro stabili hanno angoli $5pi/8,7pi/8,9pi/8,11pi/8$. Le croci aggiuntive del grafico sono prive di legenda. Non le abbiamo usate come poli del prototipo. Le posizioni necessarie al calcolo seguono direttamente dalla formula.
+
+=== Leggere e verificare la tabella dei polinomi
+
+Poniamo $u=s/omega_f$, indicato con $s'$ nella @fig-polinomi. Ogni colonna $alpha_i$ è il coefficiente di $u^i$. Si sceglie la riga dell'ordine desiderato, si saltano le potenze superiori assenti e si procede da sinistra a destra fino al termine costante. Nella convenzione a guadagno statico positivo, $G(s)=1/(B_n (u))$ e $B_n (0)=1$.
+
+#ill("polinomi", 88%, [Denominatori normalizzati di ordine da 1 a 8. Fonte 02-03, p. 131.]) <fig-polinomi>
+
+*Ricostruzione dei coefficienti.* Per ottenere un polinomio reale moltiplichiamo i fattori di due poli coniugati. Il prodotto delle radici normalizzate è 1 e la somma è $2 cos theta$. Per un angolo nel semipiano sinistro il coseno è negativo. Scriviamo
+$ (u-e^(j theta))(u-e^(-j theta))=u^2-2 cos(theta)u+1=u^2+2 xi u+1, quad xi=-cos theta . $ <coppia-butter>
+Per ordine dispari resta anche il polo reale $-1$ con fattore $u+1$. Per esempio il terzo ordine ha una coppia con angoli $2pi/3$ e $4pi/3$. La moltiplicazione $(u+1)(u^2+u+1)$ dà $u^3+2u^2+2u+1$.
+
+Al quarto ordine le coppie sono $5pi/8$ con $11pi/8$ e $7pi/8$ con $9pi/8$. Definiamo $a=-2 cos(5 pi/8) approx "0,765367"$ e $b=-2 cos(7 pi/8) approx "1,847759"$. Moltiplicando,
+$ B_4 (u)=(u^2+a u+1)(u^2+b u+1)=u^4+(a+b)u^3+(2+a b)u^2+(a+b)u+1 . $ <quarto-butter>
+Si ritrovano 2,613 e 3,414 nella tabella. La simmetria dei coefficienti segue dal fatto che ogni fattore ha coefficienti simmetrici. Per tornare alla frequenza fisica si sostituisce $u=s/omega_f$ in tutte le potenze. Usare $s$ in rad/s senza la normalizzazione progettarebbe di fatto un filtro con pulsazione di scala di 1 rad/s.
+
+#nota("Precisione dei coefficienti")[
+Nella riga di ordine 7 la tabella riporta 14,60 per $alpha_4$ e $alpha_3$. Moltiplicando i fattori dei poli stabili senza arrotondamenti intermedi si trova circa 14,591794, cioè 14,59 a due decimali. Per un calcolo accurato conviene partire dagli angoli. I due valori della tabella originale restano visibili per il confronto.
+]
+
+=== Confrontare modulo, fase e gradino
+
+Nella @fig-ordini i due grafici a sinistra usano la stessa ascissa logaritmica, la pulsazione divisa per quella di taglio. A destra l'ascissa è il tempo adimensionale $omega_n t$. La scala temporale dipende quindi dalla pulsazione naturale scelta per la normalizzazione. Confrontiamo i prototipi a parità di scala.
+
+#ill("ordini", 100%, [Modulo e fase per gli ordini 1–4, gradino unitario per gli ordini 1–8. Fonte 02-03, p. 133.]) <fig-ordini>
+
+*Modulo.* In alto a sinistra l'ordinata è $20 log_10 abs(F_a)$ in dB. A sinistra di 1 la curva di ordine maggiore rimane più prossima a 0 dB. Tutte passano per circa −3 dB in corrispondenza di 1. A dieci volte il taglio la curva di ordine 1 è vicina a −20 dB e quella di ordine 4 raggiunge circa −80 dB. Con il quarto ordine il rapporto di ampiezze è circa $10^(-4)$, non $10^(-8)$, che sarebbe il rapporto tra i moduli quadrati.
+
+*Fase.* In basso a sinistra l'ordinata è in gradi, senza riportare ogni curva nell'intervallo di ampiezza 360°. Ogni fattore del primo ordine tende a introdurre −90° e ogni coppia −180° per pulsazioni elevate. Per vedere cosa avviene al taglio sostituiamo $u=j$ in @coppia-butter. Il denominatore diventa $2 j xi$, per cui l'inverso ha fase −90°. L'eventuale fattore $1/(1+j)$ aggiunge −45°. Al taglio la fase complessiva è dunque $-45 degree dot n$ per il prototipo positivo. Un filtro di quarto ordine arriva a −180° già al taglio. In retroazione conta la fase alla frequenza di attraversamento dell'intero anello.
+
+*Gradino.* A destra il valore finale è 1. Il primo ordine sale monotonamente. Aumentando l'ordine si osservano un avvio più lento, un massimo sopra il valore di regime e oscillazioni che si smorzano. Una curva più piatta in frequenza non implica quindi una misura più fedele del picco di una forza applicata bruscamente. Il massimo letto dal sistema può dipendere dal filtro.
+
+*Controllo sul secondo ordine.* Per i poli ad angoli $3pi/4$ e $5pi/4$ si trova $xi=1/sqrt(2)$. Con guadagno statico positivo, moltiplichiamo il filtro per $1/s$, trasformata del gradino unitario. Ponendo $a=omega_f/sqrt(2)$, il denominatore quadratico è $(s+a)^2+a^2$. Separando il termine $1/s$ resta da sottrarre $(s+2a)/((s+a)^2+a^2)$. I due addendi $s+a$ e $a$ del numeratore corrispondono al coseno e al seno smorzati,
+$ y(t)=1-e^(-a t)(cos(a t)+sin(a t)), quad
+ (dif y)/(dif t)=2a e^(-a t) sin(a t), quad t>=0 . $ <gradino-butter>
+La derivata cambia segno da positivo a negativo per la prima volta a $a t=pi$. Il massimo vale $1+e^(-pi) approx "1,0432"$, quindi la sovraelongazione è circa 4,32%. L'istante del massimo soddisfa $omega_f t=sqrt(2) pi approx "4,44"$, coerente con la seconda curva. Questo calcolo usa lo stesso segno del gradino nel grafico. La sezione attiva seguente inverte il segnale.
+
+=== Dal circuito alla funzione di trasferimento
+
+Nella @fig-butter distinguiamo il nodo $v_x$ dal morsetto $v_-$. Soltanto quest'ultimo è a massa virtuale. Da $v_x$ partono tre resistori uguali, verso l'ingresso, l'uscita e il morsetto invertente, oltre al condensatore $C_1$ verso massa. Il condensatore $C_2$ collega direttamente il morsetto invertente all'uscita.
+
+#ill("butter", 77%, [Sezione attiva invertente con tre resistenze uguali. Fonte 02-03, p. 134.]) <fig-butter>
+
+Assumiamo operazionale ideale, retroazione stabile in zona lineare e condensatori inizialmente scarichi. Trasformando $i=C (dif v)/(dif t)$, la corrente che entra nel condensatore dal primo terminale è $s C$ volte la differenza di potenziale fra primo e secondo terminale. Tutte le correnti ai nodi seguenti sono orientate verso l'esterno.
+
+*Nodo cerchiato in rosa a p. 135.* Dato che $i_-=0$, i soli percorsi sono il resistore verso $v_x$ e il condensatore verso $V_o$. Sostituiamo $v_-=v_+=0$ dopo aver scritto la somma,
+$ (v_- -v_x)/R+s C_2(v_- -V_o)=0
+ quad => quad -v_x/R-s C_2 V_o=0 quad => quad v_x=-s R C_2 V_o . $ <nodo-invertente>
+La forma inversa $V_o=-v_x/(s R C_2)$ richiede $s!=0$. Per verificare la risposta in continua useremo la forma senza divisione per $s$.
+
+*Nodo cerchiato in verde a p. 136.* Ora scriviamo le tre correnti resistive e quella del condensatore verso massa. Moltiplicando per $R$ e sostituendo $v_-=0$,
+$ (v_x-V_i)/R+(v_x-V_o)/R+(v_x-v_-)/R+s C_1 v_x=0
+ quad => quad (3+s R C_1)v_x=V_i+V_o . $ <nodo-vx>
+Il 3 deriva dai tre termini $v_x/R$. Se si ponesse a zero anche $v_x$ prima di risolvere, si perderebbe proprio la dinamica introdotta dalle capacità.
+
+*Eliminazione di p. 137.* Sostituiamo @nodo-invertente in @nodo-vx. Si ottiene $-(3+s R C_1)s R C_2 V_o=V_i+V_o$. Sviluppiamo, sottraiamo $V_o$ e raccogliamo a sinistra. Il coefficiente di $V_o$ è $-(1+3s R C_2+s^2 R^2 C_1 C_2)$. Il rapporto delle trasformate è quindi
+$ G_f (s)=V_o/V_i=(-1)/(1+3s R C_2+s^2 R^2 C_1 C_2)
+ =(-omega_f^2)/(s^2+2 xi omega_f s+omega_f^2) . $ <sezione>
+Ogni prodotto $R C_i$ è un tempo. Il denominatore della prima forma è adimensionale. Nella seconda numeratore e denominatore hanno entrambi dimensioni di una pulsazione al quadrato.
+
+In continua i condensatori sono aperti. Da @nodo-invertente segue $v_x=0$ e da @nodo-vx segue $V_o=-V_i$. Anche a p. 134 entrambe le funzioni $G_f$ e $G_B$ hanno il segno meno al numeratore. Il modulo è lo stesso del prototipo positivo. La fase differisce di 180° a meno di giri completi. Due sezioni invertenti in cascata restituiscono segno statico positivo.
+
+=== Scegliere resistenze e capacità
+
+Dividiamo il denominatore della seconda forma di @sezione per $omega_f^2$. Il coefficiente di $s$ diventa $(2 xi)/omega_f$ e quello di $s^2$ diventa $1/omega_f^2$. Eguagliando i coefficienti delle due forme si trovano $3 R C_2=(2 xi)/omega_f$ e $R^2 C_1 C_2=1/omega_f^2$. Introduciamo la capacità di scala $C=1/(R omega_f)$, che in generale non coincide con nessuno dei due componenti. Si ottengono $3 C_2=2 xi C$ e $C_1 C_2=C^2$. Risolviamo prima per $C_2$ e poi per $C_1$,
+$ omega_f=1/(R C), quad C_2=(2 xi)/3 C, quad C_1=(3 C)/(2 xi),
+ quad Q=1/(2 xi) . $ <dimensiona-butter>
+Il fattore di qualità $Q$ nasce scrivendo il termine lineare del denominatore come $(omega_f/Q)s$. A prodotto delle capacità costante, ridurre $C_2$ riduce lo smorzamento e aumenta $Q$ senza spostare la pulsazione naturale ideale.
+
+Per il secondo ordine Butterworth la @coppia-butter dà $2 xi=sqrt(2)$. Quindi $xi=Q=1/sqrt(2) approx "0,7071"$. La coincidenza numerica fra $xi$ e $Q$ è particolare di questo valore. Le pp. 134 e 138 danno $C_1=(3/sqrt(2))C approx "2,121" C$ e $C_2=(sqrt(2)/3)C approx "0,4714" C$.
+
+*Verifica del modulo.* Con $s=j omega$ il denominatore normalizzato è $1-r^2+j sqrt(2)r$. Il suo modulo quadrato è $(1-r^2)^2+2 r^2=1+r^4$. Si ritrovano il modulo $1/sqrt(1+r^4)$ di p. 134 e il valore $1/sqrt(2)$ al taglio. L'annullamento del termine in $r^2$ spiega perché la scelta dello smorzamento sia decisiva.
+
+*Esempio costruito.* Per una sezione Butterworth del secondo ordine a 100 Hz scegliamo $C=100$ nF. Da $omega_f=2 pi dot 100$ rad/s segue $R=1/(2 pi dot 100 dot 100 dot 10^(-9))$ Ω, cioè circa 15,915 kΩ per ciascun resistore. Servono $C_1 approx "212,13"$ nF e $C_2 approx "47,14"$ nF. Il prodotto vale circa 10 000 nF², come richiesto. Con componenti arrotondati si possono ricalcolare $omega_f=1/(R sqrt(C_1 C_2))$ e $xi=(3 C_2)/(2 sqrt(C_1 C_2))$ per quantificare lo scostamento.
+
+#nota("Perché non duplicare la stessa sezione?")[
+Due sezioni identiche del secondo ordine Butterworth danno al taglio un modulo complessivo di $1/2$. Un quarto ordine Butterworth deve dare $1/sqrt(2)$. La fattorizzazione di @quarto-butter richiede quindi due smorzamenti differenti. Nella catena di misura seguente riconosceremo proprio queste due sezioni.
+]
+
+#pagebreak(weak:true)
+
 == Una catena per segnali di pochi millivolt
 #fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 139-158 / loc. 22-41")
 
