@@ -422,18 +422,131 @@ Per $eta$ piccolo rispetto a $(1+nu)/(1-nu)$ si ritrova @tubo. Per $eta="0,001"$
 
 Il segnale da acquisire è dunque dell'ordine dei millivolt anche con una forza di decine di kilonewton. I due nodi sono vicini a 5 V e si spostano di pochi millivolt in versi opposti. Lo stadio successivo deve misurarne la differenza senza alterare le correnti nei partitori.
 
+#pagebreak(weak:true)
 == Campionare senza caricare il ponte
-#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 114-117 / loc. 51-54   •   02-03_Force_Sensing_pp118-166.pdf · orig. 118-130 / loc. 1-13")
+#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 114–117 / loc. 51–54   •   02-03_Force_Sensing_pp118-166.pdf · orig. 118–130 / loc. 1–13")
 
-Il dispositivo di acquisizione (_data acquisition_, DAQ) condiziona il segnale prima della conversione. Un campionamento con periodo $T_s$ replica lo spettro a multipli di $omega_s=2pi/T_s$. Se la banda termina a $omega_M$, la separazione fra repliche richiede $omega_s>2omega_M$. La pulsazione di Nyquist è $omega_s/2$. Un disturbo già ripiegato in banda per _aliasing_ non si distingue dal segnale utile con il solo filtro digitale.
+=== Da una tensione continua nel tempo a una sequenza
 
-L’inseguitore di tensione (_voltage follower_) riporta l’uscita all’ingresso invertente. In regime lineare ideale $V_- = V_+$ e le correnti d’ingresso sono nulle. L’uscita segue l’ingresso e pilota il carico nei limiti di corrente. Vale la condizione di impedenza del capitolo precedente.
-$ G_"inv"=-R_2/R_1, quad G_"non inv"=1+R_2/R_1, quad V_o=(V_1-V_2)R_4/R_3 . $ <opamp>
-Nell’invertente la stessa corrente $V_i/R_1$ attraversa la retroazione verso l’uscita. Nel non invertente il nodo di retroazione vale $V_i=V_o R_1/(R_1+R_2)$. Nel differenziale della p. 124 si impongono $R_1=R_3$ e $R_2=R_4$, così un identico incremento sui due ingressi scompare.
-#nota("Incongruenza")[Le pp. 125–128 portano il titolo “Inverting amplifier”. Segnale sul morsetto positivo, partitore in retroazione e risultato $1+R_2/R_1$ corrispondono al non invertente di p. 124.]
+Nella @fig-daq il sensore a sinistra fornisce un segnale elettrico. La scheda di acquisizione (_data acquisition_, DAQ) lo condiziona e lo converte da analogico a digitale. Il bus collega la scheda al calcolatore. Le frecce in entrambi i versi ricordano che, oltre a ricevere dati, il programma può configurare il dispositivo tramite il driver. Il tempo in cui il programma legge un gruppo di dati può essere diverso dagli istanti in cui sono state eseguite le singole misure.
 
-Nell’amplificatore da strumentazione (_instrumentation amplifier_) la differenza tra ingressi forza la corrente $(V^- - V^+)/R_G$ nel resistore comune. Le due cadute su $R_1$ si sommano. Lo stadio successivo sottrae nell’ordine opposto.
-$ V_1-V_2=(1+2R_1/R_G)(V^- - V^+), quad V_o=R_3/R_2 (V_2-V_1). $ <ina>
+#ill("daq", 87%, [Dalla cella al software. Il bordo colorato individua il condizionamento analogico. Fonte 02-02, pp. 115 e 117.]) <fig-daq>
+
+Il campionamento sceglie gli istanti di osservazione. La quantizzazione assegna una delle ampiezze rappresentabili. Si può sbagliare la prima operazione anche avendo moltissimi bit per la seconda. Prima di scegliere il filtro in ingresso chiediamoci quali frequenze saranno distinguibili dopo il campionamento.
+
+Sia $x(t)$ la tensione in volt. Un campionatore ideale uniforme restituisce $x[n]=x(n T_s)$ per $n$ intero, con periodo $T_s>0$ in secondi. La frequenza di campionamento $f_s$ conta i campioni al secondo. La pulsazione $omega_s$ misura lo stesso ritmo in radianti al secondo. Definiamo la frequenza e la pulsazione di Nyquist
+$ f_s=1/T_s, quad omega_s=2 pi f_s, quad f_N=f_s/2, quad omega_N=omega_s/2=pi/T_s . $ <nyquist>
+
+Per una sinusoide di pulsazione $omega$ la fase avanza di $omega T_s$ a ogni campione. Sostituendo $omega+k omega_s$, con $k$ intero, si aggiungono esattamente $2 pi k$ a ogni passo. Tutti i campioni rimangono identici. L'ambiguità è dunque una proprietà dei dati disponibili anche con misure perfette.
+
+Nella @fig-repliche osserviamo prima il triangolo superiore. L'ascissa rappresenta la pulsazione $omega$ con segno e l'ordinata il modulo della trasformata di Fourier. Il massimo è normalizzato a 1. Lo spettro si annulla fuori dall'intervallo da $-omega_c$ a $omega_c$. Il simbolo $omega_c$ a p. 116 indica il limite della banda del segnale, che chiameremo anche $omega_M$. Non è necessariamente il taglio a −3 dB del filtro fisico.
+
+#ill("repliche", 64%, [Spettro limitato in banda e copie dopo il campionamento ideale. Fonte 02-02, p. 116.]) <fig-repliche>
+
+#pagebreak(weak:true)
+=== Perché compaiono le repliche
+
+*Ricostruzione della figura.* Usiamo la convenzione $X(j omega)=integral_(-infinity)^infinity x(t) e^(-j omega t) dif t$, con $j^2=-1$. Rappresentiamo il campionatore con un treno di impulsi di Dirac di area unitaria distanti $T_s$. Moltiplicare $x(t)$ per questo treno lascia impulsi pesati dai campioni. In un periodo centrato su zero c'è un solo impulso. Il coefficiente di Fourier di ordine $k$ del treno è quindi $1/T_s$ volte l'integrale di $delta(t)e^(-j k omega_s t)$ su quel periodo. L'impulso seleziona il valore dell'esponenziale a zero, cioè 1, per ogni $k$.
+
+La serie del treno è allora una somma di esponenziali $e^(j k omega_s t)$ con identico coefficiente. Moltiplicando per $x(t)$, nell'integrale della trasformata gli esponenti si combinano in $-j(omega-k omega_s)t$. Ciascun termine trasla lo spettro di $k omega_s$. Nel senso delle distribuzioni si ottiene
+$ x_s (t)=sum_(n in ZZ) x(n T_s) delta(t-n T_s), quad
+ X_s (j omega)=1/T_s sum_(k in ZZ) X(j(omega-k omega_s)) . $ <spettro-campionato>
+Il grafico inferiore della @fig-repliche mostra i centri $0,plus.minus omega_s,plus.minus 2 omega_s$. Ogni copia conserva la larghezza $2 omega_c$ e, quando è separata dalle altre, il picco vale $1/T_s$, indicato con $1/T$ nella figura. È il coefficiente del treno ideale. Il singolo campione di tensione non viene amplificato di quel fattore. Il simbolo con asterisco della figura designa lo spettro campionato, qui indicato col pedice $s$.
+
+L'estremo destro della copia centrale è $omega_c$. L'estremo sinistro della prima copia positiva è $omega_s-omega_c$. Per lasciare un intervallo libero fra i due imponiamo
+$ omega_c<omega_s-omega_c quad <=> quad omega_s>2 omega_c quad <=> quad f_s>2 f_c . $ <shannon>
+Per un segnale limitato in banda base, campioni uniformi ideali ed estensione temporale illimitata, si può isolare la copia centrale con un passa-basso ideale di guadagno $T_s$ in banda e recuperare lo spettro iniziale. Questa è la costruzione del teorema di campionamento usata nella lezione. Il margine fra la banda utile e Nyquist consente al filtro reale di raccordare banda passante e attenuata.
+
+*Caso limite.* Con $f_s=2 f_c$ una sinusoide $sin(2 pi f_c t)$ campionata a partire da zero dà $sin(pi n)=0$ per ogni intero. I campioni possono quindi nascondere una componente esattamente al bordo. Se le copie si sovrappongono si sommano gli spettri complessi, non necessariamente i loro moduli. Il ripiegamento in banda (_aliasing_) può alterare tanto l'ampiezza quanto la fase osservata.
+
+*Esempio costruito.* Con $f_s=2000$ Hz risulta $T_s="0,5"$ ms e $f_N=1000$ Hz. Un disturbo cosinusoidale a 1960 Hz produce $cos(2 pi n-(2 pi 40 n)/2000)=cos((2 pi 40 n)/2000)$. I campioni sono quelli di un coseno a 40 Hz, dentro una banda utile fino a 50 Hz. Un filtro digitale che sopprima questa componente eliminerebbe anche un'oscillazione meccanica autentica a 40 Hz. Occorre attenuare il disturbo prima dell'operazione di campionamento che lo rende indistinguibile. Nei convertitori con sovracampionamento distingueremo il ritmo interno da quello dei dati forniti in uscita.
+
+#pagebreak(weak:true)
+=== Che cosa deve fare il condizionamento
+
+Torniamo al riquadro di @fig-daq evidenziato a p. 117. Per preparare la misura le pp. 118–119 distinguono tre funzioni che spesso convivono nello stesso circuito.
+
+*Filtrare.* Un passa-basso conserva le variazioni lente e può mantenere la componente continua della forza di presa. Un passa-alto attenua la continua e può isolare le vibrazioni durante uno scorrimento. Un passa-banda seleziona una fascia fra due limiti. Un segnale che tende a zero dopo il transitorio di un passa-alto non prova che il dito abbia lasciato l'oggetto.
+
+*Adattare la scala.* Si amplifica quando pochi millivolt sfruttano soltanto una piccola parte dell'intervallo del convertitore. Si attenua se i picchi lo superano. Va considerato anche lo zero elettrico. Per esempio, un intervallo utile da 0,5 a 4,5 V centrato a 2,5 V ammette variazioni di ±2 V. Con ingresso differenziale di ±10 mV il massimo guadagno in modulo sarebbe $2/"0,010"=200$ se non ci fossero deriva, rumore o sovraelongazioni. Il progetto deve lasciare margine anche a questi contributi.
+
+*Separare le impedenze.* Nella @fig-pontezin il generatore $e_s$ rappresenta l'uscita a vuoto dello stadio precedente. La tensione $V_"in"$ è quella effettivamente letta. La parentesi di p. 121 segnala il problema di un carico relativamente piccolo. La condizione di p. 120 per una buona lettura è $abs(Z_"in") >> abs(Z_"out")$, come in @carico. Con un carico piccolo rispetto alla sorgente, gran parte della tensione si perde prima dell'ingresso. Un inseguitore come quello della @fig-follower consente di separare i due stadi.
+
+#grid(columns:(1.1fr,1fr),gutter:10pt,
+ align(horizon)[#ill("pontezin", 100%, [Generatore reale e carico. Fonte 02-03, p. 121.]) <fig-pontezin>],
+ align(horizon)[#ill("follower", 100%, [Retroazione diretta sull'ingresso invertente. Fonte 02-03, p. 122.]) <fig-follower>])
+
+*Quanto vale la resistenza di uscita del ponte?* Consideriamo l'equivalente di Thévenin fra i punti $A$ e $B$ della @fig-nodi. Per calcolare la resistenza annulliamo il generatore ideale di tensione sostituendolo con un corto. I vertici superiore e inferiore diventano un unico nodo. Dal punto $A$ a quel nodo si vedono in parallelo $R_1,R_4$. Dal nodo comune a $B$ si vedono in parallelo $R_2,R_3$. I due paralleli sono in serie visti dalla diagonale. Per un ingresso differenziale puramente resistivo $R_L$ fra i due punti si trova
+$ R_"th"=(R_1 R_4)/(R_1+R_4)+(R_2 R_3)/(R_2+R_3), quad
+ V_L=E_0 R_L/(R_"th"+R_L) . $ <thevenin-ponte>
+Con quattro resistenze da 120 Ω il risultato è $60+60=120$ Ω. Un ingresso da 1 kΩ conserva circa l'89,29% della tensione a vuoto. Per perdere al massimo lo 0,1% richiediamo $R_"th"/(R_"th"+R_L)<="0,001"$, cioè $R_L>=999 R_"th"=119880$ Ω. Questa stima vale per un carico flottante fra i nodi. Due impedenze verso massa vanno invece inserite nei rispettivi partitori.
+
+=== L'amplificatore operazionale e l'inseguitore
+
+Chiamiamo $v_+$ e $v_-$ i potenziali agli ingressi non invertente e invertente di un operazionale. Nel modello a guadagno in anello aperto $A_0$ l'uscita in regione lineare è $V_o=A_0(v_+-v_-)$. La corrente assorbita da ciascun ingresso è idealmente nulla. La piccola differenza di potenziale fra gli ingressi ha un'altra origine. Se la retroazione negativa è stabile e l'uscita resta finita nella regione lineare, $v_+-v_-=V_o/A_0$ diventa trascurabile per guadagno molto grande.
+
+#pagebreak(weak:true)
+Nell'inseguitore il collegamento diretto impone $v_-=V_o$ e il segnale impone $v_+=V_i$. Se l'uscita sale oltre il valore necessario, la differenza in ingresso diminuisce e l'azione dell'amplificatore contrasta l'aumento. Risolviamo l'equazione con guadagno finito prima di passare al limite ideale,
+$ V_o=A_0(V_i-V_o), quad V_o/V_i=A_0/(1+A_0), quad 1-V_o/V_i=1/(1+A_0) . $ <inseguitore>
+
+L'inseguitore (_buffer_) presenta alta impedenza alla sorgente e bassa impedenza al carico. La corrente per il carico proviene dalle alimentazioni dell'operazionale. Con 2 V su 100 Ω occorrono 20 mA. Se il dispositivo può erogarne soltanto 10, il modello lineare a guadagno unitario fallisce. Vanno controllati anche intervallo di modo comune degli ingressi, escursione d'uscita, banda e stabilità a guadagno unitario. Per isolare entrambi i nodi del ponte occorrono due ingressi ad alta impedenza.
+
+=== Come si stabiliscono segno e guadagno
+
+La p. 123 evidenzia l'adattamento di scala. Nella @fig-opamp seguiamo il segnale da sinistra a destra nei tre circuiti, controllando ogni volta quale ingresso riceve la retroazione. Le sigle dei resistori ora sono locali all'amplificatore.
+
+#ill("opamp", 100%, [Invertente, non invertente e differenziale. Fonte 02-03, p. 124.]) <fig-opamp>
+
+*Invertente.* Il morsetto positivo è a massa. Con retroazione negativa ideale anche $v_-$ vale zero. Si parla di massa virtuale perché il nodo è a potenziale nullo senza un collegamento diretto alla massa. La corrente entrante da $V_i$ è $(V_i-v_-)/R_1$, quella uscente verso $V_o$ è $(v_--V_o)/R_2$. Poiché l'operazionale non assorbe corrente, uguagliandole si ottiene $V_i/R_1=-V_o/R_2$. Con ingresso positivo l'uscita deve essere negativa per far scorrere quella corrente. La sorgente vede $R_1$ anche se l'impedenza del singolo morsetto dell'operazionale è infinita.
+
+*Non invertente.* Il segnale raggiunge direttamente il morsetto positivo. Il partitore di retroazione dà $v_-=V_o R_1/(R_1+R_2)$. Imponendo $v_-=V_i$ e moltiplicando per $(R_1+R_2)/R_1$ si trova il secondo dei due guadagni,
+$ G_"inv"=V_o/V_i=-R_2/R_1, quad G_"non inv"=V_o/V_i=1+R_2/R_1 . $ <opamp>
+Con $R_1=10$ kΩ e $R_2=40$ kΩ i guadagni sono rispettivamente $-4$ e $+5$. Con resistenze positive il secondo non può attenuare. Per $V_i="0,2"$ V le due uscite ideali sono −0,8 V e 1 V. Un'alimentazione singola fra 0 V e una tensione positiva non permette la prima uscita negativa.
+
+#nota("Titolo e schema delle pp. 125–128")[
+Il titolo originale è “Inverting amplifier”. Nella @fig-maglieop la sorgente arriva al morsetto positivo, $R_1$ collega il morsetto negativo a massa e $R_2$ lo collega all'uscita. Il confronto con il disegno centrale di p. 124 e la derivazione di p. 128 identificano concordemente un *non invertente*. L'errore è nel titolo delle quattro pagine.
+]
+
+#ill("maglieop", 66%, [Percorsi di tensione per le due maglie. Fonte 02-03, p. 128.]) <fig-maglieop>
+
+*Verifica seguendo le slide.* A p. 125 la prima maglia, in verde, dà $V_"in"-Delta V-V_1=0$. Qui $Delta V=v_+-v_-$ e $V_1$ è la tensione del nodo di retroazione rispetto a massa. Nel limite ideale $V_"in"=V_1$. La seconda maglia aggiunta in rosso a p. 126 dà $V_1+V_2=V_"out"$ con $V_2=V_"out"-V_1$. A p. 127 il nodo cerchiato in blu soddisfa $I_2=I_1+I_-$, con $I_2$ dall'uscita verso il nodo e $I_1$ dal nodo verso massa. Poiché $I_-=0$, resta $I_1=I_2$.
+
+Dividendo la seconda maglia per $V_1!=0$ si ottiene $G=1+V_2/V_1=1+(R_2 I_2)/(R_1 I_1)=1+R_2/R_1$, come a p. 128. Per ingresso nullo il guadagno si intende come pendenza. Uguagliare i potenziali dei morsetti senza prima verificare la retroazione e l'assenza di saturazione non sarebbe giustificato.
+
+=== Sottrarre due tensioni quasi uguali
+
+Nel terzo circuito di @fig-opamp i simboli $V_1,V_2$ indicano ora i due segnali esterni. Il primo entra dal lato non invertente. Poniamo $p=R_2/R_1$ e $q=R_4/R_3$. Poiché il morsetto positivo non assorbe corrente, il suo partitore stabilisce $v_+=V_1 R_2/(R_1+R_2)=V_1 p/(1+p)$. Al morsetto negativo si ha $(V_2-v_-)/R_3=(v_--V_o)/R_4$. Moltiplicando per $R_4$ e isolando l'uscita troviamo $V_o=(1+q)v_--q V_2$. Sostituiamo il valore comune dei potenziali di ingresso,
+$ V_o=((1+q)p)/(1+p) V_1-q V_2, quad
+ p=q quad => quad V_o=q(V_1-V_2) . $ <differenziale>
+La p. 124 impone $R_1=R_3$ e $R_2=R_4$. Questa scelta è sufficiente. La condizione necessaria nel modello ideale per respingere un ingresso identico sui due lati è l'uguaglianza dei rapporti. Infatti, ponendo $V_1=V_2$, rimane un coefficiente $((1+q)p-q(1+p))/(1+p)=(p-q)/(1+p)$.
+
+*Approfondimento sul modo comune.* Definiamo $V_d=V_1-V_2$ e $V_c=(V_1+V_2)/2$. Somma e differenza permettono di riscrivere gli ingressi come $V_c+V_d/2$ e $V_c-V_d/2$. Indicando con $u=((1+q)p)/(1+p)$ il peso di $V_1$, raccogliamo i termini,
+$ V_o=A_d V_d+A_c V_c, quad A_d=(u+q)/2, quad A_c=u-q=(p-q)/(1+p) . $ <modi>
+Quando $A_c!=0$ il rapporto di reiezione del modo comune (_common-mode rejection ratio_, CMRR) è $abs(A_d/A_c)$, pari a $20 log_10 abs(A_d/A_c)$ in decibel. Qui stiamo isolando il contributo della rete resistiva. Anche un operazionale reale introduce un proprio limite.
+
+*Quanto pesa un piccolo disaccordo?* Supponiamo $q=1$, $p="1,002"$. Si ottengono $A_c="0,002"/"2,002" approx "0,000999"$ e $A_d approx "1,00050"$. Il rapporto è circa 1001,5, ossia 60 dB. Con $V_c=5$ V si hanno quasi 5 mV indesiderati. Se $V_d=10$ mV il termine utile è circa 10,005 mV. Un disaccordo dello 0,2% fra i rapporti può produrre qui un errore vicino alla metà del segnale utile. Anche le resistenze di uscita delle sorgenti alterano i rapporti se partecipano ai due rami d'ingresso. Un ponte richiede perciò attenzione sia al carico sia alla reiezione.
+
+=== Perché usare tre operazionali
+
+Nella @fig-ina i due amplificatori di sinistra ricevono direttamente le due tensioni del ponte sui rispettivi morsetti non invertenti. Le etichette esterne $V^-$ e $V^+$ indicano il segno con cui ciascun segnale entrerà nella differenza finale. Il segnale in alto raggiunge lo stadio sottrattore dal lato invertente. Quello in basso lo raggiunge dal lato non invertente.
+
+#ill("ina", 96%, [Amplificatore da strumentazione, stadio di ingresso e sottrattore. Fonte 02-03, p. 129.]) <fig-ina>
+
+*Primo stadio.* Le retroazioni locali portano le estremità superiore e inferiore di $R_G$ rispettivamente ai potenziali $V^-$ e $V^+$. Orientiamo verso il basso la corrente $I_G=(V^--V^+)/R_G$. Poiché non entra corrente nei morsetti, dal nodo di uscita $V_1$ al nodo $V_2$ la stessa corrente attraversa $R_1$, $R_G$ e il secondo $R_1$. Con resistenze uguali nei due anelli,
+$ V_1=V^-+R_1 I_G, quad V_2=V^+-R_1 I_G, quad
+ V_1-V_2=(1+(2 R_1)/R_G)(V^--V^+) . $ <ina-primo>
+Sommando le prime due espressioni si vede che il valore medio rimane invariato. Se gli ingressi sono uguali non scorre corrente in $R_G$ e ciascuna uscita segue il proprio ingresso. Se $R_G$ cresce senza limite si ottengono due inseguitori indipendenti. Diminuendo $R_G$ si amplifica la differenza, fino ai limiti di corrente e di escursione dei due operazionali.
+
+*Secondo stadio.* La coppia di resistenze di ingresso è ora indicata con $R_2$ e quella di retroazione e riferimento con $R_3$. Con i rapporti accoppiati della figura, nella @differenziale il primo segnale è l'uscita inferiore $V_2$, il secondo quella superiore $V_1$. Invertiamo l'ordine della differenza di @ina-primo,
+$ V_o=R_3/R_2 (V_2-V_1)
+ =(1+(2 R_1)/R_G) R_3/R_2 (V^+-V^-) . $ <ina>
+
+Il vantaggio è che si regola il guadagno mediante $R_G$ lasciando invariati i rapporti del sottrattore. Il segnale del ponte vede ingressi ad alta impedenza. È lo stadio di uscita a pilotare il carico a bassa impedenza di sorgente. Se il riferimento del resistore inferiore $R_3$ passa da massa a una tensione $V_"ref"$ ideale, il nodo positivo del sottrattore diventa $(R_3 V_2+R_2 V_"ref")/(R_2+R_3)$. Moltiplicando per $1+R_3/R_2$ e sottraendo $(R_3/R_2)V_1$ resta $V_"ref"+(R_3/R_2)(V_2-V_1)$.
+
+*Controllo dei nodi interni.* Siano $V^-="2,495"$ V, $V^+="2,505"$ V, $R_1=10$ kΩ, $R_G=1$ kΩ e $R_3=R_2$. Risulta $I_G=-10$ µA, dunque la corrente reale sale. Le cadute sono di 0,100 V. Si trovano $V_1="2,395"$ V e $V_2="2,605"$ V. La differenza all'uscita riferita a massa è 0,210 V, esattamente 21 volte 10 mV. Con riferimento a 2,5 V l'uscita diventa 2,710 V. Per verificare l'assenza di saturazione bisogna controllare anche $V_1$ e $V_2$. Un modo comune eccessivo può portare fuori campo il primo stadio anche se l'uscita prevista dal solo guadagno differenziale è piccola.
+
+Resta il problema evidenziato a p. 130. Il segnale amplificato può contenere componenti ad alta frequenza che si ripiegheranno nella banda utile. Occorre tradurre banda da conservare, attenuazione richiesta e frequenza di campionamento in un passa-basso realizzabile.
+
 == Dalla specifica di Butterworth al circuito
 #fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 131-138 / loc. 14-21")
 
