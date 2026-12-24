@@ -261,23 +261,167 @@ Confrontiamo lo zero e la lettura con un carico campione prima e dopo il riscald
 ]
 
 == Selezionare trazione o flessione con il cablaggio
-#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 93-113 / loc. 30-50")
+#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 93–113 / loc. 30–50")
 
-In elasticità lineare monoassiale, la tensione normale $sigma$ in Pa è la forza su area. Il modulo di Young $E$ è la pendenza del tratto lineare. La contrazione laterale di un provino di diametro $D$ definisce il coefficiente di Poisson $nu$.
-$ sigma=F/A=E epsilon_l, quad epsilon_l=(Delta L)/L, quad epsilon_t=Delta D/D=-nu epsilon_l . $ <assiale>
-Siano $a=epsilon_N$, $b=epsilon_(M y)$ e $t$ la deriva comune. Per la coppia di facce simmetriche si leggono $a+b+t$ e $a-b+t$. Il contributo dell’altro momento si deve annullare scegliendo la posizione sulla sezione, altrimenti va incluso. Ruotando la griglia di 90° si ottiene $-nu(a plus.minus b)+t$. Sostituiamo in @somma e riportiamo il termine fra parentesi.
-#figure(table(columns:(2fr,1fr,1fr),[Montaggio],[Per trazione],[Per flessione],
-[Una longitudinale],[$a+b+t$],[—],
-[Con compensatrice],[$a+b$],[—],
-[Longitudinale e trasversa sulla stessa faccia],[$(1+nu)(a+b)$],[—],
-[Due longitudinali opposte, con due compensatrici per la somma o adiacenti per la differenza],[$2a$],[$2b$],
-[Due longitudinali e due trasverse],[$2(1+nu)a$],[$2(1+nu)b$],
-[Quattro longitudinali alternate per faccia],[—],[$4b$]), caption:[Combinazioni delle deformazioni al primo ordine.]) <tab-montaggi>
-Per esempio per la flessione mista l’ordine è longitudinale sopra, longitudinale sotto, trasversa sotto, trasversa sopra. Il contributo assiale si cancella nella differenza di ciascuna coppia. Per la trazione si alternano invece gli orientamenti.
+=== Come risalire dalla deformazione al carico
 
-*Esercizio del tubo.* Per $D=26$ mm, $d=20,32$ mm, $E=205$ GPa, $nu=0,30$, $K=2,055$ e $R_0=120$ Ω si scelgono le due coppie miste per trazione. L’uscita di 10,0 mV con alimentazione di 10,0 V richiede
-$ epsilon_l=2/(K(1+nu)) (Delta V_o)/V_i approx 748.6 dot 10^(-6), quad F=E epsilon_l pi/4 (D^2-d^2) approx 31 711 " N". $ <tubo>
-La sezione anulare vale circa 206,6 mm². Il risultato usa la deformazione arrotondata della p. 113 e converte i millimetri quadrati in metri quadrati.
+Un dito robotico esercita una forza lungo una barretta sensibile. Se la linea d'azione passa per il centro della sezione, la barretta si allunga o si accorcia. Se passa a lato, la stessa forza produce anche un momento. Una griglia sulla faccia più tesa risponderà a entrambi. Per separare i contributi dobbiamo sapere quali deformazioni rimangono uguali e quali cambiano segno passando da un punto all'altro della sezione.
+
+Partiamo dal provino di @fig-provino. Confrontiamo la lunghezza $L$ e il diametro $D$ di riferimento con quelli sotto la forza assiale $F_l$. In trazione l'allungamento $Delta L$ è positivo e, nel caso disegnato, $Delta D$ è negativo. La @fig-sforzo mette in relazione la deformazione longitudinale in ascissa con la tensione normale in ordinata.
+
+#grid(columns:(1fr,1.35fr),gutter:12pt,
+ align(horizon)[#ill("provino", 57%, [Allungamento e contrazione. Fonte 02-02, p. 93.]) <fig-provino>],
+ align(horizon)[#ill("sforzo", 82%, [Tratto lineare e successiva risposta del materiale. Fonte 02-02, p. 93.]) <fig-sforzo>])
+
+Indichiamo con $A$ l'area iniziale resistente. Se la tensione normale è uniforme, integrarla su $A$ dà $F_l=sigma A$. Lontano dai punti di applicazione della forza adottiamo questo modello per un provino omogeneo in trazione centrata. La p. 93 usa $epsilon_a$ per la deformazione assiale. Adottiamo $epsilon_l$ perché da p. 96 la lettera $a$ a pedice designa la deformazione apparente.
+$ sigma=F_l/A, quad epsilon_l=(Delta L)/L, quad epsilon_t=(Delta D)/D, quad
+ nu=-epsilon_t/epsilon_l, quad E=sigma/epsilon_l . $ <assiale>
+
+Le deformazioni e il coefficiente di Poisson $nu$ sono adimensionali. Il segno meno rende positivo $nu$ nel caso di contrazione sotto trazione. Il valore tipico 0,3 della p. 93 è indicativo. Qui $E$ è il modulo di Young in Pa, ossia N/m². È la pendenza del segmento verde della curva, per il quale $sigma=E epsilon_l$. Il rapporto fra ordinata e ascissa coincide con la pendenza perché il segmento passa per l'origine. Oltre quel tratto la curva cambia inclinazione, raggiunge un massimo e poi scende. Il rapporto secante e la pendenza locale possono essere diversi. Il disegno privo di scale numeriche non consente di assegnare un carico di snervamento o una soglia di rottura.
+
+Nel tratto lineare si ricava $F_l=E A epsilon_l$. Il prodotto $E A$ ha dimensione di forza. La rigidezza rispetto allo spostamento è invece $F_l/(Delta L)=(E A)/L$ in N/m. A parità di forza, materiale e area, allungare il provino aumenta lo spostamento totale senza aumentare la deformazione locale uniforme. Per aumentare la sensibilità in deformazione si può ridurre l'area resistente, verificando di restare nel campo lineare.
+
+=== Sforzo normale e momenti flettenti
+
+La @fig-carichi riunisce le azioni elementari. La forza assiale $N$ è diretta lungo il pezzo. Le frecce curve individuano la torsione $M_t$ e le flessioni intorno a due assi trasversali. Le pp. 95–96 introducono $epsilon_N$, $epsilon_(M x)$ ed $epsilon_(M y)$ come contributi di $N,M_(f x),M_(f y)$. Le combinazioni delle pp. 98–106 sviluppano esplicitamente la flessione attorno a $x$. Per la torsione servirebbe considerare anche il taglio e l'orientazione delle griglie rispetto a esso.
+
+#ill("carichi", 52%, [Sforzo normale e momenti alle estremità. Fonte 02-02, p. 96.]) <fig-carichi>
+
+*Ricostruzione dalla meccanica della trave.* Consideriamo una trave prismatica a sezione omogenea. Siano $z$ l'asse longitudinale e $x,y$ assi principali baricentrici della sezione. In piccola flessione assumiamo che sezioni piane restino piane e trascuriamo la deformazione a taglio. La differenza fra gli spostamenti assiali di due sezioni vicine è allora una traslazione più due contributi lineari nelle distanze dagli assi. Dividendo per la distanza iniziale fra le sezioni, la deformazione ha forma $epsilon_z=epsilon_0+c_y y+c_x x$. I coefficienti $c_y,c_x$ hanno dimensione di inverso di una lunghezza.
+
+Sulla faccia con normale positiva a $z$ assumiamo trazione positiva. Il momento della forza elementare $sigma_z dif A$ parallela a $z$ ha componenti $y sigma_z dif A$ lungo $x$ e $-x sigma_z dif A$ lungo $y$. Con questa convenzione
+$ N=integral_A sigma_z dif A, quad M_(f x)=integral_A y sigma_z dif A,
+ quad M_(f y)=-integral_A x sigma_z dif A . $ <risultanti-trave>
+Sostituiamo $sigma_z=E epsilon_z$. Poiché gli assi passano per il baricentro, gli integrali di $x$ e $y$ sono nulli. Poiché sono principali si annulla anche l'integrale di $x y$. Definiamo $I_x=integral_A y^2 dif A$ e $I_y=integral_A x^2 dif A$, momenti secondi di area in m⁴. Rimangono $N=E A epsilon_0$, $M_(f x)=E I_x c_y$ e $M_(f y)=-E I_y c_x$. Ricavando i tre coefficienti e sostituendoli si ottiene
+$ epsilon_z (x,y)=N/(E A)+(M_(f x) y)/(E I_x)-(M_(f y) x)/(E I_y) . $ <deformazione-trave>
+Ogni addendo è adimensionale. Nel termine flettente sia il numeratore sia il denominatore hanno unità N m². L'effetto del momento cresce allontanandosi dall'asse neutro della flessione considerata. Sulla linea $x=0$ scompare il contributo di $M_(f y)$.
+
+=== Come si costruisce una combinazione di misura
+
+Prendiamo due punti $P_+=(0,h)$ e $P_-=(0,-h)$, con $h>0$. Poniamo $a=N/(E A)$ e $b=(M_(f x) h)/(E I_x)$. Per $b>0$ la prima faccia è quella che la sola flessione allunga. Se $a>b>0$, entrambe le facce sono tese e la differenza fra le letture permette ugualmente di misurare la flessione.
+
+Indichiamo con $L_+,L_-$ le letture equivalenti in deformazione delle due griglie longitudinali e con $T_+,T_-$ quelle delle griglie orientate trasversalmente sulle stesse facce. Supponiamo uno stato locale di tensione monoassiale e una deriva apparente comune $t$. Prima si ruota la direzione di misura applicando la contrazione di Poisson alla deformazione meccanica, poi si aggiunge la deriva.
+$ L_+=a+b+t, quad L_-=a-b+t, quad
+ T_+=-nu(a+b)+t, quad T_-=-nu(a-b)+t . $ <facce>
+Moltiplicare anche $t$ per $-nu$ significherebbe interpretare una deriva elettrica come se fosse causata da uno sforzo normale. Una compensatrice scarica legge invece soltanto $t$.
+
+Nei disegni successivi il numero vicino alla griglia ne determina la posizione elettrica nella @fig-nodi. Chiamiamo $epsilon_T$ la deformazione equivalente combinata indicata dalle slide. L'indice maiuscolo distingue questa quantità dalla contrazione trasversale $epsilon_t$. Con la diagonale positiva a destra, resistenze iniziali uguali, cavi ideali e lo stesso $K$ si ha dalla @somma
+$ epsilon_T=epsilon_1-epsilon_2+epsilon_3-epsilon_4,
+ quad (Delta E_0)/E_b approx K/4 epsilon_T . $ <combinazione>
+Un resistore di completamento stabile dà zero nella somma. Una griglia scarica ma sensibile alla temperatura dà $t$. Un ramo mancante nella formula corrisponde a un incremento nullo, non a una resistenza nulla nel circuito.
+
+=== Cinque soluzioni per la trazione
+
+Confrontiamo le prime due soluzioni delle pp. 98–99. Nella @fig-trazuno tutta l'informazione arriva da una sola superficie. Nella @fig-trazdue la seconda griglia è sul tassello a lato, meccanicamente separato.
+
+#grid(columns:(1fr,1fr),gutter:10pt,
+ align(horizon)[#ill("trazuno", 98%, [Una griglia longitudinale. Fonte 02-02, p. 98.]) <fig-trazuno>],
+ align(horizon)[#ill("trazdue", 98%, [Seconda griglia scarica. Fonte 02-02, p. 99.]) <fig-trazdue>])
+
+*1. Quarto di ponte.* Con $epsilon_1=L_+$ si legge $epsilon_T=a+b+t$. Se si interpreta tutta la lettura come trazione, la stima $E A epsilon_T$ differisce da $N$ di $E A(b+t)$. Anche una taratura perfetta in trazione centrata non protegge da una successiva eccentricità del carico.
+
+*2. Mezzo ponte con compensatrice.* Con $epsilon_2=t$ la differenza è $L_+-t=a+b$. Scompare la deriva comune. L'errore in forza dovuto al momento rimane $E A b$. Il tassello non si flette insieme al provino e quindi non fornisce alcuna informazione per stimare $b$.
+
+La terza soluzione nella @fig-traztre sfrutta la contrazione. La quarta nella @fig-trazquattro sfrutta invece la simmetria delle facce. Le due scelte risolvono problemi diversi.
+
+#grid(columns:(1fr,1fr),gutter:10pt,
+ align(horizon)[#ill("traztre", 92%, [Coppia ortogonale sulla prima faccia. Fonte 02-02, p. 100.]) <fig-traztre>],
+ align(horizon)[#ill("trazquattro", 92%, [Due griglie attive e due sul tassello. Fonte 02-02, p. 101.]) <fig-trazquattro>])
+
+*3. Due orientazioni sulla stessa faccia.* Si collega $L_+$ al ramo 1 e $T_+$ al 2. Espandendo la differenza si trova $a+b+t-(-nu a-nu b+t)=(1+nu)(a+b)$. Per $nu="0,30"$ la sensibilità alla forza aumenta del 30% rispetto alla soluzione 2. Cresce dello stesso fattore anche quella al momento. Dividere per $1+nu$ restituisce ancora $a+b$.
+
+*4. Due longitudinali e due compensatrici.* La griglia 3 sente la flessione con segno opposto alla 1. Le griglie 2 e 4 sono scariche. Perciò $epsilon_T=(a+b+t)-t+(a-b+t)-t=2a$. I rami che sommano elettricamente sono quelli delle due griglie fisicamente opposte. Le compensatrici riproducono la deriva delle griglie attive. Se il tassello ha una temperatura differente rimane il doppio dello scarto termico fra pezzo e tassello.
+
+*5. Quattro griglie attive.* Nella @fig-trazcinque la griglia 3 è ancora longitudinale. Al posto delle compensatrici montiamo le trasversali 2 e 4 sul pezzo. Associamo ogni longitudinale alla trasversale della stessa faccia.
+
+#ill("trazcinque", 47%, [Coppie 1, 2 e 3, 4 per la trazione. Fonte 02-02, p. 102.]) <fig-trazcinque>
+
+La prima differenza è quella della soluzione 3. Nella seconda cambia il segno di $b$. Sommando,
+$ epsilon_T=(L_+-T_+)+(L_--T_-)
+ =(1+nu)(a+b)+(1+nu)(a-b)=2(1+nu)a . $ <trazione-mista>
+Questa soluzione misura la trazione anche se sulla prima faccia la flessione è importante. Per $nu=0$ le trasversali fungono soltanto da riferimenti termici e si ritrova il risultato della soluzione 4. Per $nu$ incerto, la conversione in forza eredita invece un'incertezza dal fattore $1+nu$.
+
+Se i due punti sono diametralmente opposti, anche fuori dalla linea $x=0$, entrambe le coordinate cambiano segno. Per @deformazione-trave si cancellano allora nella somma entrambi i contributi flettenti. Se i punti sono solo speculari rispetto a un asse, la coordinata che resta uguale può lasciare un momento indistinguibile da una forza assiale.
+
+#pagebreak(weak:true)
+=== Tre soluzioni per la flessione
+
+L'obiettivo ora è annullare il contributo di $N$ e conservare quello di $M_(f x)$. Le stesse griglie di una misura assiale possono diventare sensibili alla flessione se si cambia il ramo a cui sono collegate. Nella @fig-flessuno contano i numeri 1 e 2 sulle facce opposte. Nella @fig-flessdue confrontiamo anche i numeri delle trasversali con la @fig-trazcinque.
+
+#grid(columns:(1fr,1fr),gutter:10pt,
+ align(horizon)[#ill("flessuno", 96%, [Longitudinali in rami adiacenti. Fonte 02-02, p. 104.]) <fig-flessuno>],
+ align(horizon)[#ill("flessdue", 96%, [Trasversali 3 e 4 in ordine inverso rispetto alle facce. Fonte 02-02, p. 105.]) <fig-flessdue>])
+
+*1. Mezzo ponte longitudinale.* La seconda griglia è sulla faccia opposta alla prima e occupa il ramo 2. La sottrazione dà $epsilon_T=L_+-L_-=(a+b+t)-(a-b+t)=2b$. Sia la trazione uniforme sia la temperatura comune scompaiono. Due griglie sulla stessa faccia, alla stessa distanza dall'asse neutro, annullerebbero anche la flessione.
+
+*2. Ponte intero misto.* Colleghiamo nell'ordine $L_+,L_-,T_-,T_+$. Dalla coppia longitudinale otteniamo $2b$. Dalla coppia trasversale otteniamo $(-nu a+nu b+t)-(-nu a-nu b+t)=2 nu b$. Quindi
+$ epsilon_T=(L_+-L_-)+(T_--T_+)=2b+2 nu b=2(1+nu)b . $ <flessione-mista>
+Invertendo soltanto le trasversali si avrebbe $2(1-nu)b$. Anche questo ponte avrebbe uscita nulla a riposo. Una prova di zero da sola non rileva quindi un errore nell'ordine delle griglie.
+
+*3. Ponte intero longitudinale.* La @fig-flesstre mostra due piste per faccia. Le griglie 1 e 3 sono sulla prima faccia, le 2 e 4 sull'altra. Assumiamo che i valori di deformazione siano uniformi sulla piccola zona occupata da ciascuna coppia.
+
+#ill("flesstre", 44%, [Quattro longitudinali per la flessione. Fonte 02-02, p. 106.]) <fig-flesstre>
+
+La somma è $L_+-L_-+L_+-L_-=4b$. Moltiplicando per $K/4$ resta $K b$. Per @deformazione-trave possiamo leggere direttamente la sensibilità in volt per newton metro e invertire la relazione,
+$ (Delta E_0)/E_b approx (K h)/(E I_x) M_(f x), quad
+ M_(f x) approx (E I_x)/(K h) (Delta E_0)/E_b . $ <momento-ponte>
+Se un dito preme normalmente a una distanza nota $s$ dalla sezione strumentata, il modulo del momento è $abs(F) s$. La forza si trova dividendo per $s$. Se il contatto scorre e $s$ è ignoto, un solo momento non basta per determinare insieme intensità e posizione.
+
+#pagebreak(weak:true)
+*Controllo numerico costruito.* Usiamo $a=200$, $b=50$ e $t=30$, tutti in µm/m, con $nu="0,30"$. Dalla @facce otteniamo $L_+=280$, $L_-=180$, $T_+=-45$, $T_-=-15$ nelle stesse unità. Con 5 V e $K=2$ ogni µm/m di $epsilon_T$ produce $5 dot 2/4$ µV. Nella @tab-montaggi un trattino indica un resistore fisso e le quattro colonne di ramo seguono la numerazione delle slide.
+
+#figure(table(columns:(1.35fr,1fr,1fr,1fr,1fr,1.7fr,1.2fr,1.2fr),
+ table.header([Misura],[1],[2],[3],[4],[$epsilon_T$],[µm/m],[µV]),
+ [Traz. 1],[$L_+$],[–],[–],[–],[$a+b+t$],[280],[700],
+ [Traz. 2],[$L_+$],[$t$],[–],[–],[$a+b$],[250],[625],
+ [Traz. 3],[$L_+$],[$T_+$],[–],[–],[$(1+nu)(a+b)$],[325],[812,5],
+ [Traz. 4],[$L_+$],[$t$],[$L_-$],[$t$],[$2a$],[400],[1000],
+ [Traz. 5],[$L_+$],[$T_+$],[$L_-$],[$T_-$],[$2(1+nu)a$],[520],[1300],
+ [Fless. 1],[$L_+$],[$L_-$],[–],[–],[$2b$],[100],[250],
+ [Fless. 2],[$L_+$],[$L_-$],[$T_-$],[$T_+$],[$2(1+nu)b$],[130],[325],
+ [Fless. 3],[$L_+$],[$L_-$],[$L_+$],[$L_-$],[$4b$],[200],[500]),
+ caption:[Otto montaggi delle pp. 98–106 di 02-02. Deformazioni combinate e uscite calcolate al primo ordine per lo stesso stato di carico.]) <tab-montaggi>
+
+La lettura di 500 µV nell'ultima riga non implica una sensibilità a flessione inferiore a quella a trazione della quinta riga. L'esempio ha $a=4b$. Per confrontare le sensibilità occorre fissare la grandezza d'ingresso. A parità di $b$ i tre montaggi per flessione danno rapporti $2:"2,6":4$ fra le uscite. Se le due facce hanno derive diverse, nella prima soluzione per flessione rimane $t_+-t_-$, nella terza $2(t_+-t_-)$. Nella seconda, invece, i termini termici si cancellano anche localmente se le due orientazioni sulla stessa faccia hanno deriva identica.
+
+=== Esercizio svolto. Progettare la misura sul tubo
+
+Le pp. 108–112 pongono due domande. Come collegare quattro griglie per misurare la forza assiale su un tubo eliminando flessione e temperatura? Quale forza produce una variazione di uscita di 10,0 mV con alimentazione di 10,0 V? Nella @fig-tubo riconosciamo il diametro esterno $D=26$ mm e quello interno $d="20,32"$ mm. La @fig-viste mostra le facce superiore e inferiore viste dall'esterno. La @fig-pontetubo fissa la posizione elettrica di ciascuna griglia.
+
+#grid(columns:(.54fr,1.45fr,1fr),gutter:10pt,
+ align(horizon)[#ill("tubo", 88%, [Sezione anulare. Fonte 02-02, p. 108.]) <fig-tubo>],
+ align(horizon)[#ill("viste", 91%, [Vista superiore e inferiore. Fonte 02-02, p. 110.]) <fig-viste>],
+ align(horizon)[#ill("pontetubo", 98%, [Ponte completo. Fonte 02-02, p. 111.]) <fig-pontetubo>])
+
+*Scelta del montaggio.* Il materiale ha $E=205$ GPa e $nu="0,30"$. Le quattro griglie hanno $R_0=120$ Ω e $K="2,055"$. Usiamo la quinta configurazione di trazione. Le piste lunghe di 1 e 3 sono parallele all'asse del tubo, quelle di 2 e 4 seguono la direzione circonferenziale. Sul lato superiore si trovano 1 e 2, sull'inferiore 3 e 4. La 1 e la 3 occupano i due rami positivi del ponte.
+
+La vista di p. 110 distanzia le piste per mostrarne la disposizione. Se i momenti cambiano lungo il tubo, importa che le due longitudinali siano alla stessa ascissa fra loro e che lo siano le due trasversali fra loro. Per la forza centrata assumiamo $N=F$ costante. Dalla @facce e dalla @trazione-mista rimane $epsilon_T=2(1+nu)epsilon_l$. Le quattro variazioni resistive di p. 111 scritte come $K epsilon_l$, $-K nu epsilon_l$, $K epsilon_l$, $-K nu epsilon_l$ sono relative e descrivono il solo contributo assiale. In presenza di flessione e temperatura sono le combinazioni, non le singole griglie, a rifiutare i disturbi.
+
+*Inversione della lettura.* Identifichiamo $V_i=E_b$ e $Delta V_o=Delta E_0$. Il rapporto è $eta=(10 dot 10^(-3))/10=10^(-3)$, cioè 1 mV/V. Nella @combinazione il 2 della somma delle due facce semplifica il 4 del ponte. Ricavando l'incognita come a p. 113,
+$ eta approx K/2 (1+nu) epsilon_l, quad
+ epsilon_l approx (2 eta)/(K(1+nu))=(2 dot 10^(-3))/("2,055" dot "1,30") approx "748,643" dot 10^(-6) . $ <tubo>
+La resistenza nominale si è semplificata perché il ponte risponde a variazioni relative. Per un controllo fisico, $K epsilon_l approx "0,00153846"$ dà un aumento di circa 0,1846 Ω su ogni longitudinale e una diminuzione di circa 0,0554 Ω su ogni trasversale. Il segno dell'uscita è positivo.
+
+*Dalla deformazione alla forza.* Sottraiamo le aree dei due dischi, senza confondere diametri e raggi. Un mm² vale $10^(-6)$ m². Possiamo quindi usare direttamente il modulo in pascal dopo la conversione,
+$ A=pi/4 (D^2-d^2) approx "206,63637" " mm"^2, quad
+ F=sigma A=E epsilon_l A approx "31 712,86" " N" . $ <forza-tubo>
+Il prodotto numerico in unità SI è $(205 dot 10^9)("748,643" dot 10^(-6))("206,63637" dot 10^(-6))$. La tensione normale è circa 153,47 MPa. In unità coerenti sono 153,47 N/mm² e il prodotto per circa 207 mm² dà poco più di 31 kN. Per giustificare l'ipotesi elastica in un'applicazione servirebbe confrontare la tensione con i limiti del materiale. Il solo modulo di Young non li determina.
+
+#nota("Perché a p. 113 si leggono 31 711 N?")[
+Arrotondando la deformazione a 748,6 µm/m prima di moltiplicare si ottengono 31 711,04 N. Conservando tutte le cifre nel modello lineare si ottengono 31~712,86 N. I due valori concordano alla precisione dei dati. Per l'esercizio si può indicare *circa 31,7 kN in trazione*.
+]
+
+=== Quanto incide la linearizzazione del circuito?
+
+*Approfondimento.* Isoliamo l'errore del ponte imponendo trazione centrata, deriva nulla e griglie perfettamente lineari. Poniamo $x=K epsilon_l$. Nella numerazione di p. 111 abbiamo $R_1=R_3=R_0(1+x)$ e $R_2=R_4=R_0(1-nu x)$. I due denominatori dei partitori di @ponte sono uguali a $R_0[2+(1-nu)x]$. La differenza fra i numeratori è $R_0(1+nu)x$. Perciò
+$ eta=((1+nu)x)/(2+(1-nu)x), quad
+ 2 eta=x(1+nu-(1-nu)eta), quad
+ epsilon_l=(2 eta)/(K(1+nu-(1-nu)eta)) . $ <tubo-esatto>
+
+Per $eta$ piccolo rispetto a $(1+nu)/(1-nu)$ si ritrova @tubo. Per $eta="0,001"$ la deformazione richiesta diventa circa 749,046 µm/m e la forza circa 31 730 N. La differenza di circa 17 N rispetto al calcolo lineare senza arrotondamenti è dovuta al divisore resistivo. Inserendo invece la deformazione del modello lineare nei partitori esatti si ottengono circa 9,9946 mV. Questa verifica separa l'errore del circuito da quello di arrotondamento. Non quantifica le incertezze reali di geometria, orientazione, adesione e temperatura.
+
+Il segnale da acquisire è dunque dell'ordine dei millivolt anche con una forza di decine di kilonewton. I due nodi sono vicini a 5 V e si spostano di pochi millivolt in versi opposti. Lo stadio successivo deve misurarne la differenza senza alterare le correnti nei partitori.
+
 == Campionare senza caricare il ponte
 #fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 114-117 / loc. 51-54   •   02-03_Force_Sensing_pp118-166.pdf · orig. 118-130 / loc. 1-13")
 

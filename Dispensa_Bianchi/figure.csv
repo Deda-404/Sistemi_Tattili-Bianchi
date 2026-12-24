@@ -51,21 +51,35 @@ quattromezzo,02-02,87,Mezzo a quattro fili,sì,Giunzione presso lo strumento,fig
 tremezzo,02-02,88,Mezzo a tre fili,sì,Filo di misura 2 evidenziato nella fonte,fig-tremezzo,2.3,34,30,sì,controllata nel PDF
 ottofili,02-02,89,Ponte disteso a otto fili,sì,"Archetti e nodi, ripreso con formula a p. 90",fig-ottofili,2.3,34,31,sì,controllata nel PDF
 quattrointero,02-02,91,Ponte locale a quattro fili,sì,Caduta sui due conduttori di alimentazione,fig-quattrointero,2.3,35,32,sì,controllata nel PDF
-polinomi,02-03,131,Coefficienti del denominatore di Butterworth dagli ordini 1 a 8,sì,"Figura della bozza, riesaminare con la sezione",fig-polinomi,2.6,38,33,da controllare,da riesaminare
-butter,02-03,134,Sezione attiva invertente,sì,"Figura della bozza, riesaminare con la sezione",fig-butter,2.6,38,34,da controllare,da riesaminare
-catena,02-03,140,Acquisizione del ponte fino al controllore,sì,"Figura della bozza, riesaminare con la sezione",fig-catena,2.7,39,35,da controllare,da riesaminare
-croce,02-04,172,Ricostruzione delle sei componenti dagli otto segnali,sì,"Figura della bozza, riesaminare con la sezione",fig-croce,3.1,41,36,da controllare,da riesaminare
-trave,03a degli utili,1,Mensola a due griglie opposte,sì,"Figura della bozza, riesaminare con la sezione",fig-trave,3.5,43,37,da controllare,da riesaminare
-corda,03b,274,Corda e normali uscenti nella prova di unicità,sì,"Figura della bozza, riesaminare con la sezione",fig-corda,4.3,46,38,da controllare,da riesaminare
-fit,03b,330,Identificazione della risposta normale dei provini S0 e S20,sì,"Figura della bozza, riesaminare con la sezione",fig-fit,4.6,48,39,da controllare,da riesaminare
-tactip,04-01,17,Struttura biomimetica e immagine interna,sì,"Figura della bozza, riesaminare con la sezione",fig-tactip,5.1,50,40,da controllare,da riesaminare
-riempi,04-01,59,Riempimento progressivo del campo di velocità,sì,"Figura della bozza, riesaminare con la sezione",fig-riempi,5.3,52,41,da controllare,da riesaminare
-densita,05,27,"Dalla densità al punto, alla regione e all’indice di deformazione",sì,"Figura della bozza, riesaminare con la sezione",fig-densita,6.2,59,42,da controllare,da riesaminare
-termocoppia,06,11,"Giunto di misura, riferimento e acquisizione",sì,"Figura della bozza, riesaminare con la sezione",fig-termocoppia,6.4,60,43,da controllare,da riesaminare
-calore,07,16,"Transitori a contatto con alluminio, vetro e legno",sì,"Figura della bozza, riesaminare con la sezione",fig-calore,6.9,62,44,da controllare,da riesaminare
-anello,08,6,Postazione locale e terminale remoto,sì,"Figura della bozza, riesaminare con la sezione",fig-anello,7.1,64,45,da controllare,da riesaminare
-nyquist,08,45,Margine di guadagno e margine di fase,sì,"Figura della bozza, riesaminare con la sezione",fig-nyquist,7.3,65,46,da controllare,da riesaminare
-porte,08,92,Rete a due porte con le due terminazioni,sì,"Figura della bozza, riesaminare con la sezione",fig-porte,7.8,67,47,da controllare,da riesaminare
-pc,09,14,Due controllori di passività a causalità di impedenza,sì,"Figura della bozza, riesaminare con la sezione",fig-pc,8.2,70,48,da controllare,da riesaminare
-ciclo,09,116,Dai sensori articolari all’amplificatore,sì,"Figura della bozza, riesaminare con la sezione",fig-ciclo,8.10,76,49,da controllare,da riesaminare
-ihip,09,126,Il punto di superficie deve rispettare la storia del contatto,sì,"Figura della bozza, riesaminare con la sezione",fig-ihip,8.10,76,50,da controllare,da riesaminare
+provino,02-02,93,Provino in trazione,sì,Confronto fra diametro e lunghezza,fig-provino,2.4,36,33,sì,controllata nel PDF
+sforzo,02-02,93,Curva tensione deformazione,sì,Lettura della pendenza e del campo lineare,fig-sforzo,2.4,36,34,sì,controllata nel PDF
+carichi,02-02,96,Carichi elementari,sì,Torsione distinta dalle flessioni,fig-carichi,2.4,37,35,sì,controllata nel PDF
+trazuno,02-02,98,Trazione 1,sì,Griglia singola,fig-trazuno,2.4,38,36,sì,controllata nel PDF
+trazdue,02-02,99,Trazione 2,sì,Tassello scarico,fig-trazdue,2.4,38,37,sì,controllata nel PDF
+traztre,02-02,100,Trazione 3,sì,Assi ortogonali,fig-traztre,2.4,39,38,sì,controllata nel PDF
+trazquattro,02-02,101,Trazione 4,sì,Due compensatrici,fig-trazquattro,2.4,39,39,sì,controllata nel PDF
+trazcinque,02-02,102,Trazione 5,sì,Rami opposti con la stessa orientazione,fig-trazcinque,2.4,39,40,sì,controllata nel PDF
+flessuno,02-02,104,Flessione 1,sì,Longitudinali adiacenti nel circuito,fig-flessuno,2.4,40,41,sì,controllata nel PDF
+flessdue,02-02,105,Flessione 2,sì,Ordine delle trasversali,fig-flessdue,2.4,40,42,sì,controllata nel PDF
+flesstre,02-02,106,Flessione 3,sì,Raddoppio su entrambe le facce,fig-flesstre,2.4,40,43,sì,controllata nel PDF
+tubo,02-02,108,Tubo e sezione,sì,"Diametri esterno e interno, ripresa pp. 109 e 112",fig-tubo,2.4,41,44,sì,controllata nel PDF
+viste,02-02,110,Griglie sulle due facce del tubo,sì,Controllo della direzione dei tratti sensibili,fig-viste,2.4,41,45,sì,controllata nel PDF
+pontetubo,02-02,111,Numerazione delle resistenze,sì,Ripreso qui il circuito comune agli otto casi,fig-pontetubo,2.4,41,46,sì,controllata nel PDF
+polinomi,02-03,131,Coefficienti del denominatore di Butterworth dagli ordini 1 a 8,sì,"Figura della bozza, riesaminare con la sezione",fig-polinomi,2.6,44,47,da controllare,da riesaminare
+butter,02-03,134,Sezione attiva invertente,sì,"Figura della bozza, riesaminare con la sezione",fig-butter,2.6,44,48,da controllare,da riesaminare
+catena,02-03,140,Acquisizione del ponte fino al controllore,sì,"Figura della bozza, riesaminare con la sezione",fig-catena,2.7,45,49,da controllare,da riesaminare
+croce,02-04,172,Ricostruzione delle sei componenti dagli otto segnali,sì,"Figura della bozza, riesaminare con la sezione",fig-croce,3.1,47,50,da controllare,da riesaminare
+trave,03a degli utili,1,Mensola a due griglie opposte,sì,"Figura della bozza, riesaminare con la sezione",fig-trave,3.5,49,51,da controllare,da riesaminare
+corda,03b,274,Corda e normali uscenti nella prova di unicità,sì,"Figura della bozza, riesaminare con la sezione",fig-corda,4.3,52,52,da controllare,da riesaminare
+fit,03b,330,Identificazione della risposta normale dei provini S0 e S20,sì,"Figura della bozza, riesaminare con la sezione",fig-fit,4.6,54,53,da controllare,da riesaminare
+tactip,04-01,17,Struttura biomimetica e immagine interna,sì,"Figura della bozza, riesaminare con la sezione",fig-tactip,5.1,56,54,da controllare,da riesaminare
+riempi,04-01,59,Riempimento progressivo del campo di velocità,sì,"Figura della bozza, riesaminare con la sezione",fig-riempi,5.3,58,55,da controllare,da riesaminare
+densita,05,27,"Dalla densità al punto, alla regione e all’indice di deformazione",sì,"Figura della bozza, riesaminare con la sezione",fig-densita,6.2,65,56,da controllare,da riesaminare
+termocoppia,06,11,"Giunto di misura, riferimento e acquisizione",sì,"Figura della bozza, riesaminare con la sezione",fig-termocoppia,6.4,66,57,da controllare,da riesaminare
+calore,07,16,"Transitori a contatto con alluminio, vetro e legno",sì,"Figura della bozza, riesaminare con la sezione",fig-calore,6.9,68,58,da controllare,da riesaminare
+anello,08,6,Postazione locale e terminale remoto,sì,"Figura della bozza, riesaminare con la sezione",fig-anello,7.1,70,59,da controllare,da riesaminare
+nyquist,08,45,Margine di guadagno e margine di fase,sì,"Figura della bozza, riesaminare con la sezione",fig-nyquist,7.3,71,60,da controllare,da riesaminare
+porte,08,92,Rete a due porte con le due terminazioni,sì,"Figura della bozza, riesaminare con la sezione",fig-porte,7.8,73,61,da controllare,da riesaminare
+pc,09,14,Due controllori di passività a causalità di impedenza,sì,"Figura della bozza, riesaminare con la sezione",fig-pc,8.2,76,62,da controllare,da riesaminare
+ciclo,09,116,Dai sensori articolari all’amplificatore,sì,"Figura della bozza, riesaminare con la sezione",fig-ciclo,8.10,82,63,da controllare,da riesaminare
+ihip,09,126,Il punto di superficie deve rispettare la storia del contatto,sì,"Figura della bozza, riesaminare con la sezione",fig-ihip,8.10,82,64,da controllare,da riesaminare
