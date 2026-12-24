@@ -296,17 +296,105 @@ Questo è il caso sferico o cilindrico di p. 260 nella sezione che contiene le d
 Aumentare l'attrito aiuta la presa del § 4.1 perché rende disponibili più azioni tangenziali. Proprio la maggiore libertà di direzione rende più esigente il controllo della localizzazione. Se la disuguaglianza fallisce si perde una condizione sufficiente. Una distribuzione particolare può ancora dare un centroide rappresentativo. Rimane da capire quando le misure consentano di calcolarne uno e se sia l'unico.
 
 == Equazioni, esistenza e unicità
-#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 261-279 / loc. 36-54")
+#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 261–279 / loc. 36–54. Confronto con Bicchi et al., approfondimenti 03b, pp. 6–8, appendice 2 pp. 23–24 e figure 11–12.")
 
-Usiamo il riferimento $B$ del sensore. $c$ è il vettore dal polo $B$ al contatto, $f,m$ sono la forza e il momento rispetto a $B$ esercitati sul sensore, $p,q$ le azioni equivalenti in $c$. Sulla superficie regolare $S(c)=0$ scegliamo il gradiente uscente $n=nabla S/norm(nabla S)$. Il verso di compressione è quindi opposto a $n$.
-$ S(c)=0, quad p=f, quad m=q+c times p, quad q=xi n=K/2 nabla S(c), quad p^T n<0 . $ <its>
-Tre componenti di $c$, tre di $p$, tre di $q$ e lo scalare $K$ danno dieci incognite. Dopo aver eliminato $p,q$ restano quattro equazioni in quattro incognite. Un dato arbitrario può essere incompatibile. Per l’esistenza serve una risultante riconducibile a una distribuzione SF ammissibile. La convessità riguarda l’unicità di una soluzione esistente.
+=== Dalle sei misure al sistema di contatto
 
-Si confrontino due punti che producono lo stesso momento. La corda verde va da $c$ a $c'$.
-#ill("corda", 45%, [Corda e normali uscenti nella prova di unicità · 03b, p. 274]) <fig-corda>
-Poniamo $e=c'-c$. Uguagliando i momenti si ottiene $xi n=xi' n'+e times p$. Il prodotto scalare con $p$ elimina il termine misto.
-$ xi p^T n=xi' p^T n', quad xi e^T n=xi' e^T n' . $ <unicita>
-Per compressione, $xi$ e $xi'$ sono entrambi nulli o concordi. Nella geometria strettamente curva disegnata, $e^T n<0$ e $e^T n'>0$ per punti distinti, incompatibili con la seconda uguaglianza per torsioni concordi non nulle. Per torsioni nulle $e$ è parallelo a $p$. Solo l’intersezione entrante è compressiva. Per un tratto piano della superficie convessa i prodotti possono essere nulli. Con normale comune la prima uguaglianza dà $xi=xi'$, quindi la corda tangente dovrebbe essere parallela alla forza compressiva, impossibile. Su un profilo non convesso una retta può avere due ingressi. Il controesempio di p. 278 mostra la perdita della garanzia generale, senza affermare che ogni misura sia ambigua.
+Come si usa la forma nota di un ditale per interpretare sei canali di misura? Nella @fig-riferimento-its la terna con origine $B$ è solidale al trasduttore. I tre canali $F_x,F_y,F_z$ misurano le componenti della risultante $bold(f)$ in N. Le frecce curve $T_x,T_y,T_z$ identificano le componenti del momento $bold(m)$ in N m rispetto allo stesso polo. Assumiamo di avere già rimosso gli altri carichi noti e di aver ricondotto i segni alle azioni *sul sensore*. Se il sistema restituisce la reazione del supporto in equilibrio, si devono cambiare entrambi i segni.
+
+#ill("riferimento-its", 51%, [Terna di misura e superficie esterna del ditale. Fonte 03b, p. 261.]) <fig-riferimento-its>
+
+Un punto generico ha vettore posizione $bold(r)$ rispetto a $B$. Scegliamo una funzione scalare $S$ di classe $C^1$, negativa all'interno del corpo. La superficie è il livello zero. Per una curva $bold(r)(t)$ tracciata sulla superficie, derivare l'identità $S(bold(r)(t))=0$ dà $nabla S^T dot(bold(r))=0$. Ogni velocità tangente è dunque ortogonale al gradiente. Nei punti regolari il versore uscente è
+$ S(bold(r))=0, quad bold(n)(bold(r))=(nabla S(bold(r)))/norm(nabla S(bold(r))), quad nabla S(bold(r))!=0 . $ <normale-its>
+
+La continuità delle derivate da sola non esclude un gradiente nullo. Per esempio $S^3$ descrive lo stesso livello zero di $S$ ma ha gradiente $3 S^2 nabla S$ nullo su tutta la superficie. In corrispondenza di uno spigolo reale, invece, è la stessa normale geometrica a non essere univoca.
+
+Le pp. 262–265 chiedono di trovare la posizione $bold(c)$ del centroide e il sistema equivalente $bold(p),bold(q)$ applicato in quel punto. Nella @fig-bilancio-its si seguano le due frecce rettilinee parallele. Rappresentano la stessa forza. Le due frecce curve hanno significati diversi perché fra i poli c'è il vettore $bold(c)$.
+
+#ill("bilancio-its", 55%, [Momento al polo B e coppia locale nel centroide. Fonte 03b, p. 263.]) <fig-bilancio-its>
+
+Per un contatto SF la coppia locale è normale. Riprendiamo @riduzione-its chiamando $xi$ la torsione firmata $lambda$ del § 4.2 e introduciamo il moltiplicatore $K$ delle slide. Con $bold(n)=bold(n)(bold(c))$ le quattro relazioni delle pp. 266–268 sono
+$ S(bold(c)) &= 0, quad & bold(f) &= bold(p), \
+ bold(m) &= bold(q)+bold(c) times bold(p), quad & bold(q) &= xi bold(n)=K/2 nabla S(bold(c)) . $ <its>
+A queste uguaglianze si aggiunge il filtro di compressione stretta $bold(p)^T bold(n)<0$. Resta possibile una componente tangenziale. La condizione di normalità riguarda soltanto $bold(q)$, che può anche annullarsi o cambiare verso.
+
+*Perché il fattore un mezzo?* Con una forma quadratica compare un 2 nel gradiente. Il fattore lo cancella. Dalla normalizzazione di @normale-its segue $xi=K norm(nabla S)/2$. Se $S$ ha dimensione di lunghezza al quadrato, il gradiente ha dimensione di lunghezza, $K$ è in N e $xi$ in N m. Sostituendo $S$ con $a S$ per $a>0$ il parametro diventa $K/a$ e la torsione resta uguale. Per confrontare due implementazioni conviene perciò confrontare le coppie.
+
+=== Quante incognite rimangono?
+
+Le coordinate di $bold(c)$, le componenti di $bold(p)$ e $bold(q)$ e lo scalare $K$ danno $3+3+3+1=10$ incognite. Anche le equazioni scalari sono dieci, una geometrica e tre terne. $xi$ è soltanto un altro modo di rappresentare la stessa incognita scalare. Le frecce della p. 267 suggeriscono di sostituire la seconda e la quarta relazione nella terza. Risultano quattro equazioni nelle tre coordinate e in $K$,
+$ bold(g)_m=K/2 nabla S(bold(c))+bold(c) times bold(f)-bold(m)=bold(0),
+ quad S(bold(c))=0 . $ <ridotto-its>
+Il sistema è generalmente non lineare. Il solo conteggio non prova che ammetta una soluzione o che la soluzione sia unica. Per un punto di prova si calcola $bold(q)=bold(m)-bold(c) times bold(f)$. Se resta una componente di $bold(q)$ nel piano tangente, il punto non è un centroide SF.
+
+Un controllo particolarmente utile si ottiene moltiplicando il bilancio di momento per $bold(f)^T$. Il prodotto misto con due vettori uguali è nullo e si trova
+$ u=bold(f)^T bold(m)=bold(f)^T bold(q)=xi bold(f)^T bold(n),
+ quad xi=u/(bold(f)^T bold(n)) . $ <invariante-its>
+Spostando il polo di $bold(d)$ il momento cambia di $-bold(d) times bold(f)$ e $u$ resta invariato. Si misura in N² m. Per una soluzione compressiva $u=0$ equivale a torsione nulla, mentre per $u!=0$ il segno della torsione è opposto a quello di $u$. Per conoscerne il valore serve anche la normale. Un carico quasi tangente rende la divisione delicata.
+
+=== Esistenza e compatibilità fisica
+
+La p. 269 garantisce l'esistenza se i dati derivano da azioni che ammettono la riduzione SF sulla superficie assegnata. Si può costruire una misura compatibile scegliendo prima il contatto, poi le azioni locali e infine calcolando il torsore. Inversamente, dati sei numeri arbitrari, anche una superficie perfettamente regolare e convessa può non offrire alcun punto ammissibile.
+
+*Esempio svolto, dati compatibili.* Su una sfera di raggio 10 mm centrata in $B$ prendiamo il polo superiore $bold(c)=(0,0,10)^T$ mm. La normale è $bold(n)=(0,0,1)^T$. Siano $bold(f)=(2,0,-4)^T$ N e $xi=3$ N mm. Allora
+$ bold(c) times bold(f)=(0,20,0)^T "N mm", quad
+ bold(m)=(0,20,3)^T "N mm", quad u=-12 thin "N"^2 "mm" . $ <prova-its>
+Il rapporto fra componente tangenziale e compressione è $2/4="0,5"$. Per aderire serve almeno questo coefficiente di Coulomb. La capacità torsionale va verificata separatamente con il modello dell'area di contatto. Dai dati si ricava $xi=(-12)/(-4)=3$ N mm una volta nota la normale. Leggere il modulo di $bold(m)$ come torsione darebbe invece circa $"20,22"$ N mm.
+
+*Esempio svolto, nessuna soluzione.* Manteniamo il raggio e prendiamo $bold(f)=(0,0,-4)^T$ N e $bold(m)=(0,60,0)^T$ N mm. Il prodotto $u$ è nullo. Per @invariante-its la coppia locale deve annullarsi. Scrivendo $bold(c)=(x,y,z)^T$ in mm, il momento in N mm è $(-4 y,4 x,0)^T$. Servirebbero $y=0$ e $x=15$ mm, impossibile sulla sfera. Con 40 N mm al posto di 60 si avrebbe $x=10$ mm e $z=0$, cioè tangenza. Con 32 N mm si ottengono $x=8$ mm e $z=plus.minus 6$ mm. Solo $z=6$ mm dà $bold(f)^T bold(n)=-"2,4"$ N. L'altro punto richiederebbe trazione. Se il modello impone anche l'aderenza, la componente tangenziale di $"3,2"$ N richiede $mu>=4/3$.
+
+=== Unicità su un corpo convesso
+
+La proposizione delle pp. 270–271 riguarda una *garanzia per tutte le misure compatibili*. Per la frontiera completa e regolare di un corpo chiuso e limitato, con il solo vincolo di compressione sul verso della forza, questa garanzia vale se e solo se il corpo è convesso. L'unicità riguarda il centroide e le azioni equivalenti. Non si può risalire da queste alla mappa delle pressioni.
+
+Dimostriamo la sufficienza per assurdo. Nella @fig-corda le posizioni rossa e azzurra corrispondono a due candidati distinti con gli stessi dati. Le forze sono uguali per @its. I momenti locali possono essere diversi. Seguiamo la freccia verde delle pp. 272–275 e poniamo $bold(e)=bold(c)'-bold(c)$, con verso opposto a quello adottato nel confronto fra piano e superficie del § 4.2.
+
+#ill("corda", 39%, [Corda orientata e normali uscenti nella prova di unicità. Fonte 03b, p. 274.]) <fig-corda>
+
+Per convessità il corpo sta nel semispazio interno rispetto a ogni piano tangente. Il punto $bold(c)'$ è perciò dalla parte interna rispetto al piano in $bold(c)$ o sul piano stesso. Scambiando i punti cambia il verso della corda. Ne segue
+$ (bold(c)'-bold(c))^T bold(n)<=0, quad
+ (bold(c)-bold(c)')^T bold(n)'<=0 quad =>
+ quad bold(e)^T bold(n)<=0<=bold(e)^T bold(n)' . $ <supporti-its>
+Le disuguaglianze strette di p. 274 valgono nella geometria disegnata, dove la corda entra nell'interno del corpo. Manteniamo l'uguaglianza per includere superfici con segmenti rettilinei.
+
+Sottraiamo le due espressioni del momento in $B$ e riportiamo il termine di braccio a destra,
+$ bold(q)-bold(q)'=bold(c)' times bold(p)-bold(c) times bold(p)
+ =bold(e) times bold(p) quad =>
+ quad xi bold(n)=xi' bold(n)'+bold(e) times bold(p) . $ <corda-its>
+Il prodotto vettoriale è ortogonale a entrambi i fattori. Proiettando prima su $bold(p)$ e poi su $bold(e)$ si ottengono le due identità delle pp. 276–277,
+$ xi bold(p)^T bold(n)=xi' bold(p)^T bold(n)', quad
+ xi bold(e)^T bold(n)=xi' bold(e)^T bold(n)' . $ <unicita>
+Le due proiezioni della forza sulle normali sono strettamente negative. Dalla prima uguaglianza segue che o le torsioni sono entrambe nulle oppure hanno lo stesso segno. Esaminiamo i casi.
+
++ *Torsioni nulle.* Da @corda-its si ha $bold(e) times bold(p)=bold(0)$. Per punti distinti la corda è parallela alla forza. Se $bold(e)=t bold(p)$ con $t>0$, entrambi i prodotti in @supporti-its sono negativi. Se $t<0$ sono entrambi positivi. Entrambi i casi sono impossibili. Geometricamente, lungo la retta d'azione solo l'ingresso è compressivo.
++ *Torsioni concordi e non nulle.* Dalla seconda identità di @unicita si avrebbe $bold(e)^T bold(n)=(xi'/xi) bold(e)^T bold(n)'$ con rapporto positivo. Per @supporti-its questo richiede che entrambi i prodotti siano nulli. Sulla superficie strettamente convessa della figura si è già ottenuta una contraddizione.
++ *Corda tangente ai due estremi.* Il piano di supporto in $bold(c)$ contiene anche $bold(c)'$. È quindi di supporto anche lì. La regolarità rende unica la normale uscente, perciò $bold(n)'=bold(n)$. Dalla prima di @unicita segue $xi'=xi$ e da @corda-its la corda dovrebbe essere parallela alla forza. Una corda tangente non nulla non può essere parallela a una forza con componente normale strettamente negativa.
+
+Resta $bold(e)=bold(0)$. Fissato il punto, anche $bold(p)$ e $bold(q)$ sono determinati da @its. Il ragionamento sul piano spiega anche il ruolo della compressione nella formula del centro di pressione.
+
+=== Perché una rientranza può rendere indistinguibili due contatti
+
+Per la necessità la p. 278 cerca due punti per i quali la stessa direzione sia entrante. Se il corpo non è convesso, esiste un segmento con estremi interni che attraversa una parte esterna. Infatti si possono approssimare gli estremi di un segmento che viola la convessità con punti interni, conservando un punto nel tratto aperto esterno. Prolungando la retta, si incontrano almeno due tratti interni separati. Basta considerare attraversamenti trasversali.
+
+*Giustificazione geometrica.* Si può spostare di poco la retta parallelamente mantenendo i tre passaggi interno, esterno, interno. Le posizioni delle rette tangenti sono i valori critici della proiezione della superficie sul piano ortogonale alla retta. Vediamo perché occupano area nulla. In una carta regolare della superficie, dividiamo un rettangolo compatto di parametri in quadrati di lato $h$. In ogni quadrato che contiene una tangenza, la derivata della proiezione rispetto ai due parametri ha rango al più uno nel punto di tangenza. Infatti la direzione della retta è tangente e viene annullata dalla proiezione. La parte lineare manda quindi quel quadrato in un segmento lungo al più $C h$, con $C$ indipendente dal quadrato. Per continuità uniforme della derivata, lo scarto dalla parte affine è al più $epsilon(h) h$, con $epsilon(h) arrow.r 0$ per $h arrow.r 0$.
+
+L'immagine del quadrato sta in una striscia attorno al segmento di area al più $(C+2 epsilon(h)) 2 epsilon(h) h^2$. I quadrati sono al più una costante per $1/h^2$. L'area totale così coperta tende a zero. Basta un numero finito di queste carte ristrette per coprire la frontiera compatta. Quindi i valori critici non riempiono alcun disco e si può evitare la tangenza con uno spostamento arbitrariamente piccolo. Questa ricostruzione esplicita il passaggio dalla figura a una frontiera regolare completa.
+
+Orientiamo la retta e prendiamo due ingressi successivi $bold(c),bold(c)'$. Come nella @fig-rientranza-its poniamo $bold(e)=bold(c)'-bold(c)$. Per $a>0$ scegliamo una forza $bold(p)=a bold(e)$ e torsioni nulle. Allora
+$ bold(e)^T bold(n)<0, quad bold(e)^T bold(n)'<0, quad
+ bold(m)'-bold(m)=bold(e) times (a bold(e))=bold(0) . $ <doppio-its>
+La forza è compressiva in entrambi i punti e la cella restituisce lo stesso torsore. È sufficiente una misura ambigua a far cadere la garanzia. Un'altra retta potrebbe incontrare il medesimo corpo in un solo tratto.
+
+#ill("rientranza-its", 58%, [Retta con quattro intersezioni. Fonte 03b, p. 278. Per il verso delle azioni si veda il controllo nel testo.]) <fig-rientranza-its>
+
+#nota("Controllo dei versi")[Nella riproduzione di p. 278 la freccia indicata con $bold(p)$ punta a destra, come le componenti orizzontali delle normali. In quel verso i due contatti marcati sarebbero uscenti. Le disuguaglianze di p. 278 e la relazione (24) nell'appendice 2 di Bicchi et al. richiedono di percorrere la retta da $bold(c)$ a $bold(c)'$, dunque verso sinistra. Il punto a sinistra è disegnato leggermente fuori dal profilo. Va inteso sull'intersezione con il fianco della rientranza.]
+
+*Verifica numerica indipendente.* Consideriamo un toro con raggio maggiore 15 mm e raggio della sezione 5 mm. Scegliamo un asse di simmetria parallelo a $z$ e centro $(0,3,0)^T$ mm. La retta $y=3$, $z=0$ attraversa due intervalli pieni, da $-20$ a $-10$ e da $10$ a $20$ mm. Percorrendola da destra a sinistra, gli ingressi hanno $x=20$ e $x=-10$ mm. Le normali uscenti sono entrambe $(1,0,0)^T$.
+
+Poniamo $bold(p)=(-2,0,0)^T$ N e $bold(q)=bold(0)$. La compressione è 2 N in entrambi i casi. Il prodotto $(x,3,0)^T times (-2,0,0)^T$ dà $(0,0,6)^T$ N mm indipendentemente da $x$. I due punti distano 30 mm e restano indistinguibili anche per una misura ideale. L'accessibilità della cavità da parte di uno specifico oggetto potrebbe escludere uno dei punti. Sarebbe un'informazione geometrica aggiuntiva.
+
+La distinzione della p. 279 ha una conseguenza operativa. Prima si cercano i candidati, poi si controllano la superficie, il bilancio di momento e la compressione. Su un corpo convesso, se un candidato supera i controlli, la ricerca di un secondo centroide è superflua. Resta da costruire un metodo per ottenere il primo.
+
 == Soluzione analitica sull’ellissoide
 #fonte("03b_Force_Sensing_pp226-333.pdf · orig. 280-291 / loc. 55-66")
 
