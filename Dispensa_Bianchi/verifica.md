@@ -1,8 +1,8 @@
 # Verifica progressiva
 
-PDF di 79 pagine. A 4–24, B 25–35, C 36–39, D 40–44, E 45–52, F 53–58, G 59–64, H 65–72. Glossario e laboratori 73–75, formule 76–77, figure 78–79. Verificati 850 collegamenti con pagina interna valida, 114 gruppi numerati e 42 immagini. Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
+PDF di 84 pagine. A 4–24, B 25–40, C 41–44, D 45–49, E 50–57, F 58–63, G 64–69, H 70–77. Glossario e laboratori 78–80, formule 81–82, figure 83–84. Verificati 910 collegamenti con pagina interna valida, 121 gruppi numerati e 50 immagini. Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
 
-Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02 pp. 64–78 si raggiungono 92 letture, 78 verifiche didattiche, 11 pagine organizzative e tre da chiarire. Restano 841 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
+Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02 pp. 64–92 si raggiungono 106 letture, 92 verifiche didattiche, 11 pagine organizzative e tre da chiarire. Restano 827 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
 
 ## Riscontri di A
 
@@ -15,6 +15,8 @@ Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabell
 
 - §§ 2.1–2.2, pp. 25–31 del PDF controllate. Due esempi numerici principali. La griglia da 120 Ω a 1000 µm/m dà nel modello a volume costante 0,24012 Ω di variazione, contro 0,24 Ω al primo ordine. Il ricalcolo dai potenziali dei nodi a 5 V restituisce 2,4975025 mV, 5 mV e 10 mV. Errore del quarto pari allo 0,1% sul valore esatto.
 - Controllati segni delle maglie, bilanciamento, limite di piccola deformazione, numerazione dei rami e impaginazione delle frazioni. Le pp. 77 e 78 ripetono lo stesso pannello e scambiano 2 e 4 rispetto alle pp. 71–76. Nella verifica del circuito si devono cambiare i denominatori. L'espressione lineare rimane invariata.
+- § 2.3 confrontato con le pp. 79–92, incluse le formule nelle immagini e i nodi del ponte disteso. Controllo visivo del PDF alle pp. 31–36. Verificata la posizione della presa di misura, sul terzo filo a p. 86 e sul secondo a p. 88. I fili di eccitazione di p. 91 introducono un fattore comune di scala. Le pp. 84–91 richiedono attenzione alla polarità del voltmetro, ricavata imponendo il segno positivo del ramo 1.
+- Quattro esempi numerici aggiunti. Riscontro Python delle differenze termiche (75 µV), dei cavi a due e tre fili (819,67 e 413,22 µV nei due casi di deriva, zero a tre fili identici, attenuazione 0,991736), del ponte remoto (4,91803 V e 9,83607 mV) e del parallelo da 1 GΩ (scarto relativo in modulo 1,20 × 10⁻⁷). L'incertezza d'installazione di p. 92 non è stata trasformata in una deviazione standard.
 
 ## Lettura dei registri
 

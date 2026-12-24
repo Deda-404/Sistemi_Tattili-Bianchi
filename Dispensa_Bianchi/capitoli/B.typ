@@ -138,21 +138,128 @@ Se invece una griglia longitudinale e una trasversale sentono $x_1=x$ e $x_2=-nu
 Per il quarto la sostituzione diretta dà $5 dot "0,002"/"4,004"$ V. Lo scarto rispetto alla retta è circa 2,50 µV, cioè lo 0,1% del valore esatto. Per il mezzo le due variazioni cambiano la divisione di tensione senza cambiare la corrente totale del ramo. Il ponte intero fa muovere i due nodi in versi opposti e raddoppia ancora la differenza. Per scegliere la configurazione reale serve ora distinguere le deformazioni che cambiano segno da quelle che interessano tutti i rami nello stesso verso. La p. 78 segnala in particolare che la temperatura può produrre variazioni resistive comparabili a quelle meccaniche.
 
 == Temperatura e resistenza dei cavi
-#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 79-92 / loc. 16-29")
+#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 79–92 / loc. 16–29")
 
-Una variazione $Delta T$ modifica la resistività e dilata in modo diverso materiale e griglia. Indicando con $alpha_r$ il coefficiente resistivo e con $alpha_m,alpha_g$ quelli di dilatazione, tutti per grado, si sommano al primo ordine $Delta R_r=R_0 alpha_r Delta T$ e la risposta alla deformazione apparente $(alpha_m-alpha_g)Delta T$.
-$ (Delta R_(Delta T))/R_0=Delta T (alpha_r+K(alpha_m-alpha_g)), quad epsilon_1-epsilon_2=(epsilon_"mecc"+epsilon_a)-epsilon_a . $ <termoponte>
-Qui $epsilon_a$ designa la deformazione apparente. La seconda griglia deve seguire la stessa temperatura sullo stesso materiale senza sentire il carico. Un gradiente termico lascia un residuo.
+=== Perché il ponte può indicare una forza a vuoto?
 
-Anche i fili di rame cambiano resistenza. Se un ramo comprende un gruppo $S$ di fili in serie, poniamo $r_S=sum_(i in S) R_(c i)$. Dividendo $Delta r_S=r_S beta_c Delta T$ per la resistenza del ramo e per $K$ si ricava l’errore equivalente.
-$ epsilon_(a c S)=1/K r_S/(R_0+r_S) beta_c Delta T, quad E_"err" approx (V K)/4 (epsilon_(a c 1)-epsilon_(a c 2)+epsilon_(a c 3)-epsilon_(a c 4)). $ <fili>
-Nella somma finale gli indici identificano i rami. Per esempio a otto fili i gruppi $S$ sono nell’ordine $(1,2)$, $(3,4)$, $(5,6)$ e $(7,8)$. Il primo coefficiente vale $(R_(c 1)+R_(c 2)) beta_c Delta T/(K(R_0+R_(c 1)+R_(c 2)))$. In questo gruppo di schemi la numerazione va letta localmente.
-#table(columns:(1fr,2.4fr),[Collegamento],[Come si distribuisce la resistenza],
-[Quarto, 2 fili],[Entrambi i fili nel ramo attivo. Si sommano e la deformazione apparente rimane.],
-[Quarto, 3 fili],[Un filo per ramo adiacente. Il terzo è sulla diagonale ad alta impedenza.],
-[Mezzo, 4 o 3 fili],[Due coppie uguali su rami adiacenti oppure due fili simmetrici e presa centrale quando le griglie sono vicine.],
-[Intero, 8 o 4 fili],[Otto fili danno quattro coppie da combinare con segno alterno. Con ponte locale a quattro fili si portano fuori alimentazione e misura.])
-La cancellazione richiede fili equivalenti alla stessa temperatura. La caduta sui fili di alimentazione può comunque modificare l’eccitazione effettiva. Collante e supporto devono isolare la griglia, evitando percorsi in parallelo. La p. 92 indica isolamento dell’ordine di migliaia di MΩ, incertezza aggiuntiva d’installazione circa ±1–3% e protezione dai campi mediante schermatura.
+Immaginiamo di azzerare una pinza a freddo e di lasciarla aperta mentre si riscalda il motore. Se la resistenza della griglia aumenta, il quarto di ponte fornisce un segnale positivo anche senza contatto. Per interpretarlo occorre distinguere ciò che accade nel materiale resistivo, nel vincolo fra griglia e pezzo e nei fili che raggiungono l'elettronica.
+
+Fissiamo una temperatura di riferimento $T_0$ alla quale la griglia ha resistenza $R_0$. Poniamo $Delta T=T-T_0$. Gli incrementi hanno lo stesso valore numerico in kelvin e in gradi Celsius. Usiamo coefficienti in $ "K"^(-1)$ costanti nell'intervallo in esame. La lettera $K$ in corsivo indica invece il fattore adimensionale della griglia.
+
+*Resistività.* La p. 79 chiama $alpha_p$ il coefficiente termico della resistività. Nell'intorno del riferimento $rho(T)-rho_0 approx rho_0 alpha_p Delta T$. Per isolare questo effetto teniamo fissa la geometria. Moltiplicando entrambi i membri per $l_0/A_0$ e usando $R_0=rho_0 l_0/A_0$ otteniamo $Delta R_rho approx R_0 alpha_p Delta T$.
+
+*Dilatazione differenziale.* Su una base iniziale $l$ il materiale del pezzo si allungherebbe liberamente di $l alpha_m Delta T$. Una griglia libera si allungherebbe di $l alpha_g Delta T$. Se l'adesione è perfetta e il pezzo impone la sua dilatazione alla griglia, quest'ultima deve recuperare la differenza $l(alpha_m-alpha_g)Delta T$. Dividendo per $l$ si trova la deformazione imposta rispetto alla dilatazione libera della griglia. Per @estens il secondo contributo resistivo è quindi $R_0 K(alpha_m-alpha_g)Delta T$. Il suo segno si inverte scambiando l'ordine dei coefficienti.
+
+Nell'approssimazione delle pp. 79–80 si trascurano prodotti di incrementi, variazioni di $K$ ed effetti ulteriori di vincolo. Sommiamo i due contributi. Dividendo ancora per $K!=0$ si trova la deformazione meccanica che produrrebbe la medesima lettura, detta *deformazione apparente*.
+$ (Delta R_(Delta T))/R_0 approx (alpha_p+K(alpha_m-alpha_g))Delta T,
+ quad t=(Delta R_(Delta T))/(K R_0) approx (alpha_p/K+alpha_m-alpha_g)Delta T . $ <termoponte>
+
+Anche con dilatazioni uguali resta il contributo di resistività. Viceversa una deriva totale nulla può derivare dalla cancellazione di due termini non nulli. Il modello descrive i due effetti separati nella lezione. Se si dispone già della curva di risposta a vuoto della griglia incollata su quel materiale, sommarvi nuovamente entrambi i contributi può contare due volte la stessa deriva. Un pezzo trattenuto agli estremi può inoltre sviluppare tensioni meccaniche reali al riscaldamento. La prova a vuoto deve riprodurre i vincoli dell'applicazione.
+
+=== Una seconda griglia come riferimento
+
+Nella @fig-compensa seguiamo il percorso delle forze. Le frecce tirano il pezzo forato, mentre il tassello separato è scarico. Nella @fig-mezzo seguiamo invece la corrente. Le griglie occupano i due rami superiori che hanno un estremo in comune. Si torna qui alla numerazione di p. 71.
+
+#grid(columns:(1.3fr,1fr),gutter:10pt,
+ align(horizon)[#ill("compensa", 100%, [Griglia attiva e provino scarico. Fonte 02-02, p. 81.]) <fig-compensa>],
+ align(horizon)[#ill("mezzo", 87%, [Rami adiacenti 1 e 2. Fonte 02-02, p. 82.]) <fig-mezzo>])
+
+A p. 82 il pedice $1a$ identifica il contributo del carico sulla prima griglia. Chiamiamolo $epsilon_"m"$. Scriviamo $t_1,t_2$ per le due deformazioni apparenti di @termoponte. Con griglie uguali e resistori di completamento stabili, nella @somma entrano $x_1=K(epsilon_"m"+t_1)$, $x_2=K t_2$ e $x_3=x_4=0$. Ne segue
+$ (Delta E_0)/E_b approx K/4 (epsilon_"m"+t_1-t_2) approx K/4 epsilon_"m" quad "se" quad t_1=t_2 . $ <compensazione>
+
+La compensatrice deve essere sullo stesso materiale, con la stessa risposta termica, alla stessa temperatura e fuori dal percorso del carico. Il segnale utile rimane quello di un quarto di ponte. Una seconda griglia in compressione raddoppierebbe la sensibilità soltanto se la sua deformazione meccanica fosse opposta a quella della prima. Una seconda griglia tesa allo stesso modo cancellerebbe anche la forza.
+
+*Esempio costruito.* Con $alpha_p=20 dot 10^(-6) " K"^(-1)$, $alpha_m-alpha_g=5 dot 10^(-6) " K"^(-1)$ e $K=2$ si ottengono 15 µm/m per kelvin. Aumenti rispettivamente di 10 e 8 K producono 150 e 120 µm/m apparenti. Rimangono 30 µm/m a carico nullo, pari a $5 dot (2/4) dot 30 dot 10^(-6)$ V, ossia 75 µV a 5 V. Un gradiente vicino al motore può perciò essere importante anche a regime. Durante il riscaldamento contano anche le diverse velocità con cui tassello e pezzo raggiungono la temperatura finale.
+
+=== Dal filo al ramo del ponte
+
+Con cavi lunghi alcuni metri il ponte può sbilanciarsi anche se le griglie sono perfettamente compensate. Lo schema di p. 83 si legge individuando prima i nodi in cui la corrente si divide. Un filo attraversato dalla corrente della griglia fa parte del ramo. Un filo che va soltanto all'ingresso del voltmetro porta idealmente corrente nulla. Un filo comune a tutto il ponte modifica invece la tensione disponibile per l'eccitazione.
+
+#nota("Convenzione per gli schemi delle pp. 84–91")[
+Indichiamo con $V$ l'alimentazione e con $E$ la lettura, in volt. Nei primi disegni $R_1$ è in alto a destra, $R_2$ in basso a destra. Per ottenere il segno positivo del ramo 1 nelle formule leggiamo il potenziale sinistro meno il destro. Aumentando $R_1$ scende il potenziale destro. Il simbolo del voltmetro da solo non assegna la polarità.
+]
+
+Sia $S$ l'insieme dei fili in serie con una griglia. Indichiamo con $R_(c i)$ la resistenza iniziale del filo $i$ e con $beta_i$ il suo coefficiente termico relativo. Il ramo a riposo vale $R_0+r_S$, dove $r_S$ è la somma delle resistenze dei fili. Per piccoli incrementi di temperatura la variazione della serie è la somma delle variazioni individuali. Dividiamola per il valore dell'intero ramo e poi per $K$, come se fosse dovuta a una griglia ideale.
+$ r_S=sum_(i in S) R_(c i), quad
+ t_S=(sum_(i in S) R_(c i) beta_i Delta T_i)/(K(R_0+r_S))
+ =1/K r_S/(R_0+r_S) beta_c Delta T . $ <fili>
+L'ultima uguaglianza vale a coefficiente e salto termico comuni. La quantità $t_S$ è indicata nelle slide con $epsilon_(a c)$ seguito dagli indici dei fili. L'uscita dovuta ai cavi si trova moltiplicando la somma alternata dei $t_S$ per $V K/4$ per partitori inizialmente simmetrici. Se questa ipotesi cade si devono usare i pesi di @pesi-ponte con gli indici adattati.
+
+*Effetto sulla sensibilità.* Se varia anche la griglia, il contributo meccanico al numeratore è $K R_0 epsilon_"m"$. Normalizzando allo stesso modo,
+$ (Delta R_"ramo")/(R_0+r_S) approx K (lambda_S epsilon_"m"+t_S),
+ quad lambda_S=R_0/(R_0+r_S) . $ <attenuazione-cavi>
+Qui $lambda_S$ è il fattore di attenuazione della sensibilità, distinto dal simbolo per il GF a p. 69. Una coppia di rami identici può cancellare la deriva a vuoto pur conservando $lambda_S<1$. Si può verificare questo effetto applicando un carico noto dopo l'azzeramento.
+
+=== Quarto di ponte a due e a tre fili
+
+Confrontiamo il punto in cui termina la linea centrale nella @fig-duefili e nella @fig-trefili. A due fili il nodo di misura è vicino allo strumento. A tre fili si trasferisce il punto di lettura fino al morsetto della griglia.
+
+#grid(columns:(1fr,1fr),gutter:10pt,
+ align(horizon)[#ill("duefili", 100%, [Ritorno in serie alla griglia. Fonte 02-02, pp. 84–85.]) <fig-duefili>],
+ align(horizon)[#ill("trefili", 100%, [Presa remota sul filo 3. Fonte 02-02, p. 86.]) <fig-trefili>])
+
+*A due fili.* Il percorso dall'alto al nodo di misura attraversa il filo 1, la griglia e il filo 2. La resistenza dei due fili sbilancia già il ponte a temperatura iniziale se tutti i resistori valgono $R_0$. Ponendo $r=R_(c 1)+R_(c 2)$, la lettura a riposo è $E/V=1/2-R_0/(2R_0+r)=r/(2(2R_0+r))$. Sottrarre questo offset non impedisce a $r$ di cambiare. Per la p. 84 $Delta r=r beta_c Delta T$. Dalla @fili si ottiene il risultato di p. 85,
+$ t_(12)=((R_(c 1)+R_(c 2)) beta_c Delta T)/(K(R_0+R_(c 1)+R_(c 2))), quad E_"err" approx (V K)/4 t_(12) . $ <due-cavi>
+Il fattore un quarto vale dopo ripristino della simmetria dei partitori oppure in buona approssimazione per $r << R_0$. Con il solo azzeramento digitale la derivata dà $E_"err"/V approx (R_0 Delta r)/(2R_0+r)^2$.
+
+*A tre fili.* Ora il filo 1 è in serie con $R_1$, il 2 con $R_2$ e il 3 porta il potenziale del nodo remoto al voltmetro. Per indicare un solo filo usiamo il suo indice. Con uguali salti termici
+$ E_"err" approx (V K)/4 (t_1-t_2)
+ = V/4 (R_(c 1)/(R_0+R_(c 1))-R_(c 2)/(R_0+R_(c 2))) beta_c Delta T . $ <tre-cavi>
+I pedici dei $t$ in questa espressione si riferiscono ai cavi. A parità di resistenze e percorsi termici la parentesi si annulla. A vuoto la cancellazione è esatta anche per variazioni finite uguali, perché il punto medio destro rimane a $V/2$. Se l'ingresso assorbe corrente, sul terzo filo compare una caduta. Il confronto d'impedenza di @carico va applicato all'intera sorgente vista dal voltmetro.
+
+*Esempio costruito.* Con $R_0=120$ Ω, $K=2$, due fili da 1 Ω, $beta_c="0,004" " K"^(-1)$ e $Delta T=10$ K la serie aumenta di 0,08 Ω. A due fili si hanno $t_(12)="0,08"/(2 dot 122) approx 328 dot 10^(-6)$ e circa 820 µV a 5 V. A tre fili i due termini sono entrambi $"0,04"/(2 dot 121) approx 165 dot 10^(-6)$ e si cancellano. La sensibilità meccanica è però moltiplicata per $120/121 approx "0,9917"$. Se soltanto il primo filo si riscalda di 10 K rimangono circa 413 µV. Il cablaggio funziona per simmetria termica, non per il semplice conteggio dei conduttori.
+
+=== Mezzo ponte con griglie separate o vicine
+
+Osserviamo la biforcazione della diagonale nella @fig-quattromezzo. La giunzione fra i rami è presso il voltmetro. Nella @fig-tremezzo è invece sul pezzo e i due terminali interni delle griglie possono essere uniti localmente.
+
+#grid(columns:(1fr,1fr),gutter:10pt,
+ align(horizon)[#ill("quattromezzo", 100%, [Due coppie di collegamenti. Fonte 02-02, p. 87.]) <fig-quattromezzo>],
+ align(horizon)[#ill("tremezzo", 100%, [Presa remota sul filo 2. Fonte 02-02, p. 88.]) <fig-tremezzo>])
+
+A quattro fili il ramo superiore contiene la coppia 1, 2 e quello inferiore la coppia 3, 4. In @fili si sostituiscono quindi $r_(12)=R_(c 1)+R_(c 2)$ e $r_(34)=R_(c 3)+R_(c 4)$. A tre fili rimangono in serie alle griglie soltanto 1 e 3. Il filo di lettura è ora il 2. Applicando il segno positivo del ramo alto e quello negativo del ramo basso si ha
+$ E_"err,4" approx (V K)/4 (t_(12)-t_(34)), quad
+ E_"err,3" approx (V K)/4 (t_1-t_3) . $ <mezzo-cavi>
+Se le due griglie sono lontane può essere utile riportarne separatamente i terminali allo strumento. Quando sono vicine si risparmia un conduttore con il secondo collegamento. In quest'ultimo caso la resistenza di un eventuale tratto lungo fra le griglie tornerebbe però a far parte del partitore. A parità di diametro e materiale, percorsi più lunghi hanno resistenza maggiore per la stessa legge che ha portato a @resistivita.
+
+Per griglie con deformazioni opposte $+epsilon$ e $-epsilon$ e uguale attenuazione $lambda_S$, i termini meccanici danno $E_"m"/V approx K lambda_S epsilon/2$ mentre i termini termici dei fili uguali si sottraggono. Una differenza di attenuazione fra i rami lascia passare anche parte di una deformazione meccanica comune. Questo sarà importante quando occorrerà distinguere trazione e flessione.
+
+=== Ponte intero a otto fili
+
+La @fig-ottofili rappresenta lo stesso ponte di quattro resistenze in forma distesa. Gli archetti sono scavalcamenti senza contatto elettrico. I punti neri indicano invece le giunzioni. Seguire le due linee di alimentazione prima di individuare la diagonale evita di interpretare le quattro griglie come una sola serie.
+
+#ill("ottofili", 62%, [Quattro griglie riportate separatamente allo strumento. Fonte 02-02, p. 89.]) <fig-ottofili>
+
+Dal positivo della sorgente si raggiunge la giunzione fra i fili 2 e 3. Da lì il primo partitore attraversa la griglia 1, incontra il nodo sinistro del voltmetro fra i fili 1 e 8, poi attraversa la griglia 4. L'altro percorso attraversa le griglie 2 e 3 con presa fra i fili 4 e 5. Entrambi terminano alla giunzione fra 6 e 7. Per dare segno positivo a un incremento di $R_1$ si legge qui il potenziale del secondo punto medio meno quello del primo.
+
+Per ogni griglia i due fili portano la stessa corrente. Alla prima si associa la coppia 1, 2 e così via fino alla quarta, cui corrisponde la coppia 7, 8. La p. 90 applica a ciascuna coppia la stessa costruzione della @due-cavi. Per coefficiente e temperatura comuni si ottiene
+$ t_(i j)=((R_(c i)+R_(c j)) beta_c Delta T)/(K(R_0+R_(c i)+R_(c j))), quad
+ E_"err" approx (V K)/4 (t_(12)-t_(34)+t_(56)-t_(78)) . $ <otto-cavi>
+È sufficiente che le somme dei contributi positivi e negativi siano uguali al primo ordine. L'uguaglianza di tutte e quattro le coppie realizza questa condizione in modo immediato. Se invece si riscalda la sola coppia 5, 6, il suo contributo entra con lo stesso segno di quello della prima griglia.
+
+=== Ponte intero locale a quattro fili
+
+Nella @fig-quattrointero il ponte è chiuso presso le griglie. Dei quattro fili che lo raggiungono, il primo e il terzo portano corrente di alimentazione, il secondo e il quarto misurano i potenziali dei punti intermedi. La p. 91 propone il solo schema. Ricaviamo la conseguenza sulla sensibilità.
+
+#ill("quattrointero", 71%, [Alimentazione e lettura separate, ponte remoto. Fonte 02-02, p. 91.]) <fig-quattrointero>
+
+*Ricostruzione circuitale.* Con voltmetro ideale i fili 2 e 4 non introducono cadute. Visto dalla sorgente, il ponte è il parallelo della serie di sinistra $R_4+R_3$ e della serie di destra $R_1+R_2$. A riposo con quattro griglie uguali ciascuna serie vale $2R_0$, dunque il parallelo vale $R_0$. La corrente totale è $I=V/(R_(c 1)+R_"eq"+R_(c 3))$. Moltiplicando per il carico equivalente troviamo l'eccitazione effettiva,
+$ R_"eq"=((R_4+R_3)(R_1+R_2))/(R_1+R_2+R_3+R_4),
+ quad E_b=V R_"eq"/(R_(c 1)+R_"eq"+R_(c 3)) . $ <eccitazione-cavi>
+Con un ponte da 120 Ω e due fili di alimentazione da 1 Ω, 5 V alla sorgente diventano $5 dot 120/122 approx "4,918"$ V sul ponte. Un rapporto di 2 mV/V produce circa 9,84 mV. A equilibrio il segnale differenziale è comunque nullo. Sotto carico, se i fili si riscaldano, il divisore cambia e con esso il segnale. Dividere per la sola tensione a monte non elimina questa variazione. Per una misura raziometrica occorre sapere quale tensione viene effettivamente usata come riferimento.
+
+=== Isolamento e diagnosi di un errore
+
+Supporto e collante devono trasmettere la deformazione mantenendo la griglia elettricamente isolata. La p. 92 indica per l'isolamento verso massa almeno l'ordine delle migliaia di MΩ. Distinguiamo il valore misurato verso massa da una resistenza parassita direttamente ai capi della griglia. L'effetto di una dispersione verso massa dipende dal punto di connessione e dal riferimento del circuito.
+
+*Caso limite calcolabile.* Se una resistenza $R_p$ chiude un percorso in parallelo alla griglia, a parità di tensione le due correnti si sommano. Da $1/R'=1/R_0+1/R_p$ otteniamo $R'=R_0 R_p/(R_0+R_p)$. Sottraendo $R_0$ e dividendo per $R_0$ resta $-R_0/(R_0+R_p)$. Il segno è negativo, come per una compressione con $K>0$. Per $R_0=120$ Ω e $R_p=10^9$ Ω il modulo relativo è circa $"1,2" dot 10^(-7)$. Una riduzione dell'isolamento aumenta l'errore.
+
+La stessa pagina attribuisce all'installazione un'incertezza aggiuntiva indicativa di circa ±1–3%. Non specifica una distribuzione statistica né la grandezza di normalizzazione. Sarebbe improprio usarla automaticamente come deviazione standard. Contro l'accoppiamento di campi elettrici e magnetici vengono indicati cavi schermati e rivestimenti protettivi. Una schermatura non corregge la resistenza serie dei fili.
+
+#nota("Prova ragionata sulla pinza")[
+Confrontiamo lo zero e la lettura con un carico campione prima e dopo il riscaldamento. Se si sposta lo zero, controlliamo differenze termiche fra i rami e dispersioni. Se cambia soprattutto la differenza tra lettura carica e scarica, controlliamo l'eccitazione locale e l'attenuazione. Le due osservazioni orientano la diagnosi ma non identificano da sole una causa univoca. Resta ora da scegliere dove montare le griglie per escludere i carichi indesiderati.
+]
+
 == Selezionare trazione o flessione con il cablaggio
 #fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 93-113 / loc. 30-50")
 
