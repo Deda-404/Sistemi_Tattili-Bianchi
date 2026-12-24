@@ -85,18 +85,23 @@ rete-simmetrica,02-03,151–152,Schema didattico nativo Typst,sì,"Ricostruzione
 ina333,02-03,154,INA333 con traslazione,sì,Distinzione riferimento e alimentazione,fig-ina333,2.7,59,64,sì,controllata nel PDF
 cascata,02-03,157,Parametri della cascata,sì,Riprodotto lo schema incompleto con avvertenza,fig-cascata,2.7,60,65,sì,controllata nel PDF
 poli4,02-03,158,Poli e fattori di secondo ordine,sì,Colore delle coppie associato alle due sezioni,fig-poli4,2.7,60,66,sì,controllata nel PDF
-croce,02-04,172,Ricostruzione delle sei componenti dagli otto segnali,sì,"Figura della bozza, riesaminare con la sezione",fig-croce,3.1,63,67,da controllare,da riesaminare
-trave,03a degli utili,1,Mensola a due griglie opposte,sì,"Figura della bozza, riesaminare con la sezione",fig-trave,3.5,65,68,da controllare,da riesaminare
-corda,03b,274,Corda e normali uscenti nella prova di unicità,sì,"Figura della bozza, riesaminare con la sezione",fig-corda,4.3,68,69,da controllare,da riesaminare
-fit,03b,330,Identificazione della risposta normale dei provini S0 e S20,sì,"Figura della bozza, riesaminare con la sezione",fig-fit,4.6,70,70,da controllare,da riesaminare
-tactip,04-01,17,Struttura biomimetica e immagine interna,sì,"Figura della bozza, riesaminare con la sezione",fig-tactip,5.1,72,71,da controllare,da riesaminare
-riempi,04-01,59,Riempimento progressivo del campo di velocità,sì,"Figura della bozza, riesaminare con la sezione",fig-riempi,5.3,74,72,da controllare,da riesaminare
-densita,05,27,"Dalla densità al punto, alla regione e all’indice di deformazione",sì,"Figura della bozza, riesaminare con la sezione",fig-densita,6.2,81,73,da controllare,da riesaminare
-termocoppia,06,11,"Giunto di misura, riferimento e acquisizione",sì,"Figura della bozza, riesaminare con la sezione",fig-termocoppia,6.4,82,74,da controllare,da riesaminare
-calore,07,16,"Transitori a contatto con alluminio, vetro e legno",sì,"Figura della bozza, riesaminare con la sezione",fig-calore,6.9,84,75,da controllare,da riesaminare
-anello,08,6,Postazione locale e terminale remoto,sì,"Figura della bozza, riesaminare con la sezione",fig-anello,7.1,86,76,da controllare,da riesaminare
-nyquist,08,45,Margine di guadagno e margine di fase,sì,"Figura della bozza, riesaminare con la sezione",fig-nyquist,7.3,87,77,da controllare,da riesaminare
-porte,08,92,Rete a due porte con le due terminazioni,sì,"Figura della bozza, riesaminare con la sezione",fig-porte,7.8,89,78,da controllare,da riesaminare
-pc,09,14,Due controllori di passività a causalità di impedenza,sì,"Figura della bozza, riesaminare con la sezione",fig-pc,8.2,92,79,da controllare,da riesaminare
-ciclo,09,116,Dai sensori articolari all’amplificatore,sì,"Figura della bozza, riesaminare con la sezione",fig-ciclo,8.10,98,80,da controllare,da riesaminare
-ihip,09,126,Il punto di superficie deve rispettare la storia del contatto,sì,"Figura della bozza, riesaminare con la sezione",fig-ihip,8.10,98,81,da controllare,da riesaminare
+adc-in,02-03,160,Rete RC davanti all'ADC,sì,Segnale e centraggio sui due ingressi,fig-adc-in,2.8,62,67,sì,controllata nel PDF
+delta-sigma,02-03,162,"Modulazione, filtro e decimazione",sì,Distingue frequenza interna e frequenza dei dati,fig-delta-sigma,2.8,63,68,sì,controllata nel PDF
+adc-spi,02-03,162,Catena interna fino al bus,sì,PGA e lettura dei dati,fig-adc-spi,2.8,63,69,sì,controllata nel PDF
+rumore-q,02-03,163,Spettro prima del sovracampionamento,sì,Stesso grafico a sinistra a p. 164,fig-rumore-q,2.8,64,70,sì,controllata nel PDF
+decima,02-03,164,Sovracampionamento e filtro digitale,sì,Confronto di banda e potenza residua,fig-decima,2.8,64,71,sì,controllata nel PDF
+croce,02-04,172,Ricostruzione delle sei componenti dagli otto segnali,sì,"Figura della bozza, riesaminare con la sezione",fig-croce,3.1,70,72,da controllare,da riesaminare
+trave,03a degli utili,1,Mensola a due griglie opposte,sì,"Figura della bozza, riesaminare con la sezione",fig-trave,3.5,72,73,da controllare,da riesaminare
+corda,03b,274,Corda e normali uscenti nella prova di unicità,sì,"Figura della bozza, riesaminare con la sezione",fig-corda,4.3,75,74,da controllare,da riesaminare
+fit,03b,330,Identificazione della risposta normale dei provini S0 e S20,sì,"Figura della bozza, riesaminare con la sezione",fig-fit,4.6,77,75,da controllare,da riesaminare
+tactip,04-01,17,Struttura biomimetica e immagine interna,sì,"Figura della bozza, riesaminare con la sezione",fig-tactip,5.1,79,76,da controllare,da riesaminare
+riempi,04-01,59,Riempimento progressivo del campo di velocità,sì,"Figura della bozza, riesaminare con la sezione",fig-riempi,5.3,81,77,da controllare,da riesaminare
+densita,05,27,"Dalla densità al punto, alla regione e all’indice di deformazione",sì,"Figura della bozza, riesaminare con la sezione",fig-densita,6.2,88,78,da controllare,da riesaminare
+termocoppia,06,11,"Giunto di misura, riferimento e acquisizione",sì,"Figura della bozza, riesaminare con la sezione",fig-termocoppia,6.4,89,79,da controllare,da riesaminare
+calore,07,16,"Transitori a contatto con alluminio, vetro e legno",sì,"Figura della bozza, riesaminare con la sezione",fig-calore,6.9,91,80,da controllare,da riesaminare
+anello,08,6,Postazione locale e terminale remoto,sì,"Figura della bozza, riesaminare con la sezione",fig-anello,7.1,93,81,da controllare,da riesaminare
+nyquist,08,45,Margine di guadagno e margine di fase,sì,"Figura della bozza, riesaminare con la sezione",fig-nyquist,7.3,94,82,da controllare,da riesaminare
+porte,08,92,Rete a due porte con le due terminazioni,sì,"Figura della bozza, riesaminare con la sezione",fig-porte,7.8,96,83,da controllare,da riesaminare
+pc,09,14,Due controllori di passività a causalità di impedenza,sì,"Figura della bozza, riesaminare con la sezione",fig-pc,8.2,99,84,da controllare,da riesaminare
+ciclo,09,116,Dai sensori articolari all’amplificatore,sì,"Figura della bozza, riesaminare con la sezione",fig-ciclo,8.10,105,85,da controllare,da riesaminare
+ihip,09,126,Il punto di superficie deve rispettare la storia del contatto,sì,"Figura della bozza, riesaminare con la sezione",fig-ihip,8.10,105,86,da controllare,da riesaminare

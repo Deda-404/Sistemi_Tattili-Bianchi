@@ -860,17 +860,162 @@ Dopo il filtro si dispone così, nel modello lineare, di una tensione centrata a
 #pagebreak(weak:true)
 
 == Quali bit rappresentano la forza?
-#fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 159-166 / loc. 42-49")
+#fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 159–166 / loc. 42–49")
 
-La rete differenziale all’ingresso dell’ADS1220 ha rami da 1 kΩ, capacità a massa da 10 nF e trasversale da 10–47 nF nello schema dettagliato. Il convertitore analogico-digitale (ADC) legge AIN0 meno AIN1, sottraendo i 2,5 V. Il guadagno programmabile è 1. Il modulatore delta-sigma sovracampiona, il filtro digitale attenua il rumore fuori banda e il decimatore riduce la frequenza dei dati. Per frequenza interna $f_S$ e frequenza dei dati $f_D$, il rapporto di decimazione è $f_S/f_D$. A parità di potenza di rumore e nell’ipotesi di spettro piatto della p. 164, distribuire il rumore su una banda $K$ volte più ampia ne lascia una frazione $1/K$ nella banda iniziale dopo filtraggio ideale. La p. 162 indica invece rumore sagomato per il modulatore reale e non richiede un mantenitore esterno. Ogni codice in complemento a due rappresenta una media filtrata sull’intervallo di conversione.
+=== Sottrarre il livello di centraggio
 
-Per $N$ bit il passo ideale (_least significant bit_, LSB) su intervallo bipolare e il rapporto segnale-rumore ideale in dB delle slide sono
-$ "LSB"=(2V_"ref")/2^N, quad "SNR"_"ADC"=6.02N+1.76, quad T_"dato"=1/f_"dato". $ <adc>
-Con 24 bit si hanno 16 777 216 livelli e 10 V divisi per quel numero danno 0,596 µV. Il requisito è superare la gamma dinamica del sensore in dB. La p. 165 indica fino a 20 bit effettivi in condizioni favorevoli. A 2000 campioni/s il periodo è 500 µs, con risultato successivo assestato dopo un ciclo anche al cambio di configurazione indicato a p. 166. Il rumore reale dipende anche da riferimento, amplificazione e frequenza dei dati. Resta da capire come separare più carichi che agiscono contemporaneamente sullo stesso corpo.
-#ripasso
+La p. 159 evidenzia lo stadio RC differenziale della @fig-catena. Nella @fig-adc-in seguiamo il ramo superiore dal filtro di Butterworth al morsetto AIN0. Il ramo inferiore conduce il riferimento di 2,5 V ad AIN1. I due segnali raggiungono il multiplexer, che seleziona la coppia da leggere. Il convertitore analogico-digitale (ADC) misura la differenza nell'ordine AIN0 meno AIN1.
 
-*Come controllare il segno alla lavagna?* Aumentare solo la resistenza superiore sinistra. La tensione del nodo sinistro scende e la differenza destra meno sinistra sale.
+#ill("adc-in", 84%, [Rete di ingresso e selezione differenziale dell'ADS1220. Fonte 02-03, p. 160.]) <fig-adc-in>
 
-*Perché un amplificatore differenziale può leggere un disturbo comune?* Se i rapporti dei resistori differiscono, le due copie del disturbo arrivano con pesi diversi. La sottrazione lascia un residuo.
+In condizioni statiche ideali le capacità non portano corrente e gli ingressi non caricano le resistenze. Sia $V_0$ il centraggio dell'amplificatore e $V_1$ il valore usato sul secondo ingresso del convertitore. Poiché il filtro ha guadagno statico complessivo positivo unitario,
+$ V_"ADC"=V_"AIN0"-V_"AIN1"=(V_0+G V_"BR")-V_1=G V_"BR"+(V_0-V_1) . $ <sottrazione-adc>
+Se entrambi i riferimenti valgono 2,5 V, i 3,3796 V del fondo scala positivo diventano circa 0,8796 V differenziali. Il fondo scala negativo dà circa −0,8796 V, pur mantenendo entrambi i nodi sopra massa. Se il secondo riferimento è più alto di 1 mV rimane un errore di −1 mV, pari a circa −11,37 µV all'ingresso del guadagno di @guadagno-ina. La sottrazione è eseguita dalla conversione differenziale. Una rete passiva di resistenze e condensatori non sottrae da sola un offset costante.
 
-*Si può correggere digitalmente un alias?* Una volta che due componenti diverse producono gli stessi campioni non si può separarle da quei soli dati. Occorre limitare lo spettro prima del campionamento.
+*Lettura della rete.* Le resistenze sono ora da 1 kΩ per ramo. Il diagramma a blocchi riporta 10 nF. Il dettaglio di p. 160 specifica 10 nF per ciascun condensatore laterale e 10–47 nF fra i due fili. I simboli di massa sono ravvicinati. Per i calcoli interpretiamo i rami accoppiati secondo la @fig-rete-simmetrica. Per sorgenti ideali, con $C_D=10$ nF si ha $2 C_D+C_"CM"=30$ nF e da @emi risulta un taglio differenziale di 5,31 kHz. Con 47 nF la somma diventa 104 nF e si scende a 1,53 kHz. In modo comune il taglio è 15,9 kHz. Questi valori sono stime della rete, non la banda del filtro digitale del convertitore.
+
+L'amplificatore a guadagno programmabile (_programmable gain amplifier_, PGA) è impostato a 1 nell'esempio. L'amplificazione principale è già avvenuta prima del filtro. Aumentare ulteriormente il guadagno ridurrebbe il margine per i picchi e imporrebbe di ricalcolare l'intervallo differenziale ammissibile.
+
+=== Due frequenze per la conversione delta-sigma
+
+La p. 161 evidenzia l'ADS1220. Nella @fig-delta-sigma il modulatore delta-sigma genera una sequenza veloce. Il filtro digitale lavora su quella sequenza e il decimatore riduce il numero di risultati al secondo. Nella @fig-adc-spi la stessa catena è collocata fra gli ingressi e l'interfaccia del controllore.
+
+#ill("delta-sigma", 72%, [Campionamento interno, filtraggio e decimazione. Fonte 02-03, p. 162.]) <fig-delta-sigma>
+#ill("adc-spi", 87%, [Percorso funzionale dalla coppia selezionata al dato seriale. Fonte 02-03, p. 162.]) <fig-adc-spi>
+
+Distinguiamo $f_S$, frequenza interna del modulatore, da $f_D$, frequenza di emissione dei dati. Questi simboli seguono p. 162. Qui $f_D$ non è il taglio differenziale usato in @emi. Se si conserva un risultato filtrato ogni $M$ passi interni, l'intervallo fra due dati è $M/f_S$ secondi,
+$ M=f_S/f_D, quad T_"dato"=1/f_D=M/f_S . $ <tempo-adc>
+Nello schema funzionale di p. 162 il PGA è indicato con guadagni da 1 a 128 e con la dicitura _bypassed gain stage_. Per il calcolo assumiamo il fattore unitario di p. 160. Il valore di 2 kS/s specificato per l'esempio riguarda $f_D$. Da solo non determina $f_S$ né il rapporto di decimazione.
+
+Il modulatore osserva continuamente l'ingresso mediante sovracampionamento e retroazione. Una sequenza di livelli discreti può trasportare informazioni più fini di quanto suggerisca il singolo livello. Per esempio, una sequenza bipolare di livelli $+1$ e $-1$ con tre valori positivi ogni quattro ha media $1/2$. L'esempio illustra il ruolo della densità di impulsi. Non specifica il numero di livelli o il filtro interno del dispositivo.
+
+*Approfondimento sul rumore sagomato.* Per capire il principio consideriamo un modello didattico del primo ordine. Il campione $x[n]$ entra in un accumulatore che sottrae l'uscita precedente. Chiamiamo $u[n]$ lo stato e $y[n]$ l'uscita quantizzata. Definiamo l'errore $e[n]=y[n]-u[n]$. Sostituiamo $u[n-1]=y[n-1]-e[n-1]$ nell'aggiornamento,
+$ u[n]=u[n-1]+x[n]-y[n-1], quad
+ y[n]=u[n]+e[n]=x[n]+e[n]-e[n-1] . $ <sagomatura>
+
+Il segnale passa con coefficiente unitario. L'errore entra mediante una differenza prima. Per una componente di pulsazione digitale $Omega=2 pi f/f_S$ in radianti per campione, un ritardo di un campione moltiplica per $e^(-j Omega)$. Il modulo del fattore sull'errore è $abs(1-e^(-j Omega))=2 abs(sin(Omega/2))$. È nullo in continua e cresce fino a 2 per $Omega=pi$. Il rumore in uscita dal modulatore è quindi sagomato in frequenza. Questo modello spiega il principio senza attribuire al circuito integrato un ordine non dichiarato nella lezione.
+
+Il filtro digitale attenua il rumore fuori banda prima di scartare campioni. Invertire queste operazioni ripiegherebbe il rumore nella banda utile. La p. 162 attribuisce al dato il significato di media filtrata sull'intervallo di conversione. I pesi effettivi dipendono dal filtro. Non si può dedurre che siano tutti identici. La stessa pagina specifica che per questa architettura non occorre un campionatore con mantenimento esterno (_sample-and-hold_).
+
+=== Che cosa guadagna il sovracampionamento
+
+Confrontiamo i grafici qualitativi delle pp. 163–164. Nella @fig-rumore-q l'ascissa rappresenta la frequenza e l'ordinata è indicata come potenza. La riga alta identifica la componente sinusoidale del segnale e le righe più basse il rumore di quantizzazione. La linea tratteggiata indica il livello medio ipotizzato piatto. Non sono riportati valori sperimentali di potenza o una scala assoluta in dB.
+
+#grid(columns:(1fr,1.1fr),gutter:11pt,
+ align(horizon)[#ill("rumore-q", 100%, [Banda iniziale e livello medio del rumore. Fonte 02-03, p. 163.]) <fig-rumore-q>],
+ align(horizon)[#ill("decima", 100%, [Banda estesa e componenti rosse eliminate dal filtro ideale. Fonte 02-03, p. 164.]) <fig-decima>])
+
+Nel pannello superiore della @fig-decima la frequenza di campionamento cresce di un fattore $K$, qui indipendente dal fattore dell'estensimetro. Il limite di Nyquist si sposta da $F_s/2$ a $K F_s/2$. Il segnale utile rimane alla stessa frequenza fisica. Nel pannello inferiore il filtro ideale lascia la banda iniziale e respinge il rumore segnato in rosso. Il bordo del filtro va letto sulla nuova scala orizzontale.
+
+*Ricostruzione quantitativa del modello piatto.* Supponiamo invariata la potenza totale di rumore $P_q$ e uniformemente distribuita sulla banda positiva. La densità unilatera dopo il sovracampionamento è la potenza divisa per $K F_s/2$. Integriamola fra zero e $F_s/2$. Se il segnale non subisce perdite, la variazione del rapporto segnale-rumore in decibel è
+$ P_("q,banda")=integral_0^(F_s/2) (2 P_q)/(K F_s) dif f=P_q/K,
+ quad Delta "SNR"_"dB"=10 log_10 K . $ <sovracamp>
+Con $K=4$ la potenza residua è un quarto e la tensione efficace di rumore si dimezza a parità d'impedenza. Si guadagnano circa 6,02 dB. Questo è il risultato per rumore piatto. Per @sagomatura si dovrebbe invece integrare la densità di errore pesata dal modulo quadrato della funzione di sagomatura e da quello del filtro effettivo. Non si ricavano i bit utili dell'ADS1220 applicando meccanicamente il risultato del modello piatto.
+
+#pagebreak(weak:true)
+=== Quantizzazione e rappresentazione con segno
+
+Una parola di $N$ bit ammette $2^N$ configurazioni. Nel modello bipolare di p. 165, con guadagno interno unitario e riferimento $V_"ref"$, l'intervallo nominale ha ampiezza $2 V_"ref"$. Dividiamolo per il numero dei livelli per trovare il passo ideale, indicato con LSB (_least significant bit_). Un codice intero con segno $c$ identifica una tensione nominale,
+$ q="LSB"=(2 V_"ref")/2^N, quad -2^(N-1)<=c<=2^(N-1)-1, quad hat(V)_"ADC"=c q . $ <adc>
+
+Per $N=24$ e $V_"ref"=5$ V si hanno 16 777 216 livelli e $q=10/16777216$ V, circa 0,596046 µV. Il codice minimo −8~388~608 rappresenta −5 V. Il massimo positivo 8~388~607 rappresenta $5 " V"-q$. La differenza fra gli estremi rappresentabili è un passo più corta dell'ampiezza nominale. Finché si resta lontani dalla saturazione, arrotondare al livello più vicino dà un errore di modulo al più $q/2$. La p. 165 chiama il passo la minima variazione idealmente distinguibile. In prossimità di una soglia anche un cambiamento più piccolo può cambiare il codice. Il passo misura la distanza tra i livelli, non la sensibilità in presenza di rumore.
+
+*Dal bus alla tensione.* La p. 162 specifica il complemento a due. Se la parola è stata letta come intero senza segno $U$, il bit più significativo vale $+2^(N-1)$ nel conteggio senza segno e $-2^(N-1)$ nel conteggio con segno. Quando è posto a uno bisogna quindi sottrarre $2^N$. Ad esempio la parola esadecimale #raw("C00000") a 24 bit vale 12~582~912 senza segno. Si ottiene $c=12582912-16777216=-4194304$ e quindi −2,5 V. È un esempio di formato del convertitore, esterno all'escursione nominale della catena di p. 140.
+
+=== Da dove viene la regola dei 6 dB per bit
+
+*Derivazione della formula delle pp. 163 e 165.* Supponiamo un convertitore ideale senza sovraccarico e un ingresso che visiti abbastanza livelli da poter modellare l'errore come uniforme fra $-q/2$ e $q/2$, a media nulla e non correlato al segnale. La densità vale $1/q$. Il valore quadratico medio si ottiene integrando il quadrato dell'errore,
+$ sigma_q^2=1/q integral_(-q/2)^(q/2) e^2 dif e
+ =1/q ((q/2)^3-(-q/2)^3)/3=q^2/12 . $ <rumore-adc>
+Per una sinusoide di picco al limite del fondo scala, la tensione efficace tende a $V_"ref"/sqrt(2)$. Dividiamola per $q/sqrt(12)$, sostituiamo @adc e passiamo ai decibel,
+$ "SNR"_"ADC"=20 log_10 (sqrt(3/2) 2^N)
+ =20 N log_10 2+10 log_10 (3/2) approx ("6,02" N+"1,76") " dB" . $ <snr-adc>
+La convenzione in questa espressione è che il valore numerico complessivo sia in dB. I 6,02 dB per bit corrispondono al dimezzamento del passo a intervallo fissato. La costante 1,76 dB dipende dalla sinusoide. Una forza quasi statica che rimane nello stesso intervallo di quantizzazione può avere un errore sistematico quasi costante. In tale caso il modello uniforme non descrive necessariamente la traccia temporale.
+
+Con 24 bit, usando i logaritmi senza arrotondamenti intermedi, il limite teorico di questa prova è circa 146,26 dB. La p. 165 chiede che la gamma del convertitore copra quella del sensore, indicata come $"SNR"_"ADC">"DR"_"sensore"$. Il confronto ha senso se segnale, banda e criterio di rumore sono coerenti. La fonte indica fino a 20 bit effettivi in condizioni favorevoli di basso rumore e avverte di non interpretare i 24 bit a 2 kS/s come altrettanti bit privi di rumore. Frequenza dei dati, guadagno, riferimento e rumore degli stadi analogici influenzano il risultato. Una risoluzione effettiva ottenuta da una misura di rumore e un numero di bit calcolato da una prova sinusoidale con distorsione richiedono criteri distinti.
+
+#pagebreak(weak:true)
+=== Dal codice alla forza e ritorno
+
+La catena impiega in modulo soltanto circa $"0,8796"/5$ dell'intervallo positivo dell'ADC. A pari rumore una sinusoide di tale ampiezza perde circa 15,1 dB rispetto alla sinusoide a piena scala. La sola quantizzazione ideale darebbe allora circa 131,2 dB prima di ulteriori limitazioni di banda. Il passo riportato al ponte vale $q/G approx "6,78"$ nV. È un limite nominale che non include rumore, deriva né incertezza della taratura.
+
+Per una verifica completa assumiamo un sensore lineare con portata *ipotetica* di ±100 N, sensibilità di fondo scala 2 mV/V e riferimento comune da 5 V. Chiamiamo $c_0$ il codice di zero osservato. Usiamo la relazione raziometrica @raziometrico con $s(F)=s_B F/F_"FS"$. Trascurando per il momento l'arrotondamento del codice, la relazione diretta e l'inversa sono
+$ c-c_0 approx 2^(N-1) G s_B F/F_"FS", quad
+ hat(F)=(F_"FS" (c-c_0))/(2^(N-1) G s_B) . $ <codice-forza>
+
+Con 50 N il ponte produce 5 mV. L'INA333 aggiunge circa 0,439783 V al riferimento di 2,5 V. Dopo l'assestamento del filtro l'ADC vede la sola differenza di 0,439783 V. Dividendo per il passo ideale si ottengono circa 737 833 conteggi oltre lo zero. A 100 N i conteggi sono circa 1 475 666. È importante usare $G=1+100/"1,15"$ fino alla fine. Usando direttamente 88 si troverebbero circa 1 476 395 conteggi al fondo scala. Nella stima di una forza reale un errore di guadagno può superare di gran lunga il singolo passo.
+
+La formula inversa dà circa 67,8 µN per conteggio in questo esempio. Per misurare la risoluzione effettiva acquisirei una serie a carico costante con gli stessi filtri e la stessa frequenza della prova. Convertirei lo scarto dei codici in forza usando la pendenza misurata e specificherei durata, banda e criterio di distinguibilità. Ripeterei con carichi crescenti e decrescenti per separare rumore a breve termine e isteresi.
+
+=== Quando è disponibile una nuova misura?
+
+La p. 166 fissa $f_D=2000$ risultati al secondo. Per @tempo-adc il periodo è $1/2000$ s, cioè 500 µs. A 50 Hz un periodo meccanico dura 20 ms e comprende 40 intervalli di uscita. Avere 40 dati per periodo non elimina lo sfasamento analogico calcolato nel paragrafo precedente.
+
+In modalità continua ci si aspetta un nuovo codice ogni 500 µs a regime. Il segnale di dato pronto (_data ready_, DRDY) indica quando acquisire tramite SPI il risultato della conversione. Il filtro a singolo ciclo di assestamento menzionato a p. 166 richiede comunque il successivo risultato completo dopo un cambio di canale, guadagno o riferimento. Una lettura immediata non costituisce per ciò stesso una misura nella nuova configurazione. Il periodo dei dati non basta a determinare il ritardo totale fra contatto e intervento del controllore. Servono anche la dinamica analogica, la risposta digitale, il trasferimento e la temporizzazione del programma.
+
+== Estensione alla misura della torsione
+#fonte("Approfondimento meccanico a partire da 02-02, p. 96, e dal ponte di pp. 71–78. La derivazione e l'esempio sono aggiunti per lo studio.")
+
+Nella @fig-carichi compare anche il momento torcente $M_t$. Pensiamo all'albero che trasmette coppia a un dito. Una griglia parallela all'asse può leggere bene lo sforzo normale e tuttavia dare un segnale nullo in torsione pura al primo ordine. Il motivo si vede osservando una piccola porzione di superficie. Un rettangolo con lati assiale e circonferenziale si deforma in un parallelogramma. I lati cambiano angolo, mentre una diagonale si allunga e l'altra si accorcia.
+
+=== Dalla rotazione alla deformazione di taglio
+
+Consideriamo un albero circolare di asse $z$, materiale omogeneo isotropo in elasticità lineare e piccole deformazioni. Lontano dai vincoli assumiamo torsione uniforme, con sezioni che ruotano rigidamente nel loro piano. Sia $phi(z)$ la rotazione in radianti e $phi'$ la rotazione per unità di lunghezza. Due sezioni distanti $dif z$ ruotano relativamente di $dif phi=phi' dif z$. A distanza $r$ dall'asse lo spostamento tangenziale relativo è $r dif phi$. Dividendo per la distanza fra le sezioni si trova lo scorrimento angolare ingegneristico $gamma=r phi'$. Il suo segno è positivo per spostamento verso la direzione circonferenziale positiva al crescere di $z$.
+
+Indichiamo con $G_s$ il modulo di elasticità tangenziale in Pa. La tensione di taglio è $tau=G_s gamma$. Su un elemento $dif A$ la forza tangenziale $tau dif A$ agisce con braccio $r$. Integrando i momenti si ottiene
+$ M_t=integral_A r tau dif A=G_s phi' integral_A r^2 dif A=G_s J_p phi', quad
+ gamma(r)=(M_t r)/(G_s J_p) . $ <torsione>
+Il momento polare di area $J_p$ ha unità m⁴. Per un anello di raggi interno $r_i$ ed esterno $r_e$ sommiamo corone di area $2 pi r dif r$. L'integrale di $2 pi r^3$ dà $J_p=pi/2 (r_e^4-r_i^4)$. Basta porre $r_i=0$ per l'albero pieno. Per sezioni non circolari la deformazione può includere ingobbamento e il momento polare non è in generale la costante torsionale da usare.
+
+=== Perché orientare le piste a 45 gradi
+
+Sviluppiamo localmente la superficie su un piano con coordinate assiale e circonferenziale. In torsione pura un segmento unitario inclinato di $theta$ rispetto all'asse ha componenti iniziali $cos theta$ e $sin theta$. Lo scorrimento aggiunge $gamma cos theta$ alla componente circonferenziale. Il quadrato della nuova lunghezza è $cos^2 theta+(sin theta+gamma cos theta)^2=1+2 gamma sin theta cos theta+gamma^2 cos^2 theta$. Applicando $sqrt(1+x) approx 1+x/2$ e sottraendo 1, al primo ordine rimane
+$ epsilon_theta approx gamma sin theta cos theta=gamma/2 sin(2 theta), quad
+ epsilon_(+45 degree)=gamma/2, quad epsilon_(-45 degree)=-gamma/2 . $ <griglie-torsione>
+Il fattore due è essenziale. Una griglia singola a 45° misura metà dello scorrimento angolare. Le griglie a 0° e 90° non rispondono a questo taglio puro al primo ordine.
+
+Se si aggiungono deformazioni normali $epsilon_z$ ed $epsilon_c$ lungo i due assi, i due lati del segmento si allungano proporzionalmente alle rispettive componenti. Nello stesso sviluppo si aggiungono $epsilon_z cos^2 theta+epsilon_c sin^2 theta$. Entrambe le orientazioni a ±45° ricevono quindi lo stesso contributo $(epsilon_z+epsilon_c)/2$. Una coppia locale lo elimina per differenza, insieme alla deriva comune, se le due griglie campionano lo stesso stato di deformazione.
+
+Montiamo due coppie in punti diametralmente opposti, ciascuna con gli angoli riferiti al verso circonferenziale locale. Colleghiamo le piste a +45° ai rami 1 e 3 e quelle a −45° ai rami 2 e 4 di @combinazione. Ogni differenza locale vale $gamma$, dunque $epsilon_T=2 gamma$. Usando @torsione alla superficie,
+$ (Delta E_0)/E_b approx K/2 gamma(r_e)=(K M_t r_e)/(2 G_s J_p), quad
+ M_t approx (2 G_s J_p)/(K r_e) (Delta E_0)/E_b . $ <ponte-torsione>
+Se si orienta la seconda coppia secondo la stessa diagonale vista nel disegno frontale senza controllare il verso tangenziale sul retro, si rischia di sottrarre i due contributi. Per controllare il montaggio si può applicare una coppia nota e invertire il verso. Il segnale utile dovrebbe invertirsi mentre un errore costante di zero rimane invariato.
+
+*Esempio costruito.* Con albero pieno di raggio 10 mm, $G_s=80$ GPa e $M_t=10$ N m, risulta $J_p approx "1,5708" dot 10^(-8)$ m⁴. Alla superficie la tensione di taglio vale circa 6,37 MPa e $gamma approx "79,58" dot 10^(-6)$. Le due direzioni sentono circa ±39,79 µm/m. Con $K=2$ e 5 V di alimentazione il ponte completo dà $5 dot "79,58" dot 10^(-6)$ V, circa 398 µV. Il momento ottenuto dall'inversa ha dimensioni Pa m⁴/m, ossia N m.
+
+#pagebreak(weak:true)
+== Preparazione all'esame orale
+#fonte("Domande proposte per l'autovalutazione sul capitolo B. Le risposte collegano i risultati ricavati nei paragrafi precedenti.")
+
+=== Concetti, formule e disegni da ricostruire
+
+Una buona esposizione può partire dal tubo e arrivare fino al codice, dichiarando ogni volta quale grandezza cambia. La forza produce una tensione meccanica in Pa. L'elasticità la converte in deformazione adimensionale. La griglia cambia resistenza in ohm. Il ponte produce una differenza in volt. Il condizionamento adatta impedenze, banda e scala. Il convertitore assegna un intero con segno. Per tornare alla forza occorre conoscere la taratura di tutta la catena.
+
+Alla lavagna disegnerei per prima la @fig-griglia e ricaverei @volume prima di eliminare il termine quadratico. Passerei alla @fig-nodi segnando $V_B-V_A$ e calcolando i due potenziali rispetto a massa. Dalla @ponte ricaverei sia il quarto esatto sia la somma alternata. Disegnerei poi sulla stessa sezione le griglie della @fig-trazcinque e della @fig-flessdue. Lo scambio di rami deve spiegare quale contributo si somma e quale si annulla.
+
+Per la parte elettronica ricostruirei i due nodi di @fig-butter, indicando prima le correnti e poi il segno statico del guadagno. Sul piano complesso sceglierei i quattro poli stabili a partire da @poli-butter. Sul piano delle frequenze disegnerei le repliche della @fig-repliche, distinguendo il limite della banda utile dal taglio del filtro. Infine disegnerei il percorso del segnale e del riferimento fino ad AIN0 e AIN1.
+
+=== Domande introduttive e di comprensione
+
+*Perché la griglia risponde alla deformazione e non direttamente alla forza?* La variazione di resistenza dipende dalla geometria della pista e dalla sua resistività. La stessa deformazione può essere prodotta da forze diverse se cambiano area o modulo elastico. A parità di lettura estensimetrica, raddoppiare l'area in trazione uniforme raddoppia la forza necessaria. Prima di dichiarare una sensibilità in V/N devo sapere dove passa il carico, come si deforma la struttura e come è orientata la griglia. Un controllo successivo consiste nel chiedere se la griglia faccia una media su una zona a deformazione variabile.
+
+*Il fattore di griglia vale sempre due?* Nel modello a volume e resistività costanti, la lunghezza e l'inverso dell'area aumentano dello stesso fattore. Il loro prodotto produce il quadrato in @volume. Due è la pendenza iniziale della variazione relativa di resistenza. La contrazione effettiva può differire da quella del modello e anche la resistività può dipendere dalla deformazione. Userei il fattore di taratura della griglia, verificando poi il trasduttore assemblato con carichi noti. Aggiungere nuovamente la contrazione a un fattore già misurato conterebbe due volte parte della risposta.
+
+=== Domande matematiche e di confronto
+
+*Come verificare il segno e la linearità di un ponte senza ricordarne la formula?* Fisso i terminali della misura e aumento mentalmente una sola resistenza. Nella @fig-nodi se aumenta quella superiore sinistra il potenziale sinistro scende e l'uscita cresce. Poi calcolo i due partitori. Nel quarto di ponte il denominatore cambia col carico e ottengo @quarto. Se le due resistenze di uno stesso partitore variano di quantità opposte, la somma resta costante e la risposta rispetto all'incremento resistivo può essere esattamente lineare. Chiederei infine se anche l'incremento resistivo è lineare nella forza.
+
+*Due griglie su facce opposte misurano trazione o flessione?* Dipende dalla combinazione elettrica. Scrivo $a+b+t$ e $a-b+t$. Se le sottraggo, rimane $2b$. Se le sommo, ritrovo $2a+2t$, per cui devo ancora eliminare la temperatura. Con le due trasversali opportunamente collegate posso ottenere @trazione-mista. Se le griglie sono a distanze diverse dall'asse neutro una parte della flessione sopravvive alla somma. Nel capitolo successivo il problema diventa distinguere più componenti di carico da più uscite indipendenti.
+
+#pagebreak(weak:true)
+*Perché il differenziale può leggere un disturbo uguale sui due ingressi?* Seguendo @differenziale, il peso del primo ingresso dipende da entrambi i rapporti resistivi e il peso del secondo da uno soltanto. Imporre lo stesso segnale ai due ingressi lascia il termine $A_c V_c$ della @modi. Anche con rapporti interni ideali, due reti esterne non simmetriche possono già avere convertito il disturbo in differenza. Per separare i due effetti proverei prima l'amplificatore da solo con ingressi collegati insieme e poi ripeterei l'eccitazione comune a monte della rete.
+
+=== Domande applicative e trasversali
+
+*Si può correggere digitalmente un alias?* Mostrerei l'identità fra i campioni dei due coseni a 1960 e 40 Hz per 2 kHz. Un algoritmo che riceve gli stessi numeri non può distinguere le due origini senza altre informazioni. Prima del primo campionamento interviene il filtro analogico. Prima di ridurre il ritmo dei dati si può invece usare un filtro digitale perché i campioni a frequenza maggiore sono ancora disponibili. In una presa robotica cancellare in seguito tutta la banda attorno a 40 Hz potrebbe rimuovere un indizio di scorrimento.
+
+*Perché un quarto ordine con modulo quasi unitario a 50 Hz può creare problemi al controllo?* A 50 Hz abbiamo ottenuto circa −78° di fase. In un anello che attraversa il guadagno unitario vicino a quella frequenza la rotazione si somma a quelle del processo e degli altri stadi. Non posso stabilire la stabilità dal solo filtro. Devo ricostruire il trasferimento d'anello, includere campionamento e ritardi e confrontare il margine risultante con il requisito. Questo distingue il progetto di un'acquisizione per registrare dati da quello di una misura usata in retroazione.
+
+*Come dimostrare sul robot che i 24 bit sono sufficienti?* Partirei dalla minima variazione di forza che il compito richiede di distinguere. La trasformerei in conteggi con la taratura misurata e controllerei che i picchi non saturino gli stadi interni. Acquisirei prove a carico costante e variazioni note nella banda di interesse. Confronterei gli scarti con il segnale previsto, cambiando temperatura e verso del carico. Il numero di bit fissa il formato e il passo nominale. La prova finale riguarda insieme rumore, deriva, sensibilità, banda e tempi di aggiornamento.
+
+*Quando una sola uscita smette di bastare?* Se lo stesso ponte sente sia trazione sia flessione, una relazione del tipo $y=k_1 N+k_2 M$ fornisce un solo vincolo per due incognite. Aggiungere un secondo ponte con coefficienti proporzionali ripete quel vincolo. Servono risposte indipendenti e sufficientemente diverse da resistere agli errori di lettura. Questa è la domanda di progetto da cui partiremo nel @cap-C.
