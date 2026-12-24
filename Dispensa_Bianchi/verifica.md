@@ -1,8 +1,8 @@
 # Verifica progressiva
 
-PDF di 115 pagine. A 4–24, B 25–69, C 70–73, D 74–78, E 79–86, F 87–92, G 93–98, H 99–106. Glossario e laboratori 107–109, formule 110–112, figure 113–115. Verificati 1286 collegamenti con pagina interna valida, 167 gruppi numerati e 86 figure (85 immagini e una ricostruzione nativa Typst). Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
+PDF di 119 pagine. A 4–24, B 25–69, C 70–77, D 78–82, E 83–90, F 91–96, G 97–102, H 103–110. Glossario e laboratori 111–113, formule 114–116, figure 117–119. Verificati 1334 collegamenti con pagina interna valida, 174 gruppi numerati e 88 figure (87 immagini e una ricostruzione nativa Typst). Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
 
-Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02 e 02-03 pp. 118–166 si raggiungono 180 letture, 158 verifiche didattiche, 17 pagine organizzative e cinque da chiarire. Restano 753 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
+Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02, 02-03 e 02-04 pp. 167–174 si raggiungono 188 letture, 166 verifiche didattiche, 17 pagine organizzative e cinque da chiarire. Restano 745 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
 
 ## Riscontri di A
 
@@ -28,7 +28,12 @@ Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabell
 - Un progetto numerico continuo in otto passaggi (sensibilità, corrente, disaccoppiamento, misura raziometrica, EMI, amplificazione, componenti e risposta in frequenza). Riscontro Python delle impedenze, dei due modi per 100 e 160 Ω per ramo, del guadagno 87,9565, delle capacità della cascata e della risposta complessa. Il valore 75,8 kHz usa 100 Ω per ramo o 200 Ω sull'anello e 10,5 nF. Il quarto ordine dà modulo 0,99805 e fase −77,96° a 50 Hz. La dicitura REF 550 è incoerente con REF5050 nel circuito e nel testo.
 - §§ 2.8–2.10, controllo visivo delle pp. 62–69. Nove domande proposte con risposte e approfondimento aggiuntivo sulla torsione a partire da Mt di p. 96. La risposta di due coppie di griglie a ±45° è ricostruita nel testo, non attribuita alla slide.
 - Sei esempi principali di chiusura. Rete ADC (tagli differenziali 5,305 e 1,530 kHz), sovracampionamento per 4 (6,02 dB per rumore piatto), parola C00000 (−2,5 V), bilancio ideale (146,26 dB, circa 131,2 dB per l'escursione effettiva), passaggio da 50 N a 737833 conteggi per una portata ipotetica di 100 N, albero in torsione (397,89 µV a 10 N m). Riscontro numerico Python su rete, codici, gamma e torsione. Controllato il periodo di 500 µs a 2 kS/s. Non sono state simulate né misurate le prestazioni dell'ADS1220 reale.
-- Fin qui 89 gruppi numerati con riscontro puntuale, inclusi definizioni e approfondimenti, e 71 figure usate nei primi due capitoli. I rimanenti 78 gruppi della bozza sono ancora da riesaminare. B occupa 45 pagine per conservare le derivazioni, le letture dei circuiti e i controlli numerici.
+- Fin qui 89 gruppi numerati con riscontro puntuale, inclusi definizioni e approfondimenti, e 71 figure usate nei primi due capitoli. Al termine di B i rimanenti 78 gruppi della bozza sono ancora da riesaminare. B occupa 45 pagine per conservare le derivazioni, le letture dei circuiti e i controlli numerici.
+
+## Riscontri di C
+
+- § 3.1, pp. 70–74 del PDF. Confrontate le sei righe della matrice 6 × 8 con p. 172 e le direzioni delle otto letture con p. 171. Distinte calibrazione e risposta diretta. Il disaccoppiamento incompleto di p. 170 non impone da solo più di sei uscite. Verificato con un controesempio algebrico. Per p. 174 la condizione che conserva la trasformazione è la posa relativa costante.
+- Due esempi numerici. Somma e differenza delle forze 6 N e 4 N a 4 cm (10 N e 0,08 N m) e cambio simultaneo di polo e base (10 N lungo y e momento −2, 0, 1 N m). Verifica Python di andata e ritorno con quattro rotazioni intorno a z, tre bracci e tre torsori, 36 prove entro 10⁻¹² sulle componenti in unità SI. Inclusi braccio nullo e coppia pura.
 
 ## Lettura dei registri
 

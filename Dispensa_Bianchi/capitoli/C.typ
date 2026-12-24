@@ -3,17 +3,101 @@
 = Progettare e calibrare un sensore multiasse <cap-C>
 
 == Che cosa arriva al polso?
-#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 167-174 / loc. 1-8")
+#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 167–174 / loc. 1–8. Classificazione di Dahiya et al. a p. 167. Figure del polso e della croce attribuite nelle slide a Siciliano, Sciavicco, Villani e Oriolo, 2009.")
 
-Se una pinza spinge su un vincolo, la forza produce anche un momento rispetto al polso. Il capitolo precedente permette di leggere deformazioni scalari. Servono ora sei informazioni indipendenti per distinguere tre forze in N e tre momenti in N m.
+=== Dalla misura intrinseca alle sei componenti
 
-Il sensore da polso (_wrist force/torque sensor_) collega l’ultimo membro al terminale. Si cerca di far deformare pochi elementi per ogni componente senza lasciare direzioni invisibili. Nella croce di Malta (_Maltese Cross_) quattro barre rettangolari portano coppie di estensimetri su facce opposte. Gli otto ponti producono le letture $w_1,...,w_8$. Nella figura le colonne sono letture e le righe componenti del carico.
-#ill("croce", 88%, [Ricostruzione delle sei componenti dagli otto segnali · 02-04, p. 172 · Siciliano et al., 2009]) <fig-croce>
-Per esempio $f_x^s=c_13 w_3+c_17 w_7$ e $f_z^s=c_32 w_2+c_34 w_4+c_36 w_6+c_38 w_8$. La matrice di calibrazione è $6 times 8$. Le posizioni degli zeri descrivono quali uscite sono combinate nella struttura mostrata.
+Una pinza tiene un cilindro contro un piano. Vogliamo sapere quanto preme e se il contatto tende a far ruotare l'utensile. Una misura di forza lungo la sola normale non distingue un appoggio centrato da uno eccentrico con la stessa risultante. Per distinguere i due casi interessa anche il momento rispetto a un punto noto.
 
-Sia $R=R_s^c$ la rotazione dalle coordinate del sensore $s$ a quelle del vincolo $c$ e $r=r_(c s)^c$ il vettore dall’origine di $c$ a quella di $s$, espresso in $c$. Il momento cambia anche di polo.
-$ vec(f_c^c,mu_c^c)=mat(R,0;S(r)R,R) vec(f_s^s,mu_s^s), quad S(r)=mat(0,-r_z,r_y;r_z,0,-r_x;-r_y,r_x,0). $ <polo>
-Infatti $S(r)u=r times u$. Per origini coincidenti restano solo le rotazioni. Durante il moto relativo la trasformazione va aggiornata.
+Nella classificazione di p. 167 è evidenziato il ramo del rilevamento tattile intrinseco. Accanto ai sensori di posizione articolare compaiono le celle di forza e momento. La stessa misura può servire alla percezione per l'azione, per esempio per regolare la forza di appoggio, oppure all'azione per la percezione, se si muove l'utensile per riconoscere una superficie. Il punto in cui si misura e lo scopo del movimento rispondono a domande diverse, come nel @cap-A.
+
+La @fig-polso mostra un sensore da polso (_wrist force/torque sensor_) tra l'ultimo membro del manipolatore e l'organo terminale. Si distinguono due terne. La terna $s$ è solidale al sensore, la terna $c$ è associata al vincolo. Nel disegno cambiano sia l'orientazione degli assi sia la posizione dell'origine.
+
+#ill("polso", 41%, [Dal polso alla superficie vincolata. Gli assi con pedice s appartengono al sensore e quelli con pedice c al vincolo. Fonte 02-04, p. 168.]) <fig-polso>
+
+Tagliamo idealmente il collegamento in corrispondenza del sensore. Le azioni distribuite sulla sezione sono equivalenti, per l'equilibrio del corpo rigido, a una forza e a un momento rispetto a un polo. Chiameremo questa coppia ordinata di vettori *torsore delle azioni* (_wrench_). Fissiamo una volta per tutte il verso dell'azione trasmessa. Passare all'azione sull'altro corpo cambia il segno sia della forza sia del momento. Spostare il polo della stessa azione è un'operazione differente.
+
+Per forze concentrate $bold(f)_i$ applicate nei punti $P_i$ e coppie pure $bold(m)_i$, tutte espresse nella stessa base, la riduzione all'origine $O_s$ dà
+$ bold(f)=sum_i bold(f)_i, quad
+ bold(mu)_s=sum_i (P_i-O_s) times bold(f)_i+sum_i bold(m)_i, quad
+ bold(h)_s=vec(bold(f),bold(mu)_s) in RR^6 . $ <wrench>
+Le differenze fra punti indicano vettori posizione in metri. I primi tre elementi di $bold(h)_s$ sono in N e gli ultimi tre in N m. La scrittura come vettore a sei componenti non rende omogenee le unità fisiche. Sommare senza pesi i quadrati delle sei componenti per confrontare due carichi renderebbe il risultato dipendente, per esempio, dalla scelta fra metri e millimetri.
+
+La riduzione conserva le azioni risultanti, ma perde informazione sulla distribuzione. Due forze opposte collineari danno il caso di @serraggio. Due forze opposte non collineari formano invece una coppia che rimane anche se la risultante è nulla. Per attribuire la lettura al solo contatto con l'ambiente bisogna anche considerare peso dell'utensile e azioni inerziali durante il moto. Un azzeramento statico in una posa non compensa automaticamente il peso in una posa differente.
+
+=== Requisiti meccanici del collegamento
+
+Alla p. 169 il collegamento è affidato a elementi elastici sui quali sono incollate griglie estensimetriche. Un carico esterno si trasmette attraverso questi elementi, produce deformazioni locali e sbilancia i ponti del @cap-B. La struttura deve generare una risposta apprezzabile per qualunque direzione di carico che si desideri misurare. Una deformazione grande in una zona priva di griglie non garantisce un segnale utile.
+
+Un secondo obiettivo, a p. 170, è il *disaccoppiamento strutturale*. Si cerca di far sì che una singola componente ecciti pochi canali in modo riconoscibile. Una geometria ideale potrebbe dedicare un canale a ciascuna azione. Nella realtà una barra può flettersi in più piani e la stessa componente può interessare più barre. Occorre distinguere il numero di canali che rispondono dalla quantità d'informazione indipendente contenuta nelle loro risposte.
+
+#nota("Come leggere il requisito di p. 170")[
+La slide collega il disaccoppiamento incompleto all'impiego di più di sei deformazioni significative. Questa è la scelta costruttiva illustrata subito dopo. In algebra lineare, sei misure accoppiate possono identificare sei carichi se la matrice quadrata è invertibile. Anche otto misure possono essere insufficienti se una combinazione di carichi rimane invisibile.
+]
+
+*Controesempio costruito in due dimensioni.* Supponiamo carichi normalizzati $p_1,p_2$ e due letture $v_1=p_1+p_2$, $v_2=p_1-p_2$. Entrambi i canali rispondono a entrambi i carichi. Eppure sommando le uscite troviamo $p_1=(v_1+v_2)/2$ e sottraendole $p_2=(v_1-v_2)/2$. Se sostituiamo la seconda lettura con $2(p_1+p_2)$, qualunque carico $(a,-a)$ dà uscita nulla. Aggiungere una terza lettura $3(p_1+p_2)$ non risolve il problema. È la stessa distinzione fisica fra somma e differenza usata per separare sforzo normale e flessione.
+
+=== La croce di Malta e gli otto ponti
+
+Nella @fig-barre un corpo centrale è collegato alla struttura esterna mediante quattro barre a sezione rettangolare. Si parte dalla barra in alto e si procede verso quella a sinistra, quella in basso e quella a destra. Le frecce $w_1,w_2$ sono associate alla prima barra, $w_3,w_4$ alla seconda, $w_5,w_6$ alla terza e $w_7,w_8$ alla quarta. Le frecce assiali e curve riferite alla terna del sensore indicano invece le componenti di forza e momento da ricostruire.
+
+#ill("barre", 43%, [Croce di Malta. Le due letture per barra distinguono le flessioni secondo due direzioni. Fonte 02-04, p. 171.]) <fig-barre>
+
+La p. 171 descrive una coppia di griglie su facce opposte come due rami di un ponte. Per leggere le due direzioni di flessione di ciascuna barra si considerano le due coppie di facce opposte della sezione rettangolare. Si contano così otto ponti e otto segnali, non otto componenti indipendenti di carico. Il principio è quello della @fig-flessuno. La deformazione longitudinale su una faccia cambia segno sull'altra nella flessione considerata. Cablandole in rami adiacenti si somma la risposta flettente e si cancella la parte comune ideale.
+
+Nella @fig-croce la circuiteria di elaborazione del sensore combina i segnali dei ponti. Chiamiamo $bold(w)$ il vettore colonna delle otto letture rispetto allo zero e $K_"cal"$ la matrice di calibrazione. Usiamo questo simbolo per distinguere la ricostruzione dalla matrice diretta $C$ che introdurremo dopo.
+$ bold(h)_s^s=K_"cal" bold(w), quad K_"cal" in RR^(6 times 8), quad
+ bold(w) in RR^8, quad bold(h)_s^s=vec(bold(f)_s^s,bold(mu)_s^s) in RR^6 . $ <calibrazione-croce>
+
+#ill("croce", 89%, [Matrice di calibrazione. Ogni riga produce una componente e ogni colonna pesa una lettura. Fonte 02-04, p. 172.]) <fig-croce>
+
+L'apice $s$ indica la base in cui sono espresse le componenti. Il pedice identifica la riduzione al sensore. Le righe di forza della figura mostrano soltanto l'apice perché la forza risultante non cambia al variare del polo. Se le letture sono in volt, i pesi delle prime tre righe sono in N/V e quelli delle ultime tre in N~m/V. Con letture già convertite in deformazione cambiano le unità dei pesi. La slide non assegna valori numerici ai coefficienti $c_(i j)$.
+
+Leggiamo tutte e sei le righe. Le coppie di letture dispari sulle barre orizzontali e verticali danno le due forze nel piano. Per la forza normale si combinano i quattro canali pari,
+$ f_x^s=c_(1 3) w_3+c_(1 7) w_7, quad
+ f_y^s=c_(2 1) w_1+c_(2 5) w_5, quad
+ f_z^s=c_(3 2) w_2+c_(3 4) w_4+c_(3 6) w_6+c_(3 8) w_8 . $ <forze-croce>
+I momenti intorno agli assi del piano dipendono da coppie di canali pari su lati opposti. Per il momento normale intervengono tutti i canali dispari,
+$ mu_x^s=c_(4 4) w_4+c_(4 8) w_8, quad
+ mu_y^s=c_(5 2) w_2+c_(5 6) w_6, quad
+ mu_z^s=c_(6 1) w_1+c_(6 3) w_3+c_(6 5) w_5+c_(6 7) w_7 . $ <momenti-croce>
+I segni effettivi sono nei coefficienti. Un segno più nella somma non implica che i due segnali siano usati con lo stesso verso. La lettura $w_4$, per esempio, può contribuire alla forza normale e al momento intorno a $x$. Se quel canale varia di $delta w_4$ per un offset, a parità di tutti gli altri le due componenti cambiano di $c_(3 4) delta w_4$ e $c_(4 4) delta w_4$. Questa lettura per colonne serve a prevedere la propagazione di un guasto.
+
+*Esempio costruito.* Supponiamo che due segnali, già convertiti in forze, misurino 6 e 4 N lungo $+z$ a distanze rispettivamente $+"0,04"$ e $-"0,04"$ m lungo $y$. Per @wrench la forza totale è 10 N e il momento intorno a $x$ vale $"0,04"(6-4)="0,08"$ N m. Scambiando le forze rimane 10 N e il momento diventa −0,08 N m. È un modello a due contributi che illustra come somma e differenza distinguano carichi diversi. Non assegna valori alla calibrazione della croce reale.
+
+=== Dal sensore al vincolo. Quale vettore entra nel prodotto vettoriale?
+
+Torniamo alla @fig-polso. Siano $O_s,O_c$ le due origini. Definiamo $R=R_s^c in RR^(3 times 3)$ come la rotazione che porta in coordinate $c$ le componenti espresse in $s$. Le colonne sono gli assi unitari della terna $s$ espressi in $c$. Poiché le due terne sono ortonormali e destrorse, $R^T R=I_3$ e $det R=1$. Indichiamo con $bold(r)=bold(r)_(c s)^c$ il vettore *dal nuovo polo al vecchio*, ossia $O_s-O_c$ espresso in $c$.
+
+Per una forza applicata nel punto $P$ scomponiamo il braccio $P-O_c=(O_s-O_c)+(P-O_s)$. Dopo aver espresso tutti i vettori nella base $c$, la distributività del prodotto vettoriale dà un termine $bold(r) times bold(f)^c$ e il momento originariamente calcolato in $O_s$, ruotato in $c$. La stessa costruzione vale per ogni forza. Le coppie pure si ruotano senza aggiungere termini di trasporto. Sommando,
+$ bold(f)_c^c=R bold(f)_s^s, quad
+ bold(mu)_c^c=R bold(mu)_s^s+bold(r) times (R bold(f)_s^s) . $ <trasporto>
+
+Per scrivere il prodotto come matrice definiamo l'operatore antisimmetrico $S$. La p. 174 usa le componenti di un vettore generico indicato con $omega$. Scriviamolo per un vettore $bold(a)$ in modo da poterlo applicare a un braccio senza suggerire che si tratti di una velocità angolare.
+$ S(bold(a))=mat(0,-a_z,a_y;a_z,0,-a_x;-a_y,a_x,0), quad
+ S(bold(a)) bold(u)=vec(a_y u_z-a_z u_y,a_z u_x-a_x u_z,a_x u_y-a_y u_x)=bold(a) times bold(u) . $ <antisimmetrica>
+La trasposta soddisfa $S(bold(a))^T=-S(bold(a))$. Applicando @antisimmetrica alla @trasporto si ottiene la trasformazione di p. 173,
+$ vec(bold(f)_c^c,bold(mu)_c^c)=mat(R,0;S(bold(r))R,R) vec(bold(f)_s^s,bold(mu)_s^s) . $ <polo>
+
+Ciascun blocco è $3 times 3$ e l'intera matrice è $6 times 6$. Lo zero in alto a destra esprime l'indipendenza della forza dalla coppia. Il blocco in basso a sinistra ha unità di lunghezza. L'ordine $S(bold(r))R$ è obbligato dalla scelta di esprimere il braccio in $c$. Si può scrivere $R S(R^T bold(r))$ se si trasforma prima il braccio in $s$. Infatti le rotazioni proprie conservano il prodotto vettoriale. Usare semplicemente $R S(bold(r))$ mescolerebbe componenti espresse in basi differenti.
+
+*Controllo inverso.* Per tornare al sensore occorre ruotare con $R^T$ e usare il braccio opposto, espresso ora in $s$. Sottraiamo il contributo di trasporto prima di ruotare il momento,
+$ bold(f)_s^s=R^T bold(f)_c^c, quad
+ bold(mu)_s^s=R^T (bold(mu)_c^c-S(bold(r)) bold(f)_c^c) . $ <polo-inverso>
+Con origini coincidenti restano solo le rotazioni. Con orientazioni uguali resta il trasporto del momento. Se la risultante è nulla il momento della coppia pura è indipendente dal polo. Anche con forza non nulla uno spostamento del polo parallelo alla forza lascia invariato il momento.
+
+=== Esempio con cambio simultaneo di orientazione e origine
+
+Supponiamo che l'asse $x_s$ punti lungo $y_c$, che $y_s$ punti lungo $-x_c$ e che gli assi $z$ coincidano in direzione. La rotazione trasforma la terna di componenti $(u_x,u_y,u_z)$ in $(-u_y,u_x,u_z)$. Siano $bold(f)_s^s=(10,0,0)^T$ N, $bold(mu)_s^s=(0,0,1)^T$ N m e $bold(r)=(0,0,20)^T$ cm, ossia 0,20 m lungo $+z_c$.
+
+Nel vincolo la forza diventa $(0,10,0)^T$ N. Il momento iniziale conserva le componenti perché è lungo l'asse di rotazione. Il contributo del braccio ha componente $x$ pari a $0 dot 0-"0,20" dot 10=-2$ N m e le altre componenti nulle. Il momento finale è $(-2,0,1)^T$ N m. Nell'inversa si sottrae $(-2,0,0)^T$ e si ritrova il momento iniziale. Il segno è verificabile anche con la regola della mano destra, perché $bold(e)_z times bold(e)_y=-bold(e)_x$.
+
+#nota("Che cosa rimane costante a contatto avvenuto?")[
+La p. 174 associa la costanza delle quantità cerchiate alla quiete dell'organo terminale. Per un vincolo fisso la quiete dopo il contatto rende costanti rotazione e braccio. La condizione geometrica generale è una posa relativa costante. Anche due terne in moto solidale possono soddisfarla. Una trasformazione costante non implica una forza costante. Si può aumentare la spinta su un appoggio senza modificarne apprezzabilmente la posa.
+]
+
+La misura completa richiede dunque due operazioni. Prima la calibrazione traduce otto letture in sei componenti nel riferimento del sensore. Poi la geometria le esprime rispetto al vincolo. Per progettare il sensore dobbiamo percorrere la prima operazione nel verso opposto e chiederci quali segnali generi un carico assegnato.
+
 == Quali errori amplifica l’inversione?
 #fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 175-196 / loc. 9-30")
 
