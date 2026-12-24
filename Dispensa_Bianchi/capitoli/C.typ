@@ -418,18 +418,178 @@ $ tilde(bold(p))-bold(p)=L bold(e)=L P_M bold(e), quad
 Infatti $L P_M=L C L=L$ e $P_M C=C$. Un errore che cade interamente nel nucleo di $M$ produce solo residuo. Un errore $bold(e)=C bold(z)$ produce invece una variazione del carico pari a $bold(z)$ senza alcun residuo. Nel caso duplicato uno scarto opposto sui due canali sparisce dalla media e uno scarto comune passa tutto nella stima. Il passo successivo è capire come cambiano sia il dato ridotto sia la matrice da invertire quando anche $M$ e $C$ sono incerte.
 
 == Errore di proiezione e di soluzione
-#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 206-212 / loc. 40-46   •   03_Optimal_Desing_redundant sensors_case_Additional_Slides.pdf · orig. 1-25 / loc. 1-25")
+#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 206–212 / loc. 40–46. Sviluppi di 03_Optimal_Desing_redundant sensors_case_Additional_Slides.pdf · pp. 1–25.")
 
-La ridondanza introduce due problemi. Il dato viene combinato e il sistema ridotto viene invertito. Scriviamo $epsilon_m=norm(Delta M)/norm(M)$, $epsilon_(m v)=norm(Delta(M v))/norm(M v)$ e analogamente $epsilon_(m c)$ per $M C$. Al primo ordine $Delta(M v) approx M Delta v+Delta M v$ e $Delta(M C) approx M Delta C+Delta M C$. Trascurando prodotti di perturbazioni, per submoltiplicatività,
-$ epsilon_(m v) <= (norm(M) norm(v))/norm(M v) (epsilon_m+epsilon_v), quad epsilon_(m c) <= (norm(M) norm(C))/norm(M C) (epsilon_m+epsilon_c). $ <proiezione>
-Sia $M=U Sigma V^T$ con $r$ valori singolari positivi. Se $v$ è ortogonale al nucleo di $M$, si può espandere $v=sum_(i=1)^r alpha_i v_i$ nei vettori singolari destri attivi. Per ortonormalità,
-$ norm(M v)^2=sum_(i=1)^r sigma_i^2 alpha_i^2 >= sigma_r^2 norm(v)^2, quad N_M=norm(M) norm(M^dagger)=sigma_1/sigma_r . $ <svd>
-#nota("Ipotesi da controllare")[In 03, pp. 8–10, da $v=C p$ e $M v=0$ segue $p=0$ se $M C$ è invertibile. Questo prova intersezione nulla, non ortogonalità. Controesempio ricostruito con $C=(1,1)^T$ e $M=(1,0)$, per cui $M C=1$ ma $(1,1)^T$ ha una componente lungo $(0,1)^T$. Per $M=C^T$ il dato ideale appartiene invece a $ker(C^T)^perp$ perché $z^T C p=0$ quando $C^T z=0$.]
-Sotto l’ipotesi indicata si può sostituire il primo rapporto di @proiezione con il limite $N_M$. Si applica quindi @cond a $M C$. Per confrontare architetture si assumono errori relativi elementari confrontabili a tecnologia fissata.
-$ epsilon_p <= [(norm(M) norm(C))/norm(M C)(epsilon_c+epsilon_m)+N_M(epsilon_v+epsilon_m)] K_p(M C). $ <obiettivo>
-Per LS si ha $norm(C^T C)=norm(C)^2$, $epsilon_m=epsilon_c$, $N_M=N_C$ e i valori singolari della matrice normale sono i quadrati di quelli di $C$. Segue la forma delle pp. 211–212 e 03 pp. 21–25, con $2N_C^2 epsilon_c<1$.
-$ epsilon_p <= [(2+N_C)epsilon_c+N_C epsilon_v] N_C^2/(1-2 N_C^2 epsilon_c). $ <condls>
-Solo per $2N_C^2 epsilon_c << 1$ il fattore finale si approssima con $N_C^2$. Aggiungere un canale nella direzione debole può ridurre $N_C$. La dipendenza quadratica del sistema normale impone comunque attenzione.
+=== Il problema quadrato nascosto in quello ridondante
+
+Il sensore misura $m$ segnali. Il calcolo usa $n$ combinazioni. Un errore in un coefficiente di combinazione modifica sia il vettore sul quale operiamo sia la matrice da invertire. Consideriamo la convenzione del sistema perturbato di @sistema-perturbato. Prendiamo come riferimento un carico non nullo $bold(p)$ e la lettura ideale $bold(v)=C bold(p)$. Chiamiamo $A=M C in RR^(n times n)$ la matrice invertibile e $bold(b)=M bold(v) in RR^n$ il termine noto nominale. In particolare $bold(b)!=bold(0)$.
+
+La p. 206 e la p. 1 di 03 applicano il risultato del caso minimale a $A bold(p)=bold(b)$. Le lettere minuscole nei pedici $m v$ e $m c$ identificano i due prodotti. Indichiamo con $Delta$ le variazioni finite, con la stessa norma 2 usata nel § 3.2,
+$ epsilon_m=norm(Delta M)/norm(M), quad
+ epsilon_(m v)=norm(Delta(M bold(v)))/norm(M bold(v)), quad
+ epsilon_(m c)=norm(Delta(M C))/norm(M C) . $ <errori-m>
+Se $C$ è in volt e $M$ è una semplice selezione, $A$ e $bold(b)$ sono in volt. Con $M=C^T$ entrambi sono in V². I tre rapporti restano adimensionali. Il fattore delle slide è definito, per somma degli errori ridotti positiva, da
+$ epsilon_p=(epsilon_(m v)+epsilon_(m c)) K_(p) (M C), quad
+ K_(p) (M C)<=N_(M C)/(1-N_(M C) epsilon_(m c)) . $ <soluzione-ridotta>
+Qui occorre $N_(M C) epsilon_(m c)<1$. La dimostrazione di @cond si applica senza cambiare un passaggio, sostituendo $A$ a $C$ e $bold(b)$ a $bold(v)$. Se entrambi gli errori sono nulli la soluzione resta invariata. Il punto delicato è ora collegare gli errori *ridotti* a quelli *elementari*.
+
+=== Variazione dei due prodotti
+
+Espandiamo senza approssimare. Per esempio $Delta(M C)=(M+Delta M)(C+Delta C)-M C$. Cancellato il prodotto nominale, rimangono
+$ Delta(M C)&=M Delta C+Delta M C+Delta M Delta C, \
+ Delta(M bold(v))&=M Delta bold(v)+Delta M bold(v)+Delta M Delta bold(v) . $ <espansione-m>
+Le pp. 207–208 e 03 pp. 2–3 impiegano il simbolo di maggiorazione approssimata. La ragione è che l'ultimo termine di ciascuna riga contiene due variazioni. Per chiarire quanto si trascura, ricostruiamo prima un limite finito.
+
+Applichiamo la disuguaglianza triangolare e la submoltiplicatività come in 03 pp. 17–19, conservando anche il prodotto misto,
+$ norm(Delta(M C)) &<= norm(M) norm(Delta C)+norm(Delta M) norm(C)+norm(Delta M) norm(Delta C) \
+ &= norm(M) norm(C)(epsilon_c+epsilon_m+epsilon_m epsilon_c) . $ <prodotto-mc>
+Nell'ultimo passaggio abbiamo scritto $norm(Delta C)=epsilon_c norm(C)$ e $norm(Delta M)=epsilon_m norm(M)$. Analogamente per il termine noto. Introduciamo i rapporti di amplificazione prima della soluzione,
+$ G_C=(norm(M) norm(C))/norm(M C), quad
+ G_v=(norm(M) norm(bold(v)))/norm(M bold(v)) . $ <rapporti-m>
+Dividendo per le norme nominali corrispondenti si ottengono i limiti
+$ epsilon_(m c)<=G_(C) (epsilon_c+epsilon_m+epsilon_m epsilon_c), quad
+ epsilon_(m v)<=G_(v) (epsilon_v+epsilon_m+epsilon_m epsilon_v) . $ <proiezione>
+Per ritrovare le slide basta eliminare i prodotti $epsilon_m epsilon_c$ e $epsilon_m epsilon_v$. Si ottiene una stima per il modello linearizzato. Per perturbazioni finite i termini trascurati possono avere lo stesso segno dei primi due, per esempio nel prodotto di due scalari positivi che crescono entrambi. Nel seguito il simbolo $lt.approx$ indica la maggiorazione con questa approssimazione.
+
+Per confrontare geometrie con numeri diversi di trasduttori, p. 208 assume proprietà statistiche elementari simili e valori confrontabili di $epsilon_v$ ed $epsilon_c$. Si tratta di un'ipotesi di progetto. Aggiungere una lettura quasi nulla con rumore apprezzabile aumenta la norma del disturbo senza aumentare in misura simile la norma del segnale. La stabilità del rapporto non segue dalla sola uguaglianza delle varianze dei singoli canali.
+
+=== Perché compare il più piccolo valore singolare positivo
+
+In 03 pp. 4–5 si divide la stima linearizzata di $epsilon_(m v)$ per $epsilon_m+epsilon_v>0$. Rimane $G_v$, che cambia con il carico. Per ottimizzare la struttura prima di conoscere il carico, si vorrebbe sostituirlo con una quantità che dipenda dalla sola $M$. Il numeratore contiene già $norm(M)$. Serve un limite *inferiore* per il rapporto $norm(M bold(v))/norm(bold(v))$.
+
+Consideriamo la decomposizione ai valori singolari (_singular value decomposition_, SVD) di una matrice reale $M in RR^(n times m)$ di rango $r>0$. Nel nostro problema $r=n$, altrimenti il rango di $M C$ sarebbe minore di $n$. Usiamo la forma completa delle pp. 6–7 e 11 di 03,
+$ M=U Sigma V^T, quad V=[V_r quad V_0], quad
+ sigma_1>=sigma_2>=...>=sigma_r>0, quad sigma_min^+ (M)=sigma_r . $ <svd-m>
+$U$ e $V$ sono ortogonali di ordine $n$ e $m$, mentre $Sigma$ è $n times m$ con i valori singolari positivi sulla prima parte della diagonale e zeri altrove. Le $r$ colonne di $V_r$ sono i vettori singolari destri attivi, le $m-r$ colonne di $V_0$ generano il nucleo. Il segno più nel simbolo della slide significa che si escludono gli zeri.
+
+Per costruire la decomposizione, scegliamo come colonne di $V$ autovettori ortonormali di $M^T M$. Per $i<=r$ indichiamo con $bold(q)_i$ la colonna che nella slide si chiama $bold(v)_i$, per distinguerla dal vettore di misura. Poniamo $bold(u)_i=(M bold(q)_i)/sigma_i$. Sono vettori unitari e mutuamente ortogonali perché
+$ bold(u)_i^T bold(u)_j
+ = (bold(q)_i^T M^T M bold(q)_j)/(sigma_i sigma_j)
+ = (sigma_j^2 bold(q)_i^T bold(q)_j)/(sigma_i sigma_j)
+ = cases(1 & "se " i=j, 0 & "se " i!=j) . $ <base-svd>
+Completiamo, se necessario, questi vettori a una base ortonormale di $RR^n$ per ottenere $U$. Per gli autovalori nulli l'identità $norm(M bold(q)_i)^2=bold(q)_i^T M^T M bold(q)_i$ dà $M bold(q)_i=bold(0)$. Si ricava così $M V=U Sigma$ e, moltiplicando per $V^T$, la decomposizione annunciata.
+
+Scomponiamo ora un dato qualunque nelle due parti ortogonali. Scriviamo $bold(alpha)=V_r^T bold(v)$ e $bold(beta)=V_0^T bold(v)$,
+$ bold(v)=V_r bold(alpha)+V_0 bold(beta), quad
+ M bold(v)=sum_(i=1)^r sigma_i alpha_i bold(u)_i, quad
+ norm(bold(v))^2=norm(bold(alpha))^2+norm(bold(beta))^2 . $ <scomposizione-v>
+I prodotti incrociati si annullano perché le colonne sono ortonormali. Per lo stesso motivo, nel quadrato della norma di $M bold(v)$ sopravvivono solo i termini diagonali. Le pp. 12–13 di 03, nel caso $bold(beta)=bold(0)$, danno
+$ norm(M bold(v))^2=sum_(i=1)^r sigma_i^2 alpha_i^2
+ >=sigma_r^2 sum_(i=1)^r alpha_i^2=sigma_r^2 norm(bold(v))^2 . $ <svd>
+L'ultima uguaglianza è proprio il punto in cui serve $bold(v) perp ker M$. Per un dato generico il membro finale va sostituito con $sigma_r^2 norm(V_r^T bold(v))^2$. Prendendo le radici positive, invertendo la disuguaglianza per dati non nulli ortogonali al nucleo e moltiplicando per $norm(M)$, otteniamo il risultato delle pp. 14–15 di 03 e 209 di 02-04,
+$ G_v<=norm(M)/sigma_r=sigma_1/sigma_r=norm(M)norm(M^dagger)=N_M . $ <cond-m>
+Infatti la pseudoinversa manda $bold(u)_i$ in $bold(q)_i/sigma_i$ per i modi attivi ed è nulla sulle altre direzioni della base sinistra. Il suo massimo guadagno vale quindi $1/sigma_r$. Ne segue $epsilon_(m v)/(epsilon_m+epsilon_v) lt.approx N_M$ per i termini del primo ordine e con denominatore positivo.
+
+=== Intersezione nulla e ortogonalità sono ipotesi diverse
+
+Ripercorriamo l'argomento delle pp. 8–11 di 03. Se una lettura ideale appartiene al nucleo della combinazione, allora
+$ bold(v)=C bold(p), quad M bold(v)=bold(0) quad => quad M C bold(p)=bold(0)
+ quad => quad bold(p)=bold(0) quad => quad bold(v)=bold(0) . $ <intersezione>
+Il passaggio al carico nullo usa $det(M C)!=0$. Per capire che cosa si è dimostrato, confrontiamo quattro proprietà.
+
+- *Indipendenza lineare.* Nessuna combinazione delle colonne di $C$ con coefficienti non tutti nulli è zero. Questo consente di distinguere i carichi nello spazio originale.
+- *Intersezione nulla.* Il solo vettore comune a $cal(R)(C)$ e $ker M$ è zero. È quanto prova @intersezione. Una lettura ideale non nulla non viene cancellata integralmente da $M$.
+- *Complementarità.* Ogni vettore di $RR^m$ si scrive in modo unico come somma di un vettore dell'immagine e di uno del nucleo. Qui segue dall'intersezione nulla e dalla somma delle dimensioni $n+(m-n)=m$. In generale due rette diverse per l'origine in $RR^3$ hanno intersezione nulla ma generano soltanto un piano.
+- *Ortogonalità.* Ogni vettore dell'uno è perpendicolare a ogni vettore dell'altro. In questo caso, con le dimensioni precedenti, $cal(R)(C)=(ker M)^perp$. Solo allora tutte le letture ideali soddisfano la condizione usata in @svd.
+
+La @fig-nucleo mostra lo stesso sensore con due combinazioni diverse. In entrambi i disegni la retta verde contiene i dati ideali. La retta arancio contiene i dati soppressi dalla combinazione.
+
+#figure(
+ block(width:404pt,height:145pt)[
+  #set text(size:10pt,fill:blu)
+  #let arancio=rgb("a74e1b")
+  #let tratto(x,y,u,v,s)=place(top+left,dx:x*1pt,dy:y*1pt,line(end:(u*1pt,v*1pt),stroke:s))
+  #let scrivi(x,y,s)=place(top+left,dx:x*1pt,dy:y*1pt,s)
+  #for x in (62,266) {
+    tratto(x - 53,93,167,0,.5pt+blu)
+    tratto(x,19,0,124,.5pt+blu)
+    tratto(x - 44,137,112,-112,1.7pt+verde)
+    scrivi(x - 21,96,[0])
+    scrivi(x + 115,90,[$v_1$])
+    scrivi(x - 16,18,[$v_2$])
+    scrivi(x + 52.3,35.3,circle(radius:2.7pt,fill:verde))
+    scrivi(x + 64,35,[$(1,1)$])
+  }
+  #scrivi(52,0,[Selezione del primo canale])
+  #scrivi(274,0,[Somma dei canali])
+  #tratto(62,21,0,119,1.5pt+arancio)
+  #tratto(62,38,55,0,(paint:blu,thickness:.8pt,dash:"dashed"))
+  #tratto(117,38,0,55,(paint:blu,thickness:.8pt,dash:"dashed"))
+  #scrivi(16,34,[$(0,1)$])
+  #scrivi(114,98,[$(1,0)$])
+  #tratto(206,33,106,106,1.5pt+arancio)
+  #tratto(273,86,7,7,.8pt+blu)
+  #tratto(280,93,-7,7,.8pt+blu)
+ ],kind:image,caption:[Due sottospazi complementari, a destra anche ortogonali. Ricostruzione per 03, pp. 8–11.]) <fig-nucleo>
+
+*Controesempio.* A sinistra $C=(1,1)^T$, $M=[1 quad 0]$. Abbiamo $M C=1$, $N_M=1$, ma $bold(v)=(1,1)^T$ ha una componente $(0,1)^T$ nel nucleo. Le tratteggiate mostrano le proiezioni sugli assi. Qui $G_v=sqrt(2)>N_M$. Si può violare anche il limite sull'errore effettivo. Prendiamo $Delta M=0$ e $Delta bold(v)=(d,0)^T$ con $d!=0$. Risulta $epsilon_v=abs(d)/sqrt(2)$ ed $epsilon_(m v)=abs(d)$, quindi il rapporto vale proprio $sqrt(2)$ anche per un disturbo arbitrariamente piccolo.
+
+A destra $M=C^T=[1 quad 1]$ e il nucleo ha direzione $(1,-1)^T$. Per ogni $bold(z)$ tale che $C^T bold(z)=bold(0)$ si ha $bold(z)^T C bold(p)=(C^T bold(z))^T bold(p)=0$. Questo dimostra l'ortogonalità per i minimi quadrati in qualsiasi dimensione, purché il riferimento sia $bold(v)=C bold(p)$. Una lettura già rumorosa può avere una parte esterna all'immagine.
+
+*Come procedere con una combinazione obliqua?* Si può tenere $G_v$ per quella misura o ricavare una maggiorazione uniforme sui carichi ideali. Infatti $norm(C bold(p))<=norm(C)norm(bold(p))$ e $norm(M C bold(p))>=sigma_(min) (M C) norm(bold(p))$. Pertanto
+$ G_v<=(norm(M) norm(C))/(sigma_(min) (M C))=G_C N_(M C) . $ <obliqua>
+Il valore singolare minimo al denominatore è qui quello del prodotto quadrato invertibile. Questo limite aggiuntivo può essere prudente, ma resta valido per il caso a sinistra della figura.
+
+=== Dal bilancio al criterio di progetto
+
+Riportiamo il procedimento delle pp. 209–210 e di 03 pp. 16–20, precisandone la validità. Il primo addendo della parentesi sotto è la variazione relativa della matrice ridotta, il secondo è quella del dato ridotto. Usiamo @proiezione al primo ordine e @cond-m quando il dato nominale è ortogonale al nucleo,
+$ epsilon_p lt.approx
+ [G_(C) (epsilon_c+epsilon_m)+N_(M) (epsilon_v+epsilon_m)] K_(p) (M C) . $ <obiettivo>
+La slide chiama il membro destro $F(C,M;epsilon_v,epsilon_c,epsilon_m)$. Il simbolo $K_p$ nelle formule progettuali è spesso usato per il suo limite superiore. Per calcolare una previsione prima della prova si usa il limite di @soluzione-ridotta. Per una $M$ obliqua si mantiene $G_v$ o si impiega @obliqua al posto di $N_M$. Il fattore $G_C$ misura quanto la combinazione attenua la risposta rispetto al prodotto dei due guadagni massimi. L'inversione dipende poi da tutte le direzioni di $M C$.
+
+Se serve un limite rigoroso anche per perturbazioni finite, poniamo $a=G_(C) (epsilon_c+epsilon_m+epsilon_m epsilon_c)$ e $b=G_(v) (epsilon_v+epsilon_m+epsilon_m epsilon_v)$. La funzione nella stima di @soluzione-ridotta cresce al crescere di ciascun errore finché il denominatore è positivo. Si può quindi scrivere
+$ N_(M C) a<1 quad => quad epsilon_p <= ((a+b) N_(M C))/(1-N_(M C) a) . $ <limite-finito>
+Una combinazione fissata esattamente ha $epsilon_m=0$. Se viene calcolata dalla calibrazione, una variazione della calibrazione può invece alterare entrambi i prodotti in modo correlato. La maggiorazione triangolare ignora possibili cancellazioni. È adatta a confrontare, a parità di tecnologia, posizioni, numero di griglie e metodi di ricostruzione. Da sola non fornisce la distribuzione statistica dell'errore.
+
+=== Perché il condizionamento compare al quadrato
+
+Con i minimi quadrati si sceglie $M=C^T$ e si ricalcola la trasposta anche quando si perturba $C$. Sia $C=U_C Sigma_C V_C^T$ la SVD, con $n$ valori singolari positivi. La trasposizione scambia le basi sinistra e destra senza cambiare i valori singolari. Nel prodotto $C^T C$ il fattore $U_C^T U_C$ si riduce all'identità,
+$ C^T C=V_C Sigma_C^T Sigma_C V_C^T, quad
+ norm(C^T)=norm(C)=sigma_1 (C), quad norm(C^T C)=norm(C)^2 . $ <gram-ls>
+Le direzioni proprie di $C^T C$ sono le colonne di $V_C$ con autovalori $sigma_i^2 (C)$. Poiché la matrice è simmetrica definita positiva, questi sono anche i suoi valori singolari. Segue
+$ N_M=N_C, quad N_(M C)=N_(C^T C)=sigma_1^2/sigma_n^2=N_C^2, quad
+ G_C=(norm(C^T)norm(C))/norm(C^T C)=1 . $ <quadrato-ls>
+In queste espressioni i valori singolari senza argomento sono riferiti a $C$. Per le pp. 21–23 di 03 la stessa taratura entra due volte nel prodotto. Infatti $Delta M=(Delta C)^T$ e quindi $epsilon_m=epsilon_c$. I due addendi evidenziati separatamente nelle slide diventano
+$ epsilon_(m c) lt.approx 2 epsilon_c, quad
+ epsilon_(m v) lt.approx N_(C) (epsilon_v+epsilon_c), quad
+ 2 epsilon_c+N_(C) (epsilon_v+epsilon_c)=(2+N_C)epsilon_c+N_C epsilon_v . $ <termini-ls>
+Non occorre supporre che le due occorrenze della calibrazione siano indipendenti. Abbiamo usato solo le norme. Sostituendo nel limite di propagazione si ritrova la stima delle pp. 211–212 di 02-04 e 24–25 di 03,
+$ epsilon_p lt.approx [(2+N_C)epsilon_c+N_C epsilon_v] (N_C^2)/(1-2 N_C^2 epsilon_c) . $ <condls>
+
+Il denominatore deve essere positivo. Se $t=2N_C^2 epsilon_c$ è molto minore di uno, la sostituzione $1/(1-t) approx 1$ trascura la frazione $t$ del fattore completo. La stima del corso conserva questo denominatore anche se ha già troncato le perturbazioni dei prodotti. Non è uno sviluppo omogeneo al primo ordine. Per tornare alla versione senza troncamenti si usa @limite-finito con $a=2 epsilon_c+epsilon_c^2$ e, grazie all'ortogonalità del dato nominale, $b=N_(C) (epsilon_v+epsilon_c+epsilon_c epsilon_v)$.
+
+=== Quanto è prudente questa maggiorazione?
+
+*Esempio costruito.* Con $epsilon_c="0,001"$ ed $epsilon_v="0,002"$ confrontiamo in @tab-cond-ls tre sensori. Per $N_C=2$ la parentesi di @condls vale $4 dot "0,001"+2 dot "0,002"="0,008"$. Il fattore di inversione vale $4/(1-"0,008") approx "4,0323"$. Il prodotto è circa 0,03226, ossia il 3,226%. I valori della tabella sono frazioni, non percentuali.
+
+#figure(table(columns:4, align:right,
+ table.header([$N_C$],[$2N_C^2 epsilon_c$],[Stima di @condls],[Limite di @limite-finito]),
+ [1],[0,002],[0,005010],[0,005013],
+ [2],[0,008],[0,032258],[0,032278],
+ [10],[0,200],[4,000000],[4,003125]
+),caption:[Effetto del condizionamento sul calcolo per equazioni normali. Valori arrotondati.]) <tab-cond-ls>
+
+Per $N_C=10$ il denominatore vale 0,8. Sostituire il fattore 125 con 100 farebbe perdere il 20%. Il valore 4 è una stima molto larga. Non implica che un sensore con quel condizionamento sbagli normalmente del 400%.
+
+*Approfondimento sulla sensibilità effettiva.* C'è una ragione precisa per la prudenza della tabella. Se la stessa matrice perturbata $C'=C+Delta C$ è usata in entrambi i fattori e la lettura nominale è esatta, si può lavorare direttamente con la pseudoinversa. Supponendo $C'$ a rango pieno per colonne,
+$ hat(bold(p))-bold(p)
+ &=(C')^dagger (C bold(p)+Delta bold(v))-(C')^dagger C' bold(p) \
+ &=(C')^dagger (Delta bold(v)-Delta C bold(p)) . $ <diretta-ls>
+Abbiamo sostituito $bold(p)$ con $(C')^dagger C' bold(p)$. Per ogni vettore unitario $bold(u)$ la disuguaglianza triangolare inversa dà $norm(C' bold(u))>=norm(C bold(u))-norm(Delta C bold(u))>=sigma_n-norm(Delta C)$. Se $N_C epsilon_c<1$, l'estremo destro è positivo, il rango è garantito e $norm((C')^dagger)<=1/(sigma_n-norm(Delta C))$. Dividendo @diretta-ls in norma per $norm(bold(p))$ e usando $norm(bold(v))<=norm(C)norm(bold(p))$ si arriva a
+$ epsilon_p<=(norm(C) (epsilon_v+epsilon_c))/(sigma_n-norm(C) epsilon_c)
+ =(N_(C) (epsilon_v+epsilon_c))/(1-N_C epsilon_c) . $ <limite-diretto-ls>
+Per l'ultima riga della tabella questo limite vale circa 0,0303. Non c'è contraddizione. Il calcolo separato sui due prodotti ammette variazioni sfavorevoli che non possono realizzarsi insieme quando la stessa matrice forma entrambi. Quest'ultimo risultato richiede una lettura nominale compatibile, la trasposta aggiornata coerentemente e una soluzione esatta dei minimi quadrati. Non si trasferisce senza modifiche a un riferimento con residuo non nullo o a una $M$ affetta da errori propri. Il condizionamento della matrice normale resta $N_C^2$, importante anche per gli errori numerici quando si forma il prodotto. Si può risolvere direttamente il problema rettangolare tramite SVD evitando di costruire le equazioni normali.
+
+=== Quale griglia aggiungere?
+
+Partiamo da due direzioni normalizzate con $C="diag"(2,1)$. Aggiungere una lettura $bold(c)^T$ lascia invariato il contributo precedente alla matrice di Gram e ne aggiunge uno di rango al più uno,
+$ C_"nuova"=mat(C;bold(c)^T), quad
+ C_"nuova"^T C_"nuova"=C^T C+bold(c)bold(c)^T, quad
+ norm(C_"nuova" bold(u))^2=norm(C bold(u))^2+(bold(c)^T bold(u))^2 . $ <aggiunta-riga>
+Per $bold(c)=(0,1)^T$ gli autovalori passano da 4 e 1 a 4 e 2. Il condizionamento scende da 2 a $sqrt(2)$. Con $bold(c)=(1,0)^T$ si ottengono 5 e 1 e il condizionamento sale a $sqrt(5)$. Il guadagno in ogni direzione resta costante o aumenta in entrambi i casi. Cambia quale direzione beneficia dell'aggiunta.
+
+Su una barra occorre quindi identificare il carico normalizzato meno visibile, cercare le sezioni dove induce deformazione apprezzabile e orientare la nuova griglia per rilevarla. L'argomento presuppone che l'installazione non alteri le righe già presenti. Un progetto che modifica la geometria richiede il ricalcolo dell'intera matrice. Vediamo ora come questa dipendenza si traduce in distanze dall'estremità e dimensioni di una sezione reale.
+
 == Dove incollare due griglie su una mensola?
 #fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 213-225 / loc. 47-59   •   03a_Derivation_of_compliance_matrix_Minimal_Realization_Notes.pdf · orig. 1-4 / loc. 1-4")
 
