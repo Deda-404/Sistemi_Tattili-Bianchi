@@ -172,15 +172,129 @@ A p. 243 si evidenzia di nuovo il ramo intrinseco della classificazione. Nello s
 Assumendo noto il percorso del carico e compensate le altre azioni sul guscio, resta da stabilire quale punto della superficie e quale eventuale coppia locale siano compatibili con le sei letture.
 
 == Che cosa localizza il centroide?
-#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 244-260 / loc. 19-35")
+#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 244–260 / loc. 19–35. Integrazione da Bicchi, Salisbury e Brock, Contact Sensing from Force Measurements, copia negli approfondimenti 03b, pp. 5–6 e appendice 1, pp. 21–23.")
 
-Sulla mensola piana di p. 247, per carico perpendicolare $p$ a distanza $c$, si misurano $f=p$ e $m=c f$ nella convenzione dello schema. Per $f!=0$ il rapporto $m/f$ restituisce una lunghezza. In tre dimensioni un momento può contenere anche torsione locale. Il rilevamento tattile intrinseco (_Intrinsic Tactile Sensing_, ITS) cerca una rappresentazione equivalente delle trazioni distribuite.
+=== Dal carico interno alla posizione esterna
 
-Il centroide di contatto (_contact centroid_) è il punto della superficie in cui una forza compressiva e una coppia parallela alla normale riproducono l’intera azione meccanica. Per una forza puntuale coincide col punto di contatto. Per un’area estesa non segue che sia il baricentro geometrico o che si ricostruisca la pressione punto per punto.
+La p. 245 richiede tre informazioni sul contatto, una volta scelto il modello meccanico. Dove avviene? Quale forza trasmette? Quale momento può trasmettere localmente? Nel bilancio della presa le coordinate determinano $G$ e le azioni locali formano $bold(t)$. Conoscere soltanto il prodotto $G bold(t)$ non basta a separare tutte queste incognite. L'idea della misura intrinseca del contatto (_intrinsic contact sensing_, indicata anche come _intrinsic tactile sensing_, ITS) è isolare il singolo elemento sensibile e utilizzare, oltre al torsore, la geometria nota del suo guscio.
 
-Su un piano, trazioni compressive danno un centroide nell’inviluppo convesso dei punti caricati. Per una distribuzione su un piano interno a una superficie convessa $S$, sia $n'$ la normale al piano diretta verso $P(r)>0$. Se $n'^T v(r_i)<0$ per tutte le trazioni, il centroide su $S$ è nel semispazio positivo. Per una pelle deformata si proietta lungo le trazioni sul piano separatore. Se le proiezioni restano nel volume indeformato e i contatti stanno da una parte, il centroide calcolato sul profilo nominale cade dalla stessa parte.
+La @fig-dito-interno di p. 246 mostra il rivestimento separato e il dispositivo assemblato. La parte esterna offre la superficie di contatto, mentre le misure sono effettuate all'interno. La cella a sei assi non fornisce direttamente una coordinata di contatto. La posizione entra però nel momento attraverso il braccio. È questa distinzione che rende compatibili le osservazioni delle pp. 245 e 247.
 
-Per estendere la garanzia a tutte le direzioni del cono occorre che le sue intersezioni con il piano siano interne. Per una sfera poco deformabile e $mu=tan phi$ la p. 260 richiede estensione angolare $theta<pi-2phi$. Per un sensore cilindrico o sferico in un angolo $alpha$ richiede $alpha>2phi$. Aumentare l’attrito amplia il cono e restringe la regione garantita.
+#ill("dito-interno", 42%, [Guscio e componenti interni del dispositivo di misura. Fonte 03b, p. 246.]) <fig-dito-interno>
+
+Partiamo dalla @fig-braccio-its. A differenza della mensola del § 3.5, il punto di applicazione della forza è ignoto. La lunghezza $c$ si misura a partire dal sensore all'incastro. In questo disegno $p$ è il modulo del carico verso il basso, $f$ la reazione verso l'alto e $m$ il momento di reazione antiorario.
+
+#ill("braccio-its", 43%, [Reazioni all’incastro e carico trasversale localizzato. Fonte 03b, p. 247.]) <fig-braccio-its>
+
+Dal bilancio verticale e da quello dei momenti rispetto all'incastro,
+$ f-p=0, quad m-c p=0 quad => quad p=f, quad c=m/f quad (f!=0) . $ <braccio-its>
+Il rapporto fra N m e N è una lunghezza. Se il valore supera la lunghezza della barra o diventa negativo bisogna ricontrollare segni, zero, posizione del polo e ipotesi di una sola forza trasversale. Una coppia esterna ignota aggiungerebbe un termine al bilancio e renderebbe ambiguo il rapporto.
+
+*Esempio costruito.* Con $f=8$ N e $m="0,24"$ N m si ha $c=30$ mm. Usiamo la formula di inversione con dati perturbati e sottraiamo il valore esatto,
+$ Delta c=(m+Delta m)/(f+Delta f)-m/f
+ =(Delta m-c Delta f)/(f+Delta f) approx (Delta m-c Delta f)/f . $ <errore-braccio>
+L'ultima sostituzione richiede $abs(Delta f)<<abs(f)$. Con un errore di momento di 4 mN m e una lettura di forza esatta si sbaglia di 0,5 mm a 8 N e di 5 mm a 0,8 N. L'errore cresce avvicinandosi allo scarico. In assenza di forza e momento ogni braccio è compatibile con il modello. Se la forza è nulla e il momento diverso da zero, il modello di forza singola è incompatibile.
+
+=== Dalla zona di contatto al torsore equivalente
+
+Confrontiamo la @fig-prima-its e la @fig-dopo-its. Nella prima il corpo cedevole è separato dalla superficie. Nella seconda il profilo cambia e il carico passa attraverso una zona di contatto di estensione finita. Il montaggio del trasduttore fra telaio e guscio rimane lo stesso.
+
+#ill("prima-its", 49%, [Corpo cedevole prima del contatto. Fonte 03b, p. 248.]) <fig-prima-its>
+#ill("dopo-its", 49%, [Formazione di una zona di contatto. Fonte 03b, p. 249.]) <fig-dopo-its>
+
+Da qui in poi descriviamo le azioni *sul sensore*. La normale unitaria $bold(n)$ è uscente dal sensore. Una forza che preme verso l'interno ha componente normale con segno negativo. Se la cella restituisce la reazione dell'incastro, come nello schema piano precedente, bisogna invertire coerentemente forza e momento per passare alle azioni esterne. Prima di calcolare il centroide occorre anche riportare le misure allo stesso polo $B$ e sottrarre le altre azioni note.
+
+Indichiamo con $Delta$ la distribuzione delle trazioni, qui usata come nome dell'insieme dei carichi e non come operatore di variazione. Sia $bold(v)(bold(r))$ la forza per unità di area, in N/m², sul punto di posizione $bold(r)$ rispetto a $B$. In questa notazione di p. 256 $bold(v)$ è una trazione. In assenza di coppie distribuite indipendenti, sommando le azioni elementari sulla regione $cal(A)$ si ottengono
+$ dif bold(f)=bold(v)(bold(r)) dif A, quad
+ bold(f)=integral_(cal(A)) bold(v)(bold(r)) dif A, quad
+ bold(m)_B=integral_(cal(A)) bold(r) times bold(v)(bold(r)) dif A . $ <trazioni-its>
+È l'estensione vettoriale dell'integrazione della pressione vista nel capitolo A. Le componenti tangenziali contribuiscono sia alla risultante sia al momento. Gli integrali si sostituiscono con somme se si conoscono forze concentrate, già in newton. Anche più zone separate possono contribuire alle stesse sei componenti.
+
+La @fig-centroide rappresenta l'operazione delle pp. 250–253. A sinistra compaiono le trazioni sull'area colorata, a destra una forza applicata nel punto $bold(c)$ e una coppia locale. La freccia centrale indica l'equivalenza meccanica delle due descrizioni.
+
+#ill("centroide", 67%, [Riduzione delle trazioni alla forza e alla torsione nel centroide. Fonte 03b, p. 251.]) <fig-centroide>
+
+Sia $S$ il profilo indeformato regolare, con normale uscente definita in ogni punto considerato. Il *centroide di contatto* è un punto $bold(c)$ su $S$ in cui il sistema equivalente è formato soltanto da una forza $bold(p)$ diretta verso l'interno e da una coppia $bold(q)$ parallela alla normale locale. La coppia è ciò che resta del momento dopo avere sottratto il contributo del braccio. Scriviamo
+$ bold(p)=bold(f), quad bold(q)=bold(m)_B-bold(c) times bold(p)
+ =lambda bold(n)(bold(c)), quad bold(p)^T bold(n)(bold(c))<0 . $ <riduzione-its>
+Il coefficiente $lambda$ è una torsione con segno, in N m. Il modulo della coppia è $abs(lambda)$. Per leggere i simboli $p_n,p_t$ in figura si può usare $p_n=-bold(n)^T bold(p)>0$ come modulo della compressione e $bold(p)_t=bold(p)+p_n bold(n)$ come forza tangenziale. Si verifica subito che $bold(n)^T bold(p)_t=0$. Questa scelta positiva per la compressione va distinta dalla componente firmata $bold(n)^T bold(p)$.
+
+Per una vera forza puntuale su una superficie nota, il punto fisico soddisfa la definizione con $bold(q)=bold(0)$. Per una regione finita la descrizione conserva forza e momento, ma non forma, numero delle zone o profilo di pressione. In particolare il punto equivalente può cadere fra due zone disgiunte. Le pp. 254–255 introducono perciò la questione della *localizzazione*. In quali condizioni il punto equivalente è rappresentativo della zona effettivamente toccata?
+
+=== Superficie piana e inviluppo convesso
+
+Nella @fig-piano-its l'area tratteggiata $C$ è l'insieme dei punti caricati sul piano $P$. La forma può essere non convessa. La retta $rho$ ne tocca il bordo lasciando il resto dell'insieme in un medesimo semipiano. È una retta di supporto. Per capire dove può cadere $bold(c)$, ricaviamone direttamente le coordinate.
+
+#ill("piano-its", 59%, [Distribuzione sul piano, retta di supporto e centroide. Fonte 03b, p. 256.]) <fig-piano-its>
+
+Scegliamo il polo sul piano, che diventa $z=0$, con normale uscente $bold(e)_z$. Per $bold(r)=(x,y,0)^T$ scriviamo $bold(v)=(v_x,v_y,-h)^T$, dove $h>=0$ è la pressione normale e $H=integral_C h dif A>0$ il suo integrale in newton. Sviluppiamo il prodotto vettoriale elementare,
+$ bold(r) times bold(v)=vec(-y h,x h,x v_y-y v_x), quad
+ m_x=-integral_C y h dif A, quad m_y=integral_C x h dif A . $ <momenti-piano>
+Nel sistema equivalente $bold(c)=(c_x,c_y,0)^T$ e $p_z=-H$. La coppia $bold(q)$ non ha componenti lungo $x,y$. Confrontando i primi due momenti abbiamo $m_x=-H c_y$ e $m_y=H c_x$. Rimane da determinare la torsione lungo $z$,
+$ c_x=(integral_C x h dif A)/H, quad c_y=(integral_C y h dif A)/H, quad
+ lambda=m_z-(c_x p_y-c_y p_x) . $ <centroide-piano>
+Sul piano le trazioni tangenziali possono modificare la torsione senza spostare il centroide se la pressione rimane invariata. Il punto coincide con il centro di pressione. Coincide con il baricentro geometrico nel caso di pressione uniforme, mentre in generale i pesi dipendono dal carico.
+
+*Dimostrazione della proprietà di p. 256.* Per forze discrete con compressioni $H_i>=0$ la formula diventa $bold(c)=sum_i alpha_i bold(r)_i$ con $alpha_i=H_i/(sum_j H_j)$ e $sum_i alpha_i=1$. È una combinazione convessa. Nel continuo consideriamo qualsiasi retta di supporto $rho$ e scegliamo la sua normale nel piano $bold(a)$ in modo che $bold(a)^T bold(r)<=b$ in tutto $C$. Moltiplicando per $h>=0$ e integrando,
+$ bold(a)^T bold(c)=1/H integral_C (bold(a)^T bold(r)) h dif A
+ <=b/H integral_C h dif A=b . $ <supporto-its>
+Il centroide appartiene al semipiano contenente i punti caricati. Per una zona chiusa e limitata, intersecando tutti questi semipiani si ottiene l'inviluppo convesso $"conv"(C)$, il più piccolo insieme convesso contenente $C$. È la versione analitica della prova per momenti rispetto alla retta di supporto nell'appendice 1 del lavoro di Bicchi, Salisbury e Brock. Le forze tangenziali hanno momento normale al piano e quindi non contribuiscono al momento lungo $rho$.
+
+*Due zone di carico.* Applichiamo compressioni di 2 e 6 N nei punti $x=0$ e $x=40$ mm, entrambi con $y=0$. La risultante normale ha modulo 8 N e $m_y=240$ N mm. Il centroide è a 30 mm, dove potrebbe non esserci alcun contatto. Se aggiungiamo rispettivamente 1 N e −1 N lungo $y$, la risultante non cambia, ma $m_z=-40$ N mm. Essendo nulla la risultante tangenziale, la coppia locale è −40 N mm. La riduzione a una sola forza perderebbe questo effetto.
+
+*Perché escludere l'adesione?* Se la prima forza tira con 2 N e la seconda continua a comprimere con 6 N, la compressione netta è 4 N e il momento lungo $y$ resta 240 N mm. Si otterrebbe $c_x=60$ mm, esterno all'intervallo. Il passaggio che non vale più in @supporto-its è la moltiplicazione della disuguaglianza per una funzione ovunque non negativa.
+
+=== Dal piano interno alla superficie convessa
+
+Nella @fig-sezione-its il piano $P$ taglia il volume delimitato dalla superficie convessa $S$. La distribuzione agisce su punti del piano interni al volume. Il punto $bold(c)'$ rappresenta il centroide calcolato sul piano, $bold(c)$ quello calcolato sulla superficie. La stessa forza $bold(p)$ compare nelle due descrizioni, mentre cambiano braccio e coppia locale.
+
+#ill("sezione-its", 53%, [Centroide planare interno e centroide sul profilo nominale. Fonte 03b, pp. 257–258.]) <fig-sezione-its>
+
+Scegliamo $P(bold(r))=(bold(n)')^T (bold(r)-bold(c)')$, con $bold(n)'$ unitaria orientata verso il semispazio positivo. Richiediamo $(bold(n)')^T bold(v)(bold(r))<0$ in ogni punto caricato. Per integrazione $(bold(n)')^T bold(p)<0$. La proprietà precedente assicura che $bold(c)'$ rimanga interno perché il volume è convesso. Supponiamo che esista il centroide su $S$ e poniamo $bold(n)=bold(n)(bold(c))$. Per definizione $bold(n)^T bold(p)<0$.
+
+*Derivazione dall'appendice 1, pp. 21–22.* La freccia $bold(e)=bold(c)-bold(c)'$ è diretta dal centroide interno verso la superficie. Il piano tangente in $bold(c)$ è di supporto. Il punto strettamente interno $bold(c)'$ è dalla parte opposta alla normale uscente, cioè $bold(n)^T (bold(c)'-bold(c))<0$. Dunque $bold(e)^T bold(n)>0$. Trasportiamo il momento equivalente al punto $bold(c)'$,
+$ bold(q)'=bold(q)+bold(e) times bold(p), quad
+ xi' bold(n)'=xi bold(n)+bold(e) times bold(p) . $ <trasporto-centroide>
+Qui $xi$ e $xi'$ sono le torsioni con segno nei due punti. Poiché il prodotto vettoriale è perpendicolare sia alla forza sia allo spostamento, moltiplicando prima per $bold(p)^T$ e poi per $bold(e)^T$ ricaviamo
+$ xi' bold(p)^T bold(n)'=xi bold(p)^T bold(n), quad
+ xi' bold(e)^T bold(n)'=xi bold(e)^T bold(n) . $ <segni-centroide>
+
+- *Torsione non nulla.* I due prodotti con la forza sono negativi, quindi $xi$ e $xi'$ hanno lo stesso segno. Dalla seconda equazione $bold(e)^T bold(n)'=(xi/xi') bold(e)^T bold(n)>0$.
+- *Torsione nulla.* Dalla prima equazione entrambe le torsioni sono nulle. Allora $bold(e) times bold(p)=bold(0)$ e $bold(e)=zeta bold(p)$. Poiché $bold(e)^T bold(n)>0$ e $bold(p)^T bold(n)<0$, deve essere $zeta<0$. Ne segue $bold(e)^T bold(n)'=zeta bold(p)^T bold(n)'>0$.
+
+In entrambi i casi $P(bold(c))>0$. Il risultato delle pp. 257–258 localizza il centroide nominale nel semispazio dal quale proviene la compressione. Non stabilisce che $bold(c)$ sia la proiezione ortogonale di $bold(c)'$, né quantifica da solo l'errore in millimetri. Una superficie cedevole schiacciata contro un piano può infatti avere una geometria reale sconosciuta pur rimanendo interna al profilo nominale.
+
+=== Contatti su una pelle deformata
+
+La @fig-pelle-its mostra il passo ulteriore della p. 259. La curva ondulata è il profilo deformato. I punti effettivi non sono più complanari. Le linee tratteggiate prolungano le trazioni lungo le rispettive rette d'azione fino al piano separatore. Il profilo convesso indeformato permette di calcolare un centroide anche quando manca la mappa della deformazione.
+
+#ill("pelle-its", 58%, [Proiezione lungo le trazioni di una zona deformata. Schema di 03b, p. 259, dalla figura 2 di Bicchi et al., approfondimenti 03b, p. 29.]) <fig-pelle-its>
+
+Scegliamo il piano $P(bold(r))=(bold(n)')^T (bold(r)-bold(r)_0)=0$ con tutti i punti caricati dalla parte positiva. Per una forza elementare non nulla di direzione unitaria $bold(u)$ con $(bold(n)')^T bold(u)<0$ cerchiamo il punto proiettato $bold(r)'=bold(r)+s bold(u)$. Imponendo che appartenga al piano troviamo
+$ s=-P(bold(r))/((bold(n)')^T bold(u)), quad
+ bold(r)' times dif bold(f)=bold(r) times dif bold(f)+s bold(u) times dif bold(f)
+ =bold(r) times dif bold(f) . $ <proiezione-pelle>
+La distanza $s$ è positiva. L'ultimo termine si annulla perché lo spostamento è parallelo alla forza. Si trasferisce ogni forza elementare con la sua intensità originale. Se si volesse esprimere la nuova distribuzione per unità di area proiettata occorrerebbe tener conto anche della variazione di area.
+
+Se tutte le intersezioni cadono all'interno del volume nominale, siamo tornati al piano interno della dimostrazione precedente. Forza e momento totali sono gli stessi e il centroide si trova dal lato dei contatti. L'appendice 1 suggerisce di scegliere, tra i piani che rispettano le ipotesi, quello che isola la porzione più piccola possibile di superficie contenente i punti caricati. Per una trazione parallela al piano il denominatore si annulla. Per una trazione quasi parallela l'intersezione può cadere lontano, anche fuori dal sensore.
+
+=== Come l'attrito modifica la garanzia geometrica
+
+Finora abbiamo seguito una trazione assegnata. Se conosciamo solo il coefficiente di Coulomb, a ogni punto corrisponde l'intero cono della @fig-cono-hf orientato verso l'interno del sensore. Per garantire il risultato per *tutte* le direzioni consentite, le intersezioni delle semirette ammissibili con il piano devono restare interne al volume. Nella @fig-attrito-its il disegno superiore mostra i coni e la sezione della sfera. In basso il sensore è incastrato fra due pareti.
+
+#ill("attrito-its", 40%, [Regione sferica e angolo fra due pareti. Fonte 03b, p. 260.]) <fig-attrito-its>
+
+Poniamo $phi=arctan mu$. Nella costruzione ideale di una sfera poco deformabile, $theta$ è l'apertura angolare complessiva della calotta di contatto vista dal centro, non la sua semiapertura. Ricostruiamo il criterio geometrico di p. 260 nel limite sferico. Dal punto di contatto $A$ prolunghiamo una direzione che forma un angolo $psi<=phi$ con la normale entrante fino alla seconda intersezione $B$ con la sfera. I due raggi e la corda formano un triangolo isoscele con angoli alla base $psi$ e quindi angolo al centro $pi-2 psi$. Nel caso radiale si ottiene un diametro per continuità.
+
+Due punti della calotta non possono distare angolarmente più di $theta$. Se $theta<pi-2 phi$, l'altro estremo della corda è fuori dalla calotta per ogni direzione ammessa. Si può scegliere un piano di taglio che racchiuda i contatti in una calotta appena più ampia, ancora sotto la soglia. Ogni corda attraversa il piano prima di uscire dalla sfera. In presenza di deformazioni apprezzabili questa costruzione ideale va sostituita dal controllo effettivo delle intersezioni.
+
+Per una sezione circolare tangente alle due pareti di un angolo interno $alpha$, i raggi ai punti di contatto sono perpendicolari alle pareti. Il quadrilatero formato dal vertice dell'angolo, dai punti di tangenza e dal centro ha due angoli retti. Ne segue $theta=pi-alpha$, da cui
+$ theta<pi-2 phi, quad phi=arctan mu, quad
+ pi-alpha<pi-2 phi quad <=> quad alpha>2 phi . $ <angolo-its>
+Questo è il caso sferico o cilindrico di p. 260 nella sezione che contiene le due normali. Con $mu="0,5"$ si ha $2 phi approx "53,13" degree$ e $theta<"126,87" degree$. Una gola di $60 degree$ soddisfa il criterio. Portando $mu$ a 1 la soglia per $alpha$ sale a $90 degree$. Nella stessa gola non si può più dare la garanzia per tutto il cono.
+
+Aumentare l'attrito aiuta la presa del § 4.1 perché rende disponibili più azioni tangenziali. Proprio la maggiore libertà di direzione rende più esigente il controllo della localizzazione. Se la disuguaglianza fallisce si perde una condizione sufficiente. Una distribuzione particolare può ancora dare un centroide rappresentativo. Rimane da capire quando le misure consentano di calcolarne uno e se sia l'unico.
+
 == Equazioni, esistenza e unicità
 #fonte("03b_Force_Sensing_pp226-333.pdf · orig. 261-279 / loc. 36-54")
 
