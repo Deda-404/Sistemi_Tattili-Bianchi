@@ -591,21 +591,163 @@ Per $bold(c)=(0,1)^T$ gli autovalori passano da 4 e 1 a 4 e 2. Il condizionament
 Su una barra occorre quindi identificare il carico normalizzato meno visibile, cercare le sezioni dove induce deformazione apprezzabile e orientare la nuova griglia per rilevarla. L'argomento presuppone che l'installazione non alteri le righe già presenti. Un progetto che modifica la geometria richiede il ricalcolo dell'intera matrice. Vediamo ora come questa dipendenza si traduce in distanze dall'estremità e dimensioni di una sezione reale.
 
 == Dove incollare due griglie su una mensola?
-#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 213-225 / loc. 47-59   •   03a_Derivation_of_compliance_matrix_Minimal_Realization_Notes.pdf · orig. 1-4 / loc. 1-4")
+#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 213–225 / loc. 47–59. Nota utile 03a_Derivation_of_compliance_matrix_Minimal_Realization_Notes.pdf · pp. 1–4, con riferimento a Bicchi, 1992.")
 
-Riprendiamo il caso minimale con la derivazione della nota utile 03a. Le distanze $x_3,x_4$ sono misurate dall’estremità libera. La figura fissa anche il verso del carico trasversale.
-#ill("trave", 76%, [Mensola a due griglie opposte · 03a degli utili, p. 1]) <fig-trave>
-Per piccole deformazioni elastiche di una trave di Euler–Bernoulli, $A=x_1 x_2$ e $J=x_1 x_2^3/12$ con base $x_1$ e altezza $x_2$. Il carico assiale $p_1$ produce $p_1/(E A)$ su entrambe le facce. A distanza $d$ il momento $p_2 d$ produce tensione $p_2 d y/J$. Posto $y=plus.minus x_2/2$ e sommando,
-$ vec(v_1,v_2)=mat(a,k x_3;a,-k x_4) vec(p_1/p_(1,max),p_2/p_(2,max)), quad a=p_(1,max)/(E A), quad k=(p_(2,max)x_2)/(2E J). $ <trave>
-$a$ è adimensionale e $k$ è in metri inversi. Con $M=I$ si ha $epsilon_m=0$, $N_M=1$. Per $N_C=1$ le colonne devono essere ortogonali e avere la stessa norma. Si ottiene $a k(x_3-x_4)=0$ e, per $x_3=x_4=x$ e carichi nominali positivi, $2 a^2=2 k^2 x^2$. Dunque
-$ x=a/k=(2J p_(1,max))/(A x_2 p_(2,max))=x_2/6 p_(1,max)/p_(2,max). $ <posizione>
-Il progetto deve restare realizzabile. Con lunghezza $l$, tensione ammissibile $sigma_"adm"$ e freccia limite $f_max$ si impongono i vincoli di p. 214.
-$ p_(1,max)/A+(p_(2,max) l x_2)/(2J)<=sigma_"adm", quad (p_(2,max) l^3)/(3E J)<=f_max . $ <limiti>
-Si aggiungono $p_(1,min)/(E A)>=xi_min$, $p_(2,min)x_2 x_i/(2E J)>=xi_min$ e $0<=x_i<=l$ per le posizioni previste. La figura generale include anche $x_5$. Nel minimale bastano due griglie. Se più sezioni sono ammissibili si può privilegiare la sensibilità. Se nessuna lo è occorre minimizzare con vincoli o cambiare geometria, materiale, campo o ridondanza. Con la risultante ricostruita resta da localizzarne l’origine sulla superficie.
-#ripasso
+=== Dalla struttura alle due letture
 
-*Perché normalizzare i carichi?* Una variazione di unità scala le colonne e può alterare il condizionamento. Con i massimi nominali si confrontano frazioni del campo operativo.
+Progettiamo il tratto elastico di un sensore per una pinza. Alla sua estremità libera agiscono due forze incognite. La trazione allunga la barra su entrambe le facce, mentre la flessione ne allunga una e accorcia l'altra. È il meccanismo usato nel capitolo B per scegliere i rami del ponte. Qui vogliamo conservare due informazioni distinte. Se le griglie fossero già combinate in un'unica differenza, perderemmo la trazione uniforme.
 
-*Quale informazione manca se le due griglie coincidono sulla stessa faccia?* Due righe identiche hanno rango uno. Si osserva una sola combinazione di trazione e flessione.
+La @fig-mensola-tre mostra il progetto generale con tre possibili griglie. L'incastro è a sinistra. La larghezza $b=x_1$ è misurata nella direzione dello spessore del disegno prospettico e l'altezza $h=x_2$ in verticale. La lunghezza $L$, indicata con $l$ a p. 214, è assegnata. Le frecce in alto misurano le distanze $x_3,x_4,x_5$ dalla punta verso l'incastro. Le cinque variabili di progetto sono lunghezze.
 
-*Quale segno rivela la flessione?* Con griglie opposte ed equidistanti la differenza vale $2k x$ volte la forza trasversale normalizzata. La somma seleziona invece il carico assiale.
+#ill("mensola-tre", 52%, [Variabili geometriche e sedi delle griglie nella configurazione generale. Fonte 02-04, p. 213.]) <fig-mensola-tre>
+
+Per la realizzazione minimale scegliamo $S_1$ sopra e $S_2$ sotto, come evidenziato a p. 215. La @fig-trave scioglie l'ambiguità prospettica del disegno. La griglia superiore dista $x_3$ dalla punta, quella inferiore $x_4$. Non imponiamo ancora che le due distanze siano uguali.
+
+#ill("trave", 76%, [Vista laterale e distanze dei centri delle griglie dall'estremità libera. Fonte 03a degli utili, p. 1.]) <fig-trave>
+
+Seguendo la nota 03a, $p_1$ e $p_2$ sono ora forze fisiche in N. Indicheremo con $overline(p)_1,overline(p)_2$ le componenti normalizzate che nei paragrafi precedenti erano le componenti di $bold(p)$. Il verso positivo di $p_1$ è verso destra, quello di $p_2$ verso il basso. Assumiamo una trave omogenea prismatica snella, elasticità lineare con modulo $E$, piccoli spostamenti, sezioni che rimangono piane e normali all'asse deformato secondo Euler e Bernoulli. Trascuriamo la deformazione da taglio, le concentrazioni locali di tensione e l'effetto delle griglie sulla rigidezza. Prendiamo come lettura la deformazione longitudinale al centro di ciascuna griglia, dopo avere compensato lo zero.
+
+=== Trazione uniforme e flessione con segno
+
+Poniamo $y=0$ sull'asse baricentrico orizzontale della sezione e scegliamo $y$ crescente verso l'alto. Una striscia di altezza $dif y$ ha area $b dif y$. Integrando otteniamo l'area e il momento secondo d'area rispetto a tale asse,
+$ A=integral_(-h/2)^(h/2) b dif y=b h, quad
+ J=integral_(-h/2)^(h/2) b y^2 dif y=b [y^3/3]_(-h/2)^(h/2)=(b h^3)/12 . $ <sezione-trave>
+$A$ ha dimensione di lunghezza al quadrato e $J$ di lunghezza alla quarta. Scambiare altezza e larghezza lascia invariata l'area, ma in generale cambia la resistenza alla flessione nel piano considerato.
+
+Per una forza centrata, lontano dalle zone di introduzione del carico, la tensione assiale è uniforme. L'integrale sulla sezione deve restituire la risultante. Per la legge di Hooke della nota 03a p. 1,
+$ p_1=integral_A sigma_"ass" dif A=sigma_"ass" A, quad
+ sigma_"ass"=p_1/A, quad epsilon_"ass"=sigma_"ass"/E=p_1/(E A) . $ <assiale-trave>
+La sezione è costante e questa deformazione non dipende dalla distanza dalla punta. La compressione cambia il segno di entrambe le letture. Per compressione elevata andrebbe anche controllata la stabilità della trave.
+
+Isoliamo ora il tratto fra la punta e una sezione a distanza $d$. La forza trasversale ha braccio $d$ e genera un momento flettente di modulo $abs(p_2)d$. Usiamo il segno della nota a p. 2, per cui $M_(b) (d)=p_2 d$ è positivo quando allunga le fibre superiori. La @fig-asse-neutro mostra separatamente la posizione delle griglie e il diagramma delle tensioni da sola flessione.
+
+#ill("asse-neutro", 68%, [Sezione e distribuzione lineare della tensione di flessione. Fonte 03a degli utili, p. 2.]) <fig-asse-neutro>
+
+Le frecce del diagramma sono orizzontali perché rappresentano tensioni longitudinali. La lunghezza della freccia cresce con la distanza dall'asse neutro. In flessione pura, se la fibra neutra ha lunghezza $R dif theta$, la fibra esterna a quota $y$ ha lunghezza $(R+y) dif theta$ con il verso di curvatura scelto. La variazione relativa è $y/R$. Introducendo la curvatura con segno $kappa=1/R$ abbiamo $epsilon_"fl"=kappa y$ e $sigma_"fl"=E kappa y$. La risultante assiale di questa distribuzione è nulla per simmetria. Il suo momento è
+$ M_b=integral_A y sigma_"fl" dif A=E kappa integral_A y^2 dif A=E J kappa,
+ quad sigma_"fl"=(M_b y)/J, quad epsilon_"fl"=(M_b y)/(E J) . $ <curvatura-trave>
+
+Sostituiamo prima $d=x_3$, $y=+h/2$, poi $d=x_4$, $y=-h/2$. La sovrapposizione con @assiale-trave dà le due letture delle pp. 2–3 della nota,
+$ v_1=p_1/(E A)+(p_2 h x_3)/(2 E J), quad
+ v_2=p_1/(E A)-(p_2 h x_4)/(2 E J) . $ <letture-trave>
+Se $p_2=0$ le due letture coincidono per qualsiasi posizione. Se $p_1=0$ hanno segno opposto per distanze positive, ma il modulo è identico solo per posizioni equidistanti. L'asse dove si annulla la tensione totale può spostarsi quando è presente anche trazione.
+
+=== Colonne normalizzate, rango e inversione
+
+Per ogni canale di carico scriviamo $p_j=p_(j,max) overline(p)_j$ con portata positiva. Sostituendo in @letture-trave, il primo termine diventa $p_(1,max)/(E A) overline(p)_1$. Il secondo è, a meno del segno, $(p_(2,max) h)/(2 E J) x_i overline(p)_2$. Raccogliamo i coefficienti apparsi a p. 215,
+$ a=p_(1,max)/(E A), quad k=(p_(2,max) h)/(2 E J), quad
+ vec(v_1,v_2)=underbrace(mat(a,k x_3;a,-k x_4),C_min) vec(overline(p)_1,overline(p)_2) . $ <trave>
+Qui $a$ è la deformazione assiale a fondo scala e $k$ è la deformazione da flessione a fondo scala per unità di distanza dalla punta. In unità SI $a$ è adimensionale e $k$ è in $"m"^(-1)$. Le celle della matrice sono tutte adimensionali. La @fig-colonne-trave mette in evidenza i segni.
+
+#ill("colonne-trave", 56%, [Lettura per griglie e per componenti di forza. Fonte 03a degli utili, p. 4.]) <fig-colonne-trave>
+
+In riga si segue una griglia sotto i due carichi. In colonna si segue una forza sulle due griglie. La prima colonna ripete $a$, la seconda combina due bracci con segno opposto. Il determinante è $-a k (x_3+x_4)$. Con $a,k>0$ e distanze non negative il rango si perde se entrambe le griglie sono in punta, dove il momento è nullo. Con una sola in punta l'altra può distinguere la flessione. Questa configurazione può però fallire il vincolo di sensibilità sulla prima griglia.
+
+Per invertire, sottraiamo le righe per eliminare la trazione. Poi moltiplichiamo la prima per $x_4$ e la seconda per $x_3$ e sommiamo per cancellare la flessione,
+$ overline(p)_2=(v_1-v_2)/(k (x_3+x_4)), quad
+ overline(p)_1=(x_4 v_1+x_3 v_2)/(a (x_3+x_4)) . $ <inversa-trave>
+Occorre ancora moltiplicare per le portate per ottenere i newton. Quando le distanze sono uguali il primo carico normalizzato è la semisomma divisa per $a$ e il secondo è la semidifferenza divisa per $k x$. La semplice somma non cancella la flessione se i bracci sono diversi.
+
+=== Quali dimensioni sono ammissibili?
+
+Alla p. 214 compaiono quattro famiglie di vincoli. Valutiamo la resistenza con i massimi moduli nominali simultanei. Il maggior braccio è all'incastro, dove $d=L$. A una delle due fibre estreme gli effetti assiale e flessionale si sommano in modulo. Limitando la massima tensione normale al valore $sigma_"adm"$,
+$ g_1=(p_(1,max))/A+(p_(2,max) L h)/(2 J)-sigma_"adm"<=0 . $ <resistenza-trave>
+Se le due portate non si possono raggiungere insieme, il vincolo è conservativo. È il controllo sulle tensioni normali del modello del corso. Eventuali altre modalità di cedimento richiedono dati e verifiche ulteriori.
+
+Per la freccia usiamo l'ascissa $s$ misurata ora dall'incastro e lo spostamento $w$ positivo verso il basso. Il braccio è $L-s$. Con piccole pendenze la curvatura ha espressione $w''(s)$ nella convenzione scelta. Integrando due volte e imponendo rotazione e spostamento nulli all'incastro si ha
+$ E J w''(s)&=p_2 (L-s), quad w'(0)=w(0)=0, \
+ E J w'(s)&=p_2 (L s-s^2/2), \
+ E J w(s)&=p_2 ((L s^2)/2-s^3/6) . $ <freccia-trave>
+Per $p_2>0$ la pendenza è non negativa su tutta la trave. Alla punta i termini cubici danno $L^3(1/2-1/6)=L^3/3$. Da qui il secondo vincolo e i limiti delle posizioni,
+$ g_2=(p_(2,max) L^3)/(3 E J)-f_max<=0, quad 0<=x_i<=L . $ <limiti>
+
+Siano ora $p_(1,min)$ e $p_(2,min)$ i minimi moduli non nulli che si chiede di rilevare, applicati separatamente. La soglia $xi_min$ di p. 214 ha le dimensioni di una deformazione. Benché chiamata sensibilità minima, in queste disequazioni rappresenta l'ampiezza minima richiesta della lettura al carico di prova. Da @letture-trave,
+$ g_3=p_(1,min)/(E A)-xi_min>=0, quad
+ g_(4,i)=(p_(2,min) h x_i)/(2 E J)-xi_min>=0 . $ <soglie-trave>
+Questi ultimi margini devono essere positivi o nulli, mentre i primi due devono essere negativi o nulli. Per usare la convenzione di @progetto si cambiano i segni di $g_3$ e $g_(4,i)$. Il requisito trasversale impone $x_i>=(2 E J xi_min)/(p_(2,min) h)$. Se la distanza minima supera $L$, spostare la griglia non basta. I vincoli non garantiscono che ogni singola lettura sia grande per carichi combinati, perché trazione e flessione su una faccia possono compensarsi.
+
+#nota("Quali indici controllare?")[A p. 214 sia la disuguaglianza sulla flessione minima sia i limiti geometrici riportano $i=3,5$. La stampa non precisa se intenda i soli indici 3 e 5 o tutti gli indici fra 3 e 5. A p. 213 compaiono tre sedi. La matrice di p. 215 e la nota 03a selezionano esplicitamente $x_3,x_4$. Nel progetto minimale applichiamo entrambe le verifiche a ciascuna delle due griglie attive. L'eventuale trattamento speciale della sede intermedia nel caso a tre griglie resta da chiarire.]
+
+=== Dall'obiettivo generale alla posizione ottima
+
+Le pp. 215–218 tornano a $min_(bold(x)) F(C(bold(x)),M(bold(x)))$. Per due letture e due forze, nel caso di rango pieno non occorre ridurre i dati. Con $M=I_2$ fissata si ha
+$ M C=C, quad norm(I_2)=1, quad N_M=1, quad Delta M=0,
+ quad epsilon_m=0, quad G_C=G_v=1 . $ <minimale-m>
+Tutti i vettori sono ortogonali al nucleo nullo. Sostituendo in @obiettivo i due contributi diventano $epsilon_c$ ed $epsilon_v$ senza termini misti di combinazione. La maggiorazione di Wilkinson citata alle pp. 219–220 è quella ricostruita in @cond,
+$ F_(min) (C)=F(C,I)=(epsilon_c+epsilon_v)K_(p) (C)
+ <=(epsilon_c+epsilon_v) N_C/(1-N_C epsilon_c) . $ <criterio-trave>
+Con $epsilon_c$ ed $epsilon_v$ fissati, per @ottimo-c la minimizzazione del limite equivale a quella di $N_C$ nel dominio $N_C epsilon_c<1$. Il pedice di $F_min$ identifica qui la realizzazione minimale. Il valore ottimo si indica con un asterisco. Se è ammissibile $N_C=1$, la p. 224 dà $F_min^ast <=(epsilon_c+epsilon_v)/(1-epsilon_c)$. Per $epsilon_c$ piccolo il limite è vicino alla somma degli errori. L'errore effettivo può essere inferiore, per esempio se le perturbazioni si compensano.
+
+Vediamo quali variabili controllano l'uguaglianza fra i valori singolari. Le pp. 221–223 scrivono $C_min=[bold(c)_1 quad bold(c)_2]$. In questo paragrafo $bold(c)_j$ indica una *colonna*. Imporre $C_min^T C_min=alpha^2 I$ richiede di annullare il prodotto incrociato e uguagliare le norme,
+$ bold(c)_1^T bold(c)_2=[a quad a] vec(k x_3,-k x_4)=a k (x_3-x_4)=0,
+ quad => quad x_3=x_4=x . $ <ortogonale-trave>
+Abbiamo diviso per $a k!=0$. Le due facce opposte rendono possibile la cancellazione, l'uguaglianza dei bracci la realizza. A questo punto
+$ norm(bold(c)_1)^2=2a^2, quad norm(bold(c)_2)^2=2 k^2 x^2, quad
+ 2a^2=2 k^2 x^2 quad => quad x=a/k . $ <norme-trave>
+La radice negativa è esclusa dal significato di distanza. Sostituiamo $a,k$ e usiamo $J/A=h^2/12$,
+$ x_3=x_4=(2 J p_(1,max))/(A h p_(2,max))
+ =h/6 p_(1,max)/p_(2,max) . $ <posizione>
+La larghezza e il modulo elastico si cancellano nel rapporto. Entrambi continuano a influire sull'ampiezza delle letture. Una portata assiale maggiore richiede più braccio per equilibrare il segnale di flessione. Una portata trasversale maggiore richiede meno braccio. Per un progetto isotropo deve valere almeno $h p_(1,max)<=6 L p_(2,max)$. Nella pratica la dimensione della griglia e la zona di incollaggio possono ridurre l'intervallo utile.
+
+=== Dimensionamento completo e verifica della misura
+
+*Esempio didattico costruito.* Usiamo millimetri, newton e MPa, ricordando che 1 MPa equivale a 1 N/mm². Supponiamo $L=100$ mm, $h=5$ mm, $E=200000$ MPa, $sigma_"adm"=80$ MPa, $f_max="0,40"$ mm. Le portate sono 1000 N in trazione e 20 N nella direzione trasversale. Ai minimi carichi di 50 N e 1 N chiediamo almeno 4 µm/m per ciascuna prova separata. Non sono dimensioni o dati di un dispositivo di laboratorio.
+
+*1. Posizioni.* Il rapporto tra le portate è 50. Per @posizione la distanza ottima è $5 dot 50/6 approx "41,67"$ mm dalla punta. Equivale a 58,33 mm dall'incastro. La condizione geometrica è rispettata per entrambe le griglie.
+
+*2. Limite inferiore sulla larghezza.* Sostituiamo $A=b h$ e $J=b h^3/12$ in @resistenza-trave e @limiti. Moltiplichiamo per $b>0$. Con i parametri dati i due requisiti diventano
+$ b >= (p_(1,max)/h+(6 p_(2,max) L)/h^2)/sigma_"adm"
+ =(200+480)/80 " mm"="8,5" " mm", quad
+ b >= (4 p_(2,max) L^3)/(E h^3 f_max)=8 " mm" . $ <b-min>
+Il vincolo di resistenza è qui più severo. Con 8 mm la freccia sarebbe appena ammissibile, ma la tensione sarebbe 85 MPa.
+
+*3. Limite superiore sulla larghezza.* Entrambi i carichi minimi sono il 5% della portata. In posizione ottima $k x=a$, quindi in entrambi i casi la lettura in modulo è $"0,05" a$. La richiesta si riduce a
+$ p_(1,min)/(E b h)>=4 dot 10^(-6) quad => quad
+ b<=50/(200000 dot 5 dot 4 dot 10^(-6)) " mm"="12,5" " mm" . $ <b-max>
+L'intervallo ammissibile del modello è da 8,5 a 12,5 mm. Scegliamo 10 mm per lasciare margine da entrambi i lati. A 14 mm la sezione sarebbe più robusta ma il segnale minimo scenderebbe a circa 3,57 µm/m.
+
+*4. Controllo indipendente.* Con $A=50$ mm² e $J=10 dot 125/12 approx "104,167"$ mm⁴ la tensione massima vale $1000/50+20 dot 100 dot 5/(2 dot "104,167") approx 68$ MPa. La freccia vale circa 0,32 mm, lo 0,32% della lunghezza, coerente con la piccola deformazione ipotizzata. I coefficienti sono $a=10^(-4)$ e $k="2,4" dot 10^(-6)$ $"mm"^(-1)$. Il prodotto $k x=10^(-4)$ conferma l'isotropia. Il segnale alle prove minime vale 5 µm/m. Alla combinazione dei due massimi una griglia legge 200 µm/m e l'altra zero. Per il capitolo B questo significa che la catena deve tollerare il massimo combinato.
+
+*5. Dalle forze alle letture e ritorno.* Per 600 N e 5 N i due ingressi normalizzati sono 0,6 e 0,25. Con la distanza ottima si ha
+$ vec(v_1,v_2)=10^(-4) mat(1,1;1,-1) vec("0,6","0,25")
+ =10^(-6) vec(85,35) . $ <prova-trave>
+La semisomma dà 60 µm/m e la semidifferenza 25 µm/m. Dividendo entrambe per 100 µm/m e moltiplicando per le rispettive portate si recuperano 600 e 5 N. La matrice ha due valori singolari uguali a $sqrt(2) dot 10^(-4)$. Si può avere un ottimo condizionamento anche quando il segnale è piccolo e richiede un'amplificazione accurata.
+
+*6. Errore di montaggio.* Se la griglia inferiore viene posta 5 mm più vicino all'incastro, la sua lettura diminuisce di $"2,4" dot 5 dot "0,25"=3$ µm/m e scende a 32 µm/m. Usando ancora la vecchia taratura, la semisomma porta a 585 N e la semidifferenza a 5,3 N. Con i bracci reali @inversa-trave recupera i valori iniziali. In termini del § 3.2 è cambiata la matrice fisica. In laboratorio lo si può cercare caricando un asse alla volta e verificando se la ricostruzione dell'altro asse rimane prossima allo zero.
+
+La p. 225 lascia aperta una decisione progettuale. Se diverse coppie $b,h$ sono ammissibili, si può privilegiare la sensibilità tenendo conto delle tolleranze di fabbricazione. Se la posizione ottima cade fuori dall'intervallo ammissibile, occorre minimizzare il condizionamento o il criterio di errore completo sulla regione effettivamente realizzabile. Se manca qualunque geometria ammissibile si devono rivedere sezione, materiale, portate o numero di griglie. Una lettura ridondante può migliorare la ricostruzione, ma da sola non riduce la tensione all'incastro.
+
+== Preparazione all'esame orale
+
+=== Percorso alla lavagna
+
+Partirei dalla @fig-polso segnando sulla figura sia il punto dove si misura sia il punto rispetto a cui voglio esprimere il momento. Ricostruirei @polo dal prodotto vettoriale prima di scrivere la matrice a blocchi. Sulla @fig-croce sceglierei una colonna e indicherei in quali forze e momenti compare quel segnale. Invertirei poi il punto di vista e disegnerei le due facce della @fig-trave, il diagramma di @fig-asse-neutro e la matrice diretta. Spiegherei quali colonne cambiano con la portata e perché il segno di flessione dipende dalla faccia.
+
+Per la parte matematica partirei dai residui, espanderei @costo-ls e ricaverei @normali. Disegnerei il piano della @fig-proiezioni e, accanto, le due sezioni della @fig-nucleo. Dal disegno deve risultare evidente quale vettore viene annullato da $M$ e quando si può usare @svd. Chiuderei con @criterio-trave e la derivazione della posizione dalle due condizioni su $C^T C$.
+
+=== Domande introduttive e di comprensione
+
+*Perché normalizzare i carichi prima di giudicare un sensore?* Una colonna può riferirsi ai newton e un'altra ai newton metro. Cambiare l'unità del momento modifica i valori numerici di una colonna fisica e può modificare il rapporto tra valori singolari. Moltiplicando per la portata espressa nella stessa unità si annulla questa dipendenza. La risposta a una componente unitaria normalizzata è la risposta alla sua portata. Chiederei poi se anche le uscite siano confrontabili. Un guadagno elettrico diverso su un solo canale modifica una riga e può cambiare il condizionamento.
+
+*Quale informazione manca se due griglie coincidono sulla stessa faccia?* Con identica posizione e orientamento hanno righe uguali. Danno due letture della stessa combinazione di trazione e flessione. La media può ridurre un rumore incorrelato, ma lascia invariato il rango. Una domanda successiva è se basti spostarne una sulla stessa faccia. Con bracci diversi il determinante può diventare non nullo, ma le due sensibilità trasversali hanno lo stesso segno. Per distanze positive non posso annullare il prodotto fra le colonne come nella soluzione su facce opposte.
+
+*Quale segno rivela la flessione?* Con la convenzione di @fig-trave la forza positiva verso il basso allunga la faccia superiore. Con griglie equidistanti la differenza vale $2 k x overline(p)_2$ e la somma vale $2a overline(p)_1$. Invertire il segno in una sola catena elettrica scambia il ruolo delle due combinazioni. Per controllarlo applicherei prima trazione pura e poi flessione pura, registrando anche la polarità del ponte.
+
+#pagebreak(weak:true)
+=== Domande matematiche e di confronto
+
+*Perché i minimi quadrati restituiscono una sola stima anche quando i canali discordano?* La compatibilità richiederebbe che il dato appartenesse all'immagine di $C$. Cerco invece il punto più vicino nell'immagine. Il gradiente nullo impone che la differenza dal dato sia ortogonale a tutte le colonne. Per @pitagora-ls spostare la stima di $bold(z)$ aggiunge al costo $norm(C bold(z))^2$. Questo incremento è positivo per ogni spostamento non nullo solo se il nucleo di $C$ è nullo. Se manca il rango la proiezione delle letture resta unica, ma più carichi danno quella stessa proiezione.
+
+*Basta controllare che $M C$ sia invertibile per usare $N_M$?* L'invertibilità impedisce di annullare una lettura ideale non nulla. Non impedisce di annullarne una componente. Disegnerei il dato $(1,1)^T$ e la selezione della sola prima coordinata. Il guadagno relativo vale $sqrt(2)$ mentre $N_M=1$. Per la trasposta posso invece dimostrare l'ortogonalità con il prodotto scalare. Se il docente sostituisse il dato ideale con una misura già disturbata, controllerei nuovamente la componente nel nucleo prima di usare la disuguaglianza.
+
+*Perché compaiono sia $N_C$ sia $N_C^2$ nella propagazione?* I valori singolari della matrice normale sono i quadrati di quelli di $C$. Il sistema normale è quindi più sensibile a variazioni indipendenti dei suoi coefficienti. Se però la matrice e il termine noto provengono dalla stessa calibrazione e il dato nominale è compatibile, posso ricavare @diretta-ls senza separarli. Spiegherei quale modello di errore sto adottando prima di citare un limite. Confondere una maggiorazione con l'errore effettivo è particolarmente fuorviante in questo esempio.
+
+=== Domande applicative, di approfondimento e trasversali
+
+*Come stabilire se conviene una griglia aggiuntiva?* Calcolerei la direzione destra associata al valore singolare minimo e la risposta della nuova riga lungo quella direzione. Poi controllerei lo spettro completo. L'esempio di @aggiunta-riga mostra che il valore massimo può crescere lasciando invariato il minimo. Includerei rumore comune, variazioni della struttura e algoritmo di combinazione. Proverei infine carichi obliqui esclusi dalla taratura, confrontando i risultati con una configurazione a meno canali.
+
+*Un valore quasi unitario di $R^2$ conclude la taratura?* Verificherei almeno la distribuzione dei residui, la copertura degli ingressi, la ripetibilità a carico costante e l'andamento in salita e discesa. Il quartetto di Anscombe mostra come un punto lontano possa sostenere da solo la pendenza. Nel caso multiasse controllerei anche carichi combinati, gli scarti sulle componenti che dovrebbero essere nulle e l'effetto del cambio di polo. Una taratura eccellente in una sola direzione non garantisce la ricostruzione del torsore.
+
+*Che cosa ritroveremo nei sensori ottici?* Nel metodo di Lucas e Kanade del @cap-E più pixel contribuiscono a stimare due componenti di velocità. Al posto delle righe di sensibilità avremo gradienti di luminosità. Se sono paralleli osserviamo soprattutto una direzione, come con griglie quasi equivalenti. Una matrice normale quasi singolare segnala lo stesso problema di identificazione locale, anche se le grandezze fisiche sono cambiate.
+
+*Una volta ricostruito il torsore, conosciamo il punto di contatto?* Per una forza pura applicata in un punto, il momento rispetto all'origine è il prodotto vettoriale del braccio per la forza. Spostare il punto lungo la retta d'azione lascia invariato il momento. Il sensore da solo non seleziona un punto della retta. Occorrono informazioni sulla superficie e sul tipo di azione trasmessa. È il passaggio dalla misura al polso alla ricostruzione del contatto del @cap-D.
