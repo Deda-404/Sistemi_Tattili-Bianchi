@@ -238,19 +238,185 @@ La p. 196 propone di fissare un livello minimo di sensibilità come vincolo e mi
 Nel caso minimale si può già leggere l'obiettivo delle pp. 224–225 come $F(C,I)=(epsilon_c+epsilon_v)K_(p) (C)$. Se il progetto isotropo è ammissibile e gli errori di base sono fissati, il minimo di questo errore è al più $(epsilon_c+epsilon_v)/(1-epsilon_c)$. Per capire la presenza di $I$ e che cosa cambia quando si aggiunge una griglia, occorre esaminare la combinazione delle letture.
 
 == Dalla ridondanza ai minimi quadrati
-#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 197-205 / loc. 31-39   •   03b_Least-Squares Regression_2026.pdf · orig. 1-22 / loc. 1-22")
+#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 197–205 / loc. 31–39. Integrazione dalla nota utile 03b_Least-Squares Regression_2026.pdf · pp. 1–22.")
 
-Aggiungiamo a $C_1=I_2$ una seconda lettura della prima componente. La nuova matrice $C_2=mat(1,0;1,0;0,1)$ ha valori singolari $sqrt(2),1$. Il condizionamento peggiora da 1 a $sqrt(2)$, ma possiamo mediare due letture. Per $m>n$ il dato rumoroso è in genere esterno allo spazio colonnare. Occorre scegliere come ricondurlo a una misura compatibile.
+=== Una misura aggiuntiva peggiora il sensore?
 
-Una matrice di combinazione $M in RR^(n times m)$ con $det(M C)!=0$ trasforma il problema in uno quadrato. Una selezione $M=[I quad 0]$ usa solo i primi $n$ canali, se indipendenti. Con $M=C^T$ si ottengono i minimi quadrati (_least squares_, LS).
-$ tilde(p)=(M C)^(-1)M v, quad hat(p)=(C^T C)^(-1) C^T v=C^dagger v . $ <ls>
-Infatti minimizzando $norm(v-C p)^2$ il gradiente è $-2C^T(v-C p)$. Il residuo è ortogonale alle colonne di $C$. Poiché $z^T C^T C z=norm(C z)^2>0$ per $z!=0$ e rango pieno, la soluzione è unica. La proiezione della misura è $C hat(p)$, di dimensione $m$, mentre $hat(p)$ ha dimensione $n$.
+Supponiamo che due canali misurino separatamente le due componenti normalizzate di un carico. Aggiungiamo un terzo canale con la stessa risposta del primo, disponendo le uscite duplicate una sotto l'altra come a p. 198. Il riquadro rosso della slide indica le prime due righe di $C_2$. Con letture riportate alla stessa scala otteniamo
+$ C_1=mat(1,0;0,1), quad C_2=mat(1,0;1,0;0,1), quad
+ C_2^T C_2=mat(2,0;0,1), quad N_(C_1)=1, quad N_(C_2)=sqrt(2) . $ <duplicata>
+Per una matrice rettangolare a rango pieno per colonne usiamo $N_C=sigma_1/sigma_n$ senza introdurre un'inversa quadrata di $C$. Per @direzioni-c gli autovalori 2 e 1 danno valori singolari $sqrt(2)$ e 1. La risposta nella prima direzione è cresciuta e la risposta nella seconda è rimasta identica. La direzione debole non ha perso segnale.
 
-*Integrazione dalla nota utile 03b.* Il modello statistico $y_i=f(x_i;theta)+epsilon_i$ distingue scarto ignoto e residuo osservabile $e_i=y_i-hat(y)_i$. Per $hat(y)_i=a_0+a_1 x_i$ minimizziamo $S_r=sum e_i^2$. Le derivate rispetto ai coefficienti impongono $sum e_i=0$ e $sum x_i e_i=0$. Con $N$ coppie e righe $[1,x_i]$ della matrice $X$ si ha $X^T X beta=X^T y$.
-$ a_1=(N sum x_i y_i-sum x_i sum y_i)/(N sum x_i^2-(sum x_i)^2), quad a_0=overline(y)-a_1 overline(x), quad R^2=1-S_r/(sum (y_i-overline(y))^2). $ <reg>
-Un ingresso costante annulla il denominatore della pendenza. Con uscite costanti è invece indefinito questo $R^2$. Per 0, 5, 10, 15, 20 N e 0,15, 0,64, 1,14, 1,63, 2,15 V si ottiene $hat(y)=0,144+0,0998 x$, $R^2 approx 0,9999$. Sui dati di stima con intercetta, $0<=R^2<=1$ perché la media è già un candidato. Fuori campione può essere negativo.
+Il punto delle pp. 197–198 è che possiamo sempre ignorare la riga aggiunta, a patto che non abbia alterato le altre due misure. In alternativa possiamo mediare. Siano $eta_1,eta_2$ gli errori additivi delle due letture della prima componente, entrambi a media nulla, con varianza $s^2$ e covarianza $rho s^2$. Qui $rho$ è il coefficiente di correlazione. Sviluppando il quadrato della semisomma e prendendo il valore atteso,
+$ "Var"((eta_1+eta_2)/2)=(s^2+2 rho s^2+s^2)/4=(s^2 (1+rho))/2 . $ <var-media>
+Per errori incorrelati si dimezza la varianza e la deviazione standard diventa $s/sqrt(2)$. Per $rho=1$ non vi è beneficio. Un errore sistematico comune sopravvive alla media. Questo approfondimento statistico mostra perché il solo rapporto fra valori singolari non descrive la qualità della stima. Le pp. 199–200 introducono il problema della *regola di combinazione* delle misure ridondanti.
 
-Nel quartetto di Anscombe, $R^2$ simili nascondono curvature e punti influenti. Aggiungere colonne $x^2,...,x^p$ mantiene la linearità nei coefficienti. Con $N$ ascisse distinte si può interpolare con grado al più $N-1$. Un polinomio di grado $p>=2$ ha al massimo $p-2$ flessi per il grado della derivata seconda. Scegliere il grado dai residui e dall’errore su dati indipendenti evita di confondere interpolazione e capacità predittiva.
+=== Dati compatibili e scelta della proiezione
+
+Con $m>n$ e rango $n$, lo spazio delle letture realizzabili idealmente è l'immagine $cal(R)(C)=lr(\{C bold(p) thin | thin bold(p) in RR^n\})$ di dimensione $n$ in $RR^m$. Per $C_2$ è il piano $v_1=v_2$. Se i due canali leggono 0,48 e 0,54, nessun valore di $p_1$ può soddisfare entrambe le equazioni. D'ora in poi $bold(v)$ indica il dato disponibile, eventualmente perturbato. Nella @fig-proiezioni si distinguono il dato ideale, il dato reale esterno al piano e due possibili ricostruzioni.
+
+#ill("proiezioni", 78%, [Due proiezioni della stessa misura sullo spazio dei dati compatibili. Fonte 02-04, pp. 202–203.]) <fig-proiezioni>
+
+Gli assi $x_1,x_2,x_3$ della figura sono coordinate di misura. Il punto ideale rappresenta $C bold(p)$, il punto in alto rappresenta $(C+Delta C)bold(p)+Delta bold(v)$. Le rette tratteggiate hanno direzioni diverse. Per capire chi le determina, seguiamo la catena in basso. Scegliamo una *matrice di combinazione* (_manipulation matrix_) $M in RR^(n times m)$. Le sue righe formano $n$ combinazioni delle $m$ equazioni. Risolviamo il sistema quadrato di p. 201,
+$ M C tilde(bold(p))=M bold(v), quad det(M C)!=0
+ quad => quad tilde(bold(p))=(M C)^(-1) M bold(v) . $ <manipolazione>
+Scrivere $M bold(v)=M C bold(p)$ con il carico vero sarebbe in generale inesatto sui dati reali. Qui l'incognita è il carico stimato. Per dati ideali la matrice $L=(M C)^(-1)M$ è un'inversa sinistra, perché $L C=I_n$. Per dati incompatibili la scelta di $M$ determina quale parte del disaccordo ignorare.
+
+*Ricostruzione geometrica.* La lettura associata alla stima è $C tilde(bold(p))=P_M bold(v)$, mentre lo scarto residuo è $bold(r)=bold(v)-P_M bold(v)$. Calcoliamo
+$ P_M=C L, quad P_M^2=C(L C)L=C L=P_M, quad
+ P_M C=C, quad M bold(r)=M bold(v)-M C tilde(bold(p))=bold(0) . $ <proiettore>
+La prima identità quadratica dice che proiettare due volte equivale a proiettare una volta. Si lascia fisso ogni vettore dell'immagine di $C$ e si rimuove una componente appartenente al nucleo di $M$. Se $C bold(q)$ fosse anche nel nucleo, varrebbe $M C bold(q)=bold(0)$, dunque $bold(q)=bold(0)$. Perciò ogni dato ha un'unica scomposizione in un vettore dell'immagine e uno del nucleo. Le due direzioni non devono essere perpendicolari. Le due stime sul piano in figura sono vettori di $m$ letture compatibili, da distinguere dai rispettivi $n$ carichi stimati.
+
+La p. 203 mostra $M=[I_n quad 0_(n times (m-n))]$. Se $m=n$ rimane l'identità. Con più righe si usano solo le prime $n$, purché indipendenti. Per $C_2$ sarebbero proprio le due righe uguali e il determinante si annullerebbe. Occorre riordinare i canali o selezionare la prima e la terza riga, per esempio con $M=mat(1,0,0;0,0,1)$. Così il progetto ridondante può riprodurre quello minimale.
+
+=== Quale punto è più vicino alla misura?
+
+Le proiezioni oblique privilegiano alcune combinazioni. Se ogni lettura ha la stessa scala e si vuole minimizzare la distanza euclidea dal dato, cerchiamo il carico di prova $bold(q) in RR^n$ che rende minima la somma dei quadrati dei residui. Lo scarto è misurato nello spazio delle uscite. La sua norma al quadrato è in V² se le uscite sono tensioni. La norma e il suo quadrato hanno lo stesso minimo poiché il quadrato è crescente sui reali non negativi.
+
+Sviluppiamo il prodotto e osserviamo che i due termini misti sono scalari uno trasposto dell'altro,
+$ J(bold(q)) &= (bold(v)-C bold(q))^T (bold(v)-C bold(q)) \
+ &= bold(v)^T bold(v)-2 bold(q)^T C^T bold(v)+bold(q)^T C^T C bold(q) . $ <costo-ls>
+Per ricavare il gradiente senza assumere formule di calcolo matriciale, variamo la componente $q_j$. Il residuo $r_i=v_i-sum_k C_(i k) q_k$ ha derivata $-C_(i j)$. Ciascun quadrato contribuisce quindi con $-2 C_(i j) r_i$,
+$ (partial J)/(partial q_j)=-2 sum_(i=1)^m C_(i j) r_i, quad
+ nabla J=-2 C^T (bold(v)-C bold(q)), quad C^T C hat(bold(p))=C^T bold(v) . $ <normali>
+L'ultima uguaglianza si ottiene annullando il gradiente. Si parla di *equazioni normali* perché il residuo ottimo è normale a ciascuna colonna di $C$. Il nome non impone una distribuzione normale del rumore.
+
+Per ogni $bold(z)!=bold(0)$ il rango pieno dà $bold(z)^T C^T C bold(z)=norm(C bold(z))^2>0$. La matrice delle equazioni normali è quindi definita positiva e invertibile. Per controllare il minimo scriviamo $bold(q)=hat(bold(p))+bold(z)$ e $bold(r)_(ast)=bold(v)-C hat(bold(p))$. Il termine incrociato $bold(r)_(ast)^T C bold(z)$ si annulla per @normali. Ne segue
+$ J(hat(bold(p))+bold(z))=norm(bold(r)_(ast))^2+norm(C bold(z))^2>=J(hat(bold(p))) . $ <pitagora-ls>
+L'uguaglianza richiede $bold(z)=bold(0)$. La stessa dimostrazione dice perché, se il rango cala, l'aggiunta di un vettore del nucleo lascia invariato il costo. In tal caso la formula con inversa ordinaria della matrice normale non si può usare.
+
+Risolvendo @normali si ritrova la scelta $M=C^T$ di p. 204. La matrice che agisce sulle letture è la *pseudoinversa di Moore e Penrose* nel caso di rango pieno per colonne,
+$ C^dagger=(C^T C)^(-1) C^T in RR^(n times m), quad
+ hat(bold(p))=C^dagger bold(v), quad hat(bold(v))=C C^dagger bold(v) . $ <ls>
+Infatti $C^dagger C=I_n$, mentre $C C^dagger$ è il proiettore di @proiettore, ora simmetrico perché $(C^T C)^(-1)$ è simmetrica. Per $m>n$ questo prodotto non può coincidere con $I_m$, avendo rango $n$. Nel caso quadrato invertibile l'inversa sinistra coincide con $C^(-1)$.
+
+*Stesse letture, due risposte.* Completiamo la misura precedente con una terza uscita 0,30. Per $C_2$ il termine noto normale è $("1,02","0,30")^T$ e la matrice da invertire è diagonale con elementi 2 e 1. Otteniamo
+$ C_2^dagger=mat(1/2,1/2,0;0,0,1), quad
+ hat(bold(p))=vec("0,51","0,30"), quad
+ bold(r)_(ast)=vec(-"0,03","0,03",0) . $ <media-ls>
+La somma dei primi due residui e il terzo residuo sono nulli. Il costo è 0,0018. Selezionando solo prima e terza lettura otteniamo 0,48 e 0,30, con costo $0^2+"0,06"^2+0^2="0,0036"$. Il residuo più piccolo certifica la distanza dal dato. Se i due canali fossero entrambi affetti dalla stessa deriva, potrebbero concordare perfettamente e fornire una stima errata.
+
+=== Tarare una retta con lo stesso metodo
+
+Finora conoscevamo la matrice e cercavamo il carico. Nella taratura applichiamo carichi noti e cerchiamo i coefficienti della risposta. Le pp. 1–6 e 22 della nota 03b propongono cinque operazioni. Si acquisiscono coppie ingresso–uscita, si sceglie una legge fisicamente plausibile, se ne stimano i coefficienti, si esaminano i residui e si prova la legge su nuovi dati. La nuvola di punti di p. 3 mostra il motivo del primo passaggio di modellazione. Pochi campioni dispersi non determinano da soli la risposta fra un carico e il successivo.
+
+Con $N$ coppie $(x_i,y_i)$, sia $f$ una famiglia di risposte con parametri ignoti $bold(theta)$. Distinguiamo il termine non modellato $epsilon_i$, che comprende disturbi e inadeguatezza della legge, dal residuo calcolabile $e_i$. Per una retta,
+$ y_i=f(x_i, bold(theta))+epsilon_i, quad
+ hat(y)_i=a_0+a_1 x_i, quad e_i=y_i-hat(y)_i . $ <modello-reg>
+Con $x_i$ in newton e $y_i$ in volt, $a_0$ è l'uscita prevista a forza nulla in V e $a_1$ la sensibilità in V/N. Il cappello distingue la previsione dal dato. Se il punto è sopra la retta lo scarto è positivo, se è sotto è negativo. Come a p. 6, si misura uno scarto verticale assumendo esatta l'ascissa. La perpendicolarità di @normali vale in $RR^N$, fra il vettore dei residui e le colonne del modello. Nel grafico forza–tensione non si sta cercando la distanza più breve del singolo punto dalla retta. Con incertezza apprezzabile anche sulle forze questo criterio richiede una nuova giustificazione.
+
+Tenendo fissi i dati e variando i due coefficienti otteniamo la funzione di p. 7. La @fig-ellissi-ls mostra le coppie che danno il medesimo costo,
+$ S_(r) (a_0,a_1)=sum_(i=1)^N (y_i-a_0-a_1 x_i)^2, quad
+ (partial S_r)/(partial a_0)=-2 sum_i e_i, quad
+ (partial S_r)/(partial a_1)=-2 sum_i x_i e_i . $ <grad-reg>
+
+#ill("ellissi-ls", 52%, [Somma dei quadrati al variare di intercetta e pendenza. Fonte 03b degli utili, p. 7.]) <fig-ellissi-ls>
+
+Nel piano dei parametri l'intercetta cresce verso destra e la pendenza verso l'alto. Per ingressi positivi un aumento della pendenza può essere in parte compensato abbassando l'intercetta. Ecco l'inclinazione delle ellissi. Dalla @pitagora-ls segue che l'incremento rispetto alla stella centrale è una forma quadratica definita positiva quando le ascisse non sono tutte uguali. L'ampiezza dei due assi disegnati dipende anche dalle unità. I dati di questa tavola illustrano il metodo e vanno distinti dai cinque dati di p. 11.
+
+#nota("Quale ordinata compare nelle derivate?")[Alle pp. 8–10 della nota 03b in varie espressioni compare $hat(y)_i-a_0-a_1 x_i$ o compare $hat(y)_i$ nel termine noto. Con la definizione di p. 5 la differenza sarebbe identicamente zero per qualunque retta. Usiamo $y_i$ come nel costo in alto a p. 8 e nella forma matriciale di p. 10. Soltanto dopo la stima le somme delle previsioni e delle osservazioni coincidono per effetto delle equazioni normali.]
+
+Azzeriamo le due derivate. Portando a sinistra gli addendi con i coefficienti, si ottiene $N a_0+a_1 sum_i x_i=sum_i y_i$ e $a_0 sum_i x_i+a_1 sum_i x_i^2=sum_i x_i y_i$. Con $X in RR^(N times 2)$ di righe $[1 quad x_i]$, $bold(beta)=(a_0,a_1)^T$ e $bold(y) in RR^N$,
+$ X^T X bold(beta)=X^T bold(y) quad <=> quad
+ mat(N,sum_i x_i;sum_i x_i,sum_i x_i^2) vec(a_0,a_1)
+ =vec(sum_i y_i,sum_i x_i y_i) . $ <matrice-reg>
+Il membro sinistro contiene la matrice determinata dai carichi scelti. Le misure di tensione entrano nel termine noto. Dividendo la prima riga per $N$ ricaviamo $a_0=overline(y)-a_1 overline(x)$, dove la barra indica la media campionaria. La retta passa dunque per il baricentro dei punti. Moltiplichiamo la seconda riga per $N$ e sottraiamo la prima moltiplicata per $sum_i x_i$. I termini con $a_0$ si cancellano,
+$ a_1=(N sum_i x_i y_i-(sum_i x_i)(sum_i y_i))/(N sum_i x_i^2-(sum_i x_i)^2)
+ = (sum_i (x_i-overline(x))(y_i-overline(y)))/(sum_i (x_i-overline(x))^2),
+ quad a_0=overline(y)-a_1 overline(x) . $ <reg>
+La seconda forma segue sviluppando le parentesi e usando $sum_i x_i=N overline(x)$, e analogamente per $y$. Il determinante in @matrice-reg è $N sum_i (x_i-overline(x))^2$. Ripetere sempre la stessa forza non separa pendenza e offset. Carichi molto ravvicinati rendono la pendenza sensibile a piccole variazioni di tensione. In laboratorio conviene coprire il campo in cui si userà il sensore e acquisire anche ripetizioni per osservare la dispersione.
+
+=== Cinque forze note e una tensione da interpretare
+
+La @tab-taratura-ls riprende i dati a p. 11 della nota 03b. Le ultime due colonne sono calcolate. Si trovano $sum x_i=50$ N, $sum x_i^2=750$ N², $sum y_i="5,71"$ V e $sum x_i y_i="82,05"$ N V. Usando i valori numerici nelle unità indicate,
+$ a_1=(5 dot "82,05"-50 dot "5,71")/(5 dot 750-50^2)="0,0998" " V/N",
+ quad a_0=("1,142"-"0,0998" dot 10) " V"="0,144" " V" . $ <taratura-ls>
+
+#figure(table(columns: 4, align: right,
+  table.header([Forza (N)], [Lettura (V)], [Previsione (V)], [Residuo (mV)]),
+  [0],[0,15],[0,144],[+6],
+  [5],[0,64],[0,643],[−3],
+  [10],[1,14],[1,142],[−2],
+  [15],[1,63],[1,641],[−11],
+  [20],[2,15],[2,140],[+10]
+), caption: [Retta ai minimi quadrati e scarti sui dati della nota 03b degli utili, p. 11.]) <tab-taratura-ls>
+
+Possiamo controllare i coefficienti senza ripetere la stima. I residui sommano a zero e la somma pesata in N mV vale $5(-3)+10(-2)+15(-11)+20(10)=0$. Sono proprio le due condizioni di @grad-reg. Lo scarto a zero spiega perché la retta di taratura non passa necessariamente per la prima lettura.
+
+In uso, per una nuova lettura di 1,142 V, la retta invertita dà $("1,142"-"0,144")/"0,0998"=10$ N. Uno scarto di 11 mV equivale in modulo a circa 0,110 N. La semplice inversione presuppone che sia adeguata la taratura della tensione in funzione della forza. Scambiare le colonne dei dati e rifare la regressione minimizzerebbe scarti in newton e, in presenza di dispersione, darebbe in generale una retta diversa.
+
+=== Quanto spiega la retta?
+
+Confrontiamo due previsioni per gli stessi dati. La prima ignora l'ingresso e usa sempre la media. Nella @fig-media-ls ogni tratto verticale contribuisce con il quadrato della sua lunghezza alla variabilità totale. Nella @fig-residui-ls l'estremo di riferimento si sposta sulla retta stimata. Le due figure della nota riguardano una serie più numerosa di quella in @tab-taratura-ls.
+
+#ill("media-ls", 60%, [Scarti verticali rispetto alla media delle uscite. Fonte 03b degli utili, p. 13.]) <fig-media-ls>
+#ill("residui-ls", 60%, [Scarti rispetto alla retta sullo stesso insieme di campioni. Fonte 03b degli utili, p. 14.]) <fig-residui-ls>
+
+Come a p. 15, dividiamo la riduzione della somma dei quadrati per quella iniziale,
+$ S_t=sum_i (y_i-overline(y))^2, quad S_r=sum_i (y_i-hat(y)_i)^2,
+ quad R^2=(S_t-S_r)/S_t=1-S_r/S_t . $ <determinazione>
+Entrambe le somme sono in V² nel nostro esempio e $R^2$ è adimensionale. Per le cinque forze si ottiene $S_t="2,49028"$ V² e $S_r=(36+9+4+121+100) dot 10^(-6)$ V², dunque $R^2 approx "0,999892"$. Il risultato arrotondato coincide con 0,9999 nella nota. Non è una precisione percentuale garantita su nuovi carichi.
+
+Se $S_t>0$, la previsione costante $a_0=overline(y)$, $a_1=0$ è tra quelle ammesse dalla retta con intercetta libera. Il minimo sugli stessi dati non può costare più di $S_t$, né meno di zero. Perciò $0<=R^2<=1$. L'estremo superiore si ha per residui nulli, quello inferiore quando non si guadagna nulla rispetto alla media. Con uscite tutte uguali il rapporto non è definito. Su dati separati o con coefficienti vincolati la previsione può fare peggio della media. Per esempio su due nuovi valori 1 e 3, prevedere sempre 0 dà $S_t=2$, $S_r=10$ e $R^2=-4$.
+
+=== Cosa sfugge al coefficiente di determinazione
+
+Prima di accettare un modello conviene guardare i punti. Nella @fig-anscombe il valore $R^2 approx "0,67"$ accomuna quattro insiemi. Le ascisse e le ordinate dei pannelli hanno le stesse scale e si possono confrontare direttamente.
+
+#ill("anscombe", 80%, [Quartetto di Anscombe. Fonte 03b degli utili, p. 16.]) <fig-anscombe>
+
+- *In alto a sinistra* i punti si distribuiscono da entrambi i lati della retta. La dispersione appare compatibile con una prima descrizione lineare.
+- *In alto a destra* i punti centrali sono sopra la retta e quelli estremi sotto. Il segno dei residui è strutturato. È opportuno provare una legge curva.
+- *In basso a sinistra* quasi tutti i punti seguono una retta diversa da quella stimata. Un'ordinata eccezionalmente grande pesa molto perché lo scarto è elevato al quadrato. Va verificata la singola acquisizione prima di escluderla.
+- *In basso a destra* quasi tutte le osservazioni hanno la stessa ascissa. L'unico punto lontano determina la pendenza pur avendo un residuo piccolo. Togliendolo il determinante si annulla. Qui serve arricchire l'insieme degli ingressi.
+
+Nella taratura di un polso robotico l'ultimo caso ha un analogo diretto. Molte prove quasi tutte lungo lo stesso asse danno poca informazione sulle altre direzioni, anche se le uscite vengono riprodotte accuratamente.
+
+=== Aumentare il grado o acquisire altri dati?
+
+Sostituiamo la retta con un polinomio di grado al più $d$ (indicato con $p$ nella nota a p. 12). La previsione può curvare perché le ascisse sono elevate a potenze diverse. La dipendenza dai coefficienti è ancora lineare,
+$ hat(y)_i=sum_(j=0)^d a_j x_i^j, quad X_(i,j+1)=x_i^j, quad
+ X in RR^(N times (d+1)), quad hat(bold(y))=X bold(beta) . $ <polinomio-reg>
+Qui $bold(beta)=(a_0,...,a_d)^T$. Per tensioni e forze il coefficiente di ordine $j$ ha unità V/$"N"^j$. Le equazioni normali restano della stessa forma. Per avere rango pieno servono almeno $d+1$ ascisse distinte. Infatti, se $X bold(beta)=bold(0)$, il polinomio si annulla su tutte le ascisse. Un polinomio non nullo di grado al più $d$ non può avere più di $d$ radici distinte. Con meno di $d+1$ ascisse distinte il prodotto dei fattori $x-x_i$ sui valori distinti fornisce invece un polinomio non nullo del nucleo.
+
+Con $N$ ascisse distinte e $d=N-1$ la matrice è quadrata e invertibile. Esiste dunque un unico interpolante di grado *al più* $N-1$. Due punti definiscono una retta, tre ammettono una quadratica che può ridursi a retta se allineati. La @fig-interpolante confronta cinque punti con gli ordini 1, 2 e 4. La curva di quarto grado segue anche le oscillazioni dei campioni.
+
+#ill("interpolante", 44%, [Interpolazione e approssimazione di cinque punti. Fonte 03b degli utili, p. 18.]) <fig-interpolante>
+
+*Controllo tra due campioni.* I segmenti della figura congiungono valori campionati. Non descrivono la forma esatta del polinomio fra i nodi. Prendiamo come esempio illustrativo le ordinate 1, 4, 3, 9 e 7 per le ascisse intere da 0 a 4. Per valutare l’interpolante senza risolvere un sistema, costruiamo un polinomio per ogni nodo,
+$ l_(j) (x)=product_(k=0,k!=j)^4 (x-k)/(j-k), quad
+ P(x)=sum_(j=0)^4 y_j l_j (x) . $ <lagrange-reg>
+Ciascun $l_j$ vale uno in $j$ e zero negli altri quattro nodi perché un fattore si annulla. La somma pesata interpola quindi i campioni e ha grado al più quattro. In $x="3,5"$ i cinque pesi sono $1/128 (-5,28,-70,140,35)$. Si ottiene $P("3,5")=1402/128="10,953125"$ mentre il segmento fra le ultime due osservazioni darebbe 8. La differenza fra i due andamenti resterebbe invisibile controllando solo i nodi.
+
+Il rischio è più evidente nella @fig-grado-ls. Per ascisse fra circa −1 e 1 si confrontano le stesse osservazioni con la tendenza tratteggiata e tre stime di complessità crescente.
+
+#ill("grado-ls", 100%, [Modelli di grado 1, 3 e 12 sulla stessa serie. Fonte 03b degli utili, p. 17.]) <fig-grado-ls>
+
+La retta trascura la curvatura (_underfitting_). Il grado 3 segue la tendenza pur lasciando residui sui campioni. Il grado 12 riduce gli scarti in corrispondenza dei punti ma produce un forte avvallamento vicino all'estremo destro (_overfitting_). Invertire una taratura così oscillante potrebbe associare più forze alla stessa tensione.
+
+Una guida fisica alla scelta è il cambiamento di concavità. Nella @fig-flesso il grafico di sinistra rappresenta il profitto in funzione delle ore retribuite, un esempio esterno alla sensoristica. La retta continua a crescere mentre i dati mostrano rendimenti decrescenti e poi un calo. Per questa nube la nota suggerisce una parabola. A destra il punto marcato sulla cubica separa concavità verso l'alto e verso il basso. Non coincide con uno dei due estremi.
+
+#ill("flesso", 91%, [Andamento non lineare e cambio di concavità. Fonte 03b degli utili, pp. 20–21.]) <fig-flesso>
+
+Per un polinomio di grado effettivo $d>=2$ la derivata seconda ha grado $d-2$. I flessi richiedono un cambio di segno della derivata seconda, quindi sono *al massimo* $d-2$. Questa precisazione è necessaria leggendo la lista a p. 20. Una cubica ha un flesso sull'intera retta reale, che può cadere fuori dal campo esplorato. Una quartica ne può avere due, ma $x^4$ ha derivata seconda $12x^2$ che non cambia segno neppure in zero. L'assenza di flessi visibili non prova che il grado sia inferiore a tre.
+
+Per decidere confrontiamo l'errore sui campioni impiegati per la stima con quello su campioni indipendenti. La @fig-valida-ls rappresenta valori illustrativi, senza unità fisiche assegnate.
+
+#ill("valida-ls", 63%, [Errore di stima e di validazione al crescere del grado. Fonte 03b degli utili, p. 19.]) <fig-valida-ls>
+
+Il primo errore non può crescere nel problema ideale ai minimi quadrati. Ogni modello del grado precedente è ottenibile ponendo a zero il coefficiente aggiuntivo. La curva di validazione scende fino a circa il quinto grado e poi risale. La freccia suggerisce il quarto come compromesso vicino al minimo. Nessuno dei due numeri è una regola universale. Si parte dal modello semplice giustificato dalla fisica, si controllano residui e punti influenti, si aumenta il grado solo in presenza di struttura residua e si ripetono le prove su carichi distinti. Se si usa la validazione per scegliere il grado, un ulteriore insieme di prova separato permette di valutare il modello scelto.
+
+=== Quale errore si propaga fino al carico?
+
+Torniamo al problema diretto della misura ridondante. La @fig-errori-ls di p. 205 distingue il passaggio a un dato compatibile e la successiva soluzione del sistema ridotto. La perpendicolare disegnata a sinistra rappresenta il caso dei minimi quadrati. A destra si legge il sistema $M C bold(p)=M bold(v)$, in cui la matrice quadrata è $M C$.
+
+#ill("errori-ls", 80%, [Proiezione delle letture e soluzione del sistema ridotto. Fonte 02-04, p. 205.]) <fig-errori-ls>
+
+La somma in fondo alla figura va interpretata con attenzione alle dimensioni. Il residuo di proiezione ha $m$ componenti di misura, l'errore sul carico ne ha $n$. Per sommare due effetti bisogna riportarli nello stesso spazio. Fissiamo $L$ nominale e scriviamo $bold(v)=C bold(p)+bold(e)$, includendo in $bold(e)$ l'errore rispetto alla lettura ideale. Allora
+$ tilde(bold(p))-bold(p)=L bold(e)=L P_M bold(e), quad
+ bold(r)=(I_m-P_M)bold(e) . $ <residuo-carico>
+Infatti $L P_M=L C L=L$ e $P_M C=C$. Un errore che cade interamente nel nucleo di $M$ produce solo residuo. Un errore $bold(e)=C bold(z)$ produce invece una variazione del carico pari a $bold(z)$ senza alcun residuo. Nel caso duplicato uno scarto opposto sui due canali sparisce dalla media e uno scarto comune passa tutto nella stima. Il passo successivo è capire come cambiano sia il dato ridotto sia la matrice da invertire quando anche $M$ e $C$ sono incerte.
+
 == Errore di proiezione e di soluzione
 #fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 206-212 / loc. 40-46   •   03_Optimal_Desing_redundant sensors_case_Additional_Slides.pdf · orig. 1-25 / loc. 1-25")
 
