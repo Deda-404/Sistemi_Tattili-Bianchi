@@ -1,8 +1,8 @@
 # Verifica progressiva
 
-PDF di 74 pagine. A 4–24, B 25–30, C 31–34, D 35–39, E 40–47, F 48–53, G 54–59, H 60–67. Glossario e laboratori 68–70, formule 71–72, figure 73–74. Verificati 790 collegamenti con pagina interna valida, 106 gruppi numerati e 38 immagini. Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
+PDF di 79 pagine. A 4–24, B 25–35, C 36–39, D 40–44, E 45–52, F 53–58, G 59–64, H 65–72. Glossario e laboratori 73–75, formule 76–77, figure 78–79. Verificati 850 collegamenti con pagina interna valida, 114 gruppi numerati e 42 immagini. Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
 
-Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Restano 856 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
+Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02 pp. 64–78 si raggiungono 92 letture, 78 verifiche didattiche, 11 pagine organizzative e tre da chiarire. Restano 841 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
 
 ## Riscontri di A
 
@@ -10,6 +10,11 @@ Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabell
 - P. 58 indica un riferimento 0,7 rispetto all'immagine a riposo. Non permette di convertirlo in forza o di precisare la trasformazione della SSIM. P. 62 letta anche con ingrandimento, incluse frequenze, sonde, campi e densità.
 - Otto esempi numerici individuabili in A per argomento, senza ricontare il ripasso o le varianti dello stesso problema. Pressione integrata (p. 6), creste (8–9), gamma (14), carico (15), doppia scala (16), errore (17), due cicli (18–19), primo ordine (20). Ricalcolo Python su dati e operazioni espliciti del capitolo. Ottenuti 2 N, 40 Hz a 60°, 73,9794 dB con soglia 2 mV, rapporto 0,990099, 610 psi, scarti percentuali 1,2 / 1,1 / 0,2 / 0,1 e linearità 0,8. Per 10 ms risultano 21,972 ms, 39,120 ms e 15,915 Hz.
 - Gli inventari sono progressivi. In A sono ricostruite o sviluppate le relazioni pressione, creste, sensibilità, carico, scale, errore riportato all'ingresso, taratura, isteresi, gradino, tempi, banda e serraggio. Plenottica e gamma partono da definizioni. Il conteggio delle derivazioni dell'intero corso richiede ancora il confronto B–H.
+
+## Riscontri di B
+
+- §§ 2.1–2.2, pp. 25–31 del PDF controllate. Due esempi numerici principali. La griglia da 120 Ω a 1000 µm/m dà nel modello a volume costante 0,24012 Ω di variazione, contro 0,24 Ω al primo ordine. Il ricalcolo dai potenziali dei nodi a 5 V restituisce 2,4975025 mV, 5 mV e 10 mV. Errore del quarto pari allo 0,1% sul valore esatto.
+- Controllati segni delle maglie, bilanciamento, limite di piccola deformazione, numerazione dei rami e impaginazione delle frazioni. Le pp. 77 e 78 ripetono lo stesso pannello e scambiano 2 e 4 rispetto alle pp. 71–76. Nella verifica del circuito si devono cambiare i denominatori. L'espressione lineare rimane invariata.
 
 ## Lettura dei registri
 

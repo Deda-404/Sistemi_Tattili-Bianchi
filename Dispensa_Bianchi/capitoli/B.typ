@@ -3,27 +3,140 @@
 = Dalla deformazione al codice digitale <cap-B>
 
 == Quanto cambia la resistenza di una griglia?
-#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 64-70 / loc. 1-7")
+#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 64–70 / loc. 1–7")
 
-Per regolare una presa, o restituire all’operatore remoto una forza, occorre trasformare un carico in un segnale riproducibile. Si interpone un corpo elastico, si legge un piccolo spostamento e si risale alla forza. L’estensimetro (_strain gauge_) è una griglia solidale alla superficie, orientata lungo la deformazione da misurare.
+Una mano robotica trattiene una penna. Se la presa è troppo debole, la penna scorre. Un serraggio eccessivo può deformare il corpo della penna e rende difficile riposizionarla. L'esempio della Shadow Dextrous Hand a p. 66 riporta al problema della percezione per l'azione. La forza deve essere osservata nel percorso del carico che si vuole regolare, tenendo presente la cancellazione di @serraggio.
 
-A resistività $rho$ in Ω m costante, un conduttore di lunghezza $l_0$ e sezione $A_0$ ha $R_0=rho l_0/A_0$. Supponendo volume costante, $(l_0+Delta l)(A_0-Delta A)=l_0 A_0$. Eliminando la nuova sezione si trova
-$ epsilon_a=Delta l/l_0, quad R/R_0=(1+epsilon_a)^2 approx 1+2epsilon_a, quad K=(Delta R/R_0)/epsilon_a . $ <estens>
-Il fattore di estensimetro (_gauge factor_, GF, anche $lambda$) è adimensionale. Il valore 2 discende dal modello al primo ordine. Il valore di taratura va usato nel dispositivo reale. Con $L=5$ mm e allungamento di 5 µm si ha $epsilon_a=10^(-3)$, ossia 1000 µm/m. Con $K=2$ e 120 Ω la variazione è appena 0,24 Ω. La slide indica resistenze tipiche di 120–350 Ω.
+Nell'esplorazione bilaterale di p. 67 l'operatore muove il dispositivo locale (_master_) e il robot remoto (_slave_) interagisce con l'ambiente. Il comando attraversa la barriera fra i due siti. Accanto a immagini e suoni torna informazione meccanica per la restituzione aptica. Un errore di zero nella misura di forza può far percepire un contatto inesistente. Un ritardo può far percepire la reazione quando il movimento è già cambiato. Nel @cap-G studieremo l'anello completo. Qui seguiamo il ramo che dal carico remoto arriva al dato digitale.
+
+=== Dalla forza alla variazione di lunghezza
+
+Interponiamo un elemento elastico che si deformi in modo riproducibile sotto carico. Definiamo una lunghezza di riferimento $L$ lungo la direzione di misura. La deformazione longitudinale media è $epsilon_a=(Delta L)/L$, positiva in trazione. È adimensionale e si può esprimere in micrometri per metro. Per esempio $1 " µm/m"=10^(-6)$. La stessa variazione assoluta di lunghezza indica una deformazione maggiore se misurata su una base più corta.
+
+Per passare dalla deformazione alla forza occorre una seconda relazione. Nel caso elementare di un tratto prismatico di sezione $A_s$, in trazione centrata e in regime elastico lineare, la tensione meccanica è $F/A_s$ e il modulo di Young $E$ la lega alla deformazione. Pertanto $epsilon_a=F/(E A_s)$. Se il carico è flettente si possono avere facce tese e compresse. Una coppia applicata a una struttura opportunamente sagomata può essere misurata allo stesso modo, una volta nota la relazione fra momento e deformazioni locali. La forza si misura così indirettamente attraverso piccoli spostamenti.
+
+L'*estensimetro* (_strain gauge_) trasforma questa variazione geometrica in una variazione di resistenza. Seguiamo la pista della @fig-griglia da una piazzola all'altra. I tratti rettilinei sono affiancati ma connessi elettricamente in serie dalle inversioni alle estremità.
+
+#ill("griglia", 23%, [Griglia, piazzole rivestite in rame, supporto e incapsulamento. Fonte 02-02, p. 69, serie CEA.]) <fig-griglia>
+
+La serpentina permette di alloggiare una pista lunga entro una base di misura corta. La maggior parte del percorso è orientata lungo l'asse sensibile. Quando la superficie si allunga, anche due tratti percorsi dalla corrente in versi opposti si allungano. Le loro resistenze aumentano entrambe. Il supporto e l'adesivo trasferiscono alla griglia la deformazione del pezzo e devono isolarla elettricamente. Un incollaggio imperfetto può trasmettere soltanto una frazione della deformazione. Per questo la taratura della griglia e quella dell'intero trasduttore hanno scopi diversi.
+
+Indichiamo con $l_0$ la lunghezza iniziale del conduttore lungo la pista e con $A_0$ la sua sezione trasversale. Sono grandezze diverse dalla base $L$ e dall'area resistente $A_s$ del pezzo. Se la deformazione è uniforme e trasmessa integralmente, trascurando le curve terminali, $(Delta l)/l_0=(Delta L)/L$. In presenza di un forte gradiente di deformazione una griglia estesa risponde a una media sui tratti sensibili. Ridurre la base consente di avvicinarsi alla misura locale, ma cambia la geometria disponibile per la pista.
+
+=== Geometria e resistività
+
+Per un filo omogeneo di resistività $rho_0$ in Ω m, lunghezza in m e sezione in m², $R_0=rho_0 l_0/A_0$ è in ohm. In trazione il filo si allunga e la sezione si riduce. Entrambi gli effetti aumentano la resistenza. La resistività può a sua volta variare. Per distinguere i tre contributi usiamo dapprima un incremento *con segno* $delta A=A-A_0$.
+
+*Ricostruzione dalla legge di p. 69.* Dividiamo il valore dopo la deformazione per quello iniziale. Si ottiene un prodotto di rapporti adimensionali. Sviluppando $1/(1+x)=1-x+O(x^2)$ e trascurando i prodotti di incrementi relativi piccoli si ricava
+$ R/R_0=(1+(Delta rho)/rho_0)(1+(Delta l)/l_0)/(1+(delta A)/A_0),
+ quad (Delta R)/R_0 approx (Delta rho)/rho_0 + (Delta l)/l_0 - (delta A)/A_0 . $ <resistivita>
+Il primo termine descrive la risposta del materiale. Gli ultimi due sono geometrici. Una variazione di temperatura può modificare tutti e tre. Per isolare la risposta meccanica lavoriamo per ora a temperatura costante.
+
+*Modello della fonte.* A p. 69 $Delta A$ è invece la riduzione positiva in trazione, quindi $delta A=-Delta A$. Si impongono resistività invariata e volume costante del conduttore. L'uguaglianza $V=A_0 l_0=(l_0+Delta l)(A_0-Delta A)$ implica $A_0-Delta A=A_0 l_0/(l_0+Delta l)$. Sostituiamo la nuova sezione prima di linearizzare.
+$ R=rho_0 (l_0+Delta l)/(A_0-Delta A)=rho_0 (l_0+Delta l)^2/(A_0 l_0)
+ = R_0(1+epsilon_a)^2 . $ <volume>
+Sottraiamo $R_0$ e dividiamo per $R_0$. Il termine lineare compare due volte, una per la lunghezza e una per l'inverso della sezione. Per $abs(epsilon_a) << 1$ resta
+$ (Delta R)/R_0=2 epsilon_a+epsilon_a^2 approx 2 epsilon_a,
+ quad K=((Delta R)/R_0)/epsilon_a, quad Delta R approx K R_0 epsilon_a . $ <estens>
+
+Il *fattore di estensimetro* (_gauge factor_, GF) è la variazione relativa di resistenza per unità di deformazione. Le lettere $lambda$ e $K$ del riquadro di p. 69 indicano la stessa grandezza. La barra fra i simboli separa due notazioni. Nel rapporto si usano i valori di riferimento, qui esplicitati con il pedice zero. Per deformazione finita diversa da zero il modello a volume costante dà il fattore secante $2+epsilon_a$. Il limite per deformazione nulla, ossia la pendenza all'origine, vale 2. La scrittura $Delta R=2 R_0 (Delta l)/l_0$ della slide è dunque al primo ordine. Il valore da usare per la misura è quello di taratura della griglia.
+
+=== Quale ipotesi cambia usando il coefficiente di Poisson?
+
+*Approfondimento matematico.* Consideriamo un filo isotropo libero di contrarsi trasversalmente in trazione monoassiale. Se le due dimensioni trasverse hanno la stessa deformazione $-nu epsilon_a$, l'area si moltiplica per $(1-nu epsilon_a)^2$. Quindi $(delta A)/A_0 approx -2 nu epsilon_a$. Inserendo questo risultato in @resistivita e dividendo per la deformazione,
+$ K approx 1+2 nu + ((Delta rho)/rho_0)/epsilon_a . $ <poisson-gf>
+L'ultimo termine rappresenta la componente piezoresistiva a temperatura costante. Il rapporto va inteso nel limite di piccole deformazioni se si cerca la sensibilità iniziale. Non si può attribuire l'intera risposta di una griglia reale alla sola geometria.
+
+Il volume relativo diventa $(1+epsilon_a)(1-nu epsilon_a)^2 approx 1+(1-2 nu)epsilon_a$. Per $nu=1/2$ si conserva il volume al primo ordine. A resistività invariata si ritrova $K approx 2$. Per $nu="0,30"$ la sola parte geometrica varrebbe invece 1,60. Questo confronto chiarisce perché sommare un altro termine di Poisson al 2 di @estens conterebbe due volte l'effetto trasversale. Inoltre il coefficiente del filo libero e quello del pezzo che vincola la griglia incollata non sono intercambiabili.
+
+=== Quanto è grande il segnale?
+
+Nella @fig-gf l'ascissa rappresenta la deformazione e l'ordinata la variazione relativa di resistenza. Le tacche vanno lette con le scale indicate. Il calcolo a fianco del grafico consente di controllare l'ordine di grandezza senza misurare l'inclinazione sulla pagina.
+
+#ill("gf", 81%, [Retta di sensibilità e verifica per una griglia da 120 Ω. Fonte 02-02, p. 70.]) <fig-gf>
+
+La base di 5 mm si allunga di 5 µm. In metri il rapporto è $(5 dot 10^(-6))/(5 dot 10^(-3))=10^(-3)$, ossia 1000 µm/m. Il passaggio da una divisione orizzontale a due verticali corrisponde a $K approx 2$. La relazione $alpha=arctan K$ per l'angolo del grafico presuppone che le scale grafiche siano coerenti sui due assi. Ridimensionando l'immagine in una sola direzione cambierebbe l'angolo visivo, mentre il rapporto fisico resterebbe invariato.
+
+Per $R_0=120$ Ω, al limite inferiore dell'intervallo tipico 120–350 Ω riportato, la variazione relativa è $2 dot 10^(-3)$ e quella assoluta $120 dot 2 dot 10^(-3)="0,24"$ Ω. La resistenza finale vale 120,24 Ω. Il termine quadratico di @estens aggiungerebbe appena $120 dot 10^(-6)$ Ω nel modello ideale. Rispetto alla variazione lineare sono 0,05%. Questa stima riguarda soltanto l'approssimazione geometrica.
+
+Ci interessa distinguere due decimi di punto percentuale su una grande componente costante. Possiamo costruire due tensioni uguali a riposo e misurarne la differenza sotto carico. In questo modo lo zero del segnale coincide con l'equilibrio del circuito e si può amplificare direttamente il piccolo sbilanciamento.
+
 == Quali variazioni si sommano nel ponte?
-#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 71-78 / loc. 8-15")
+#fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 71–78 / loc. 8–15")
 
-Si legga prima lo schema. Alimentazione $E_b$ positiva in alto, massa in basso, lettura $E_0$ positiva a destra. Chiamiamo $A$ il nodo centrale sinistro e $B$ quello destro.
-#ill("ponte", 48%, [Ponte di Wheatstone e polarità della diagonale · 02-02, p. 71]) <fig-ponte>
-Con voltmetro ideale la diagonale non assorbe corrente. Le correnti a sinistra e a destra sono $I_1=E_b/(R_1+R_4)$ e $I_2=E_b/(R_2+R_3)$. Partendo dal nodo alto, $V_A=E_b-R_1 I_1$ e $V_B=E_b-R_2 I_2$. Sottraendo,
-$ E_0/E_b=(V_B-V_A)/E_b=R_1/(R_1+R_4)-R_2/(R_2+R_3)=(R_1 R_3-R_2 R_4)/((R_1+R_4)(R_2+R_3)). $ <ponte>
-Il ponte è bilanciato per $R_1 R_3=R_2 R_4$. Quattro resistenze uguali bastano. Se aumenta solo $R_1$, $V_A$ diminuisce e l’uscita è positiva.
+Il ponte di Wheatstone confronta due partitori alimentati dalla stessa sorgente. Prima di scrivere la tensione di uscita occorre fissare i versi. Nella @fig-ponte l'alimentazione $E_b$ è positiva in alto e la diagonale di misura è positiva a destra. Nella @fig-nodi il nodo superiore si chiama $C$, quello inferiore $G$ ed è posto a massa. I punti intermedi sono $A$ a sinistra e $B$ a destra.
 
-Partiamo dall’equilibrio e sostituiamo $R_1+Delta R_1$ in @ponte. Il numeratore residuo è $Delta R_1 R_3$. Posti $R_m=R_1+R_4$ e $alpha=R_3/(R_2+R_3)$, si ottiene
-$ (Delta E_0)/E_b=alpha (Delta R_1/R_m)/(1+Delta R_1/R_m) = (Delta R_1/(4R))/(1+Delta R_1/(2R)) approx (Delta R_1)/(4R). $ <quarto>
-La seconda uguaglianza vale a rami inizialmente uguali a $R$. L’ultimo passaggio richiede $abs(Delta R_1) << R$. Si possono ora sommare i contributi lineari, derivando i due partitori rispetto ai quattro rami. Con lo stesso $K$:
-$ (Delta E_0)/E_b approx 1/4 sum_(i=1)^4 (-1)^(i+1) (Delta R_i)/R_i = K/4 (epsilon_1-epsilon_2+epsilon_3-epsilon_4). $ <somma>
-Rami opposti hanno segno uguale. Per due attivi adiacenti (_half bridge_) resta $K(epsilon_1-epsilon_2)/4$. Deformazioni opposte raddoppiano il segnale del quarto di ponte. Quattro attivi (_full bridge_) alternati tra trazione e compressione lo quadruplicano. Un contributo comune ai quattro si annulla, anche esattamente se tutte le resistenze vengono moltiplicate per lo stesso fattore.
+#grid(columns:(1fr,1fr),gutter:10pt,
+  align(horizon)[#ill("ponte", 98%, [Polarità della diagonale. Fonte 02-02, p. 71.]) <fig-ponte>],
+  align(horizon)[#ill("nodi", 81%, [Nodi e correnti nei due rami. Fonte 02-02, p. 72.]) <fig-nodi>])
+
+Il simbolo centrale rappresenta la lettura della tensione. Il calcolo delle pp. 71–72 assume una misura a vuoto. Con impedenza d'ingresso idealmente infinita nessuna corrente attraversa la diagonale. Nei due percorsi da $C$ a $G$ circolano allora $I_1$ attraverso $R_1,R_4$ e $I_2$ attraverso $R_2,R_3$. Tutte le resistenze sono positive. La legge di maglia dà
+$ E_b=(R_1+R_4)I_1=(R_2+R_3)I_2, quad I_2/I_1=(R_1+R_4)/(R_2+R_3) . $ <maglie>
+
+Sottraendo dal potenziale del nodo $C$ la caduta su ciascun resistore superiore otteniamo $V_A=E_b-R_1 I_1$ e $V_B=E_b-R_2 I_2$. Sottraendo nell'ordine fissato dalla diagonale si trova $E_0=V_B-V_A=R_1 I_1-R_2 I_2$. È la prima maglia di p. 72 scritta come $-E_0-R_2 I_2+R_1 I_1=0$. Per $E_b!=0$ dividiamo per l'eccitazione e usiamo @maglie. Portando a denominatore comune i due termini $R_1 R_2$ si cancellano.
+$ E_0/E_b=R_1/(R_1+R_4)-R_2/(R_2+R_3)
+ =(R_1 R_3-R_2 R_4)/((R_1+R_4)(R_2+R_3)) . $ <ponte>
+
+Una verifica indipendente parte dalla massa. Il nodo destro vale $R_3 I_2$, il sinistro $R_4 I_1$. La loro differenza dà lo stesso risultato. Se aumenta solo $R_1$, $I_1$ diminuisce e con essa diminuisce $V_A=R_4 I_1$. L'uscita deve quindi crescere. Scambiando gli ingressi dell'amplificatore si invertirebbero tutti i segni successivi.
+
+Il ponte è bilanciato per $R_1 R_3=R_2 R_4$, cioè $R_1/R_2=R_4/R_3$. Quattro resistenze identiche sono una soluzione particolare. Anche con uscita nulla circola corrente. Per quattro resistenze uguali a $R$ le due tensioni intermedie sono $E_b/2$. L'amplificatore dovrà leggere una differenza piccola fra due potenziali che possono essere grandi rispetto a essa.
+
+=== Quarto di ponte senza linearizzare
+
+Sia attiva la sola griglia $R_1$. Partiamo dal bilanciamento e sostituiamo $R_1+Delta R_1$ nella @ponte. Il numeratore diventa $(R_1+Delta R_1)R_3-R_2 R_4=Delta R_1 R_3$. Al denominatore il primo fattore diventa $R_1+R_4+Delta R_1$. Poiché il valore iniziale dell'uscita è nullo, la nuova uscita coincide con $Delta E_0$. Poniamo come a p. 74 $R_m=R_1+R_4$ in ohm e $alpha=R_3/(R_2+R_3)$ adimensionale.
+
+Raccogliendo $R_m$ dal primo fattore si ottengono in sequenza
+$ (Delta E_0)/E_b=(Delta R_1 R_3)/((R_m+Delta R_1)(R_2+R_3))
+ =alpha ((Delta R_1)/R_m)/(1+(Delta R_1)/R_m) . $ <unramo>
+Con quattro resistenze nominali uguali $alpha=1/2$ e $R_m=2R$. Definiamo $x=(Delta R_1)/R$ ed $eta=(Delta E_0)/E_b$. La relazione esatta e i primi termini per $abs(x) << 1$ sono
+$ eta=x/(4+2x)=x/4 1/(1+x/2)=x/4-x^2/8+O(x^3) approx K epsilon_1/4 . $ <quarto>
+Il segnale normalizzato è adimensionale, spesso espresso in mV/V. Nella legge finale si sono compiute due linearizzazioni distinte. La prima riguarda il ponte, la seconda il trasduttore che lega $x$ a $epsilon_1$. All'origine la sensibilità in V per unità di deformazione vale $E_b K/4$.
+
+*Controllo dell'approssimazione.* Con $x!=0$ l'errore relativo del modello $eta_"lin"=x/4$ rispetto all'uscita esatta si calcola senza espansioni. Dividendo $eta_"lin"$ per $eta$ rimane $1+x/2$. Lo scarto relativo con segno è $x/2$. In trazione con $K>0$ la retta sovrastima l'uscita. Per ricavare la deformazione da un segnale più grande possiamo invertire il circuito prima di applicare la legge della griglia. Moltiplicando per $4+2x$ e raccogliendo $x$,
+$ 4 eta=x(1-2 eta), quad x=(4 eta)/(1-2 eta), quad epsilon_1=(4 eta)/(K(1-2 eta)) . $ <invquarto>
+L'ultima uguaglianza assume $x=K epsilon_1$ con $K$ costante e diverso da zero. Per $R_1+Delta R_1>0$ vale $x> -1$ e l'uscita del quarto simmetrico rimane fra $-1/2$ e $1/2$. Il limite superiore corrisponde a un ramo che tende al circuito aperto. L'inversa diventa estremamente sensibile prima di raggiungerlo.
+
+=== Che cosa significa sovrapporre le variazioni?
+
+Il circuito è lineare rispetto all'eccitazione per resistenze fissate. La dipendenza dai valori resistivi è invece razionale. La sovrapposizione delle variazioni di p. 76 si giustifica differenziando @ponte nel punto di lavoro. Per il primo partitore la variazione del numeratore dà $(Delta R_1)/(R_1+R_4)$, quella del denominatore dà $-(R_1(Delta R_1+Delta R_4))/(R_1+R_4)^2$. Sommando resta $(R_4 Delta R_1-R_1 Delta R_4)/(R_1+R_4)^2$. Il secondo partitore va sottratto.
+
+*Ricostruzione per rapporti generici.* Poniamo $x_i=(Delta R_i)/R_i$ e definiamo $a=R_1/(R_1+R_4)$, $b=R_2/(R_2+R_3)$. Raccogliendo i prodotti dei valori nominali si trova
+$ (Delta E_0)/E_b approx a(1-a)(x_1-x_4)-b(1-b)(x_2-x_3) . $ <pesi-ponte>
+All'equilibrio $a=b$. Il fattore comune $a(1-a)=1/4-(a-1/2)^2$ è massimo per $a=1/2$. Il bilanciamento da solo non garantisce quindi il fattore $1/4$. Se ogni resistenza superiore è doppia della corrispondente inferiore, per esempio, il ponte è bilanciato e il fattore vale $2/9$.
+
+Con partitori simmetrici, piccoli incrementi e lo stesso $K$ per tutte le griglie attive si recupera la seconda legge fondamentale delle misure estensimetriche di p. 76,
+$ (Delta E_0)/E_b approx 1/4 sum_(i=1)^4 (-1)^(i+1) (Delta R_i)/R_i
+ = K/4 (epsilon_1-epsilon_2+epsilon_3-epsilon_4) . $ <somma>
+Gli indici dispari hanno segno positivo, i pari negativo. Due rami adiacenti sottraggono le variazioni relative. Due rami opposti le sommano. Due griglie adiacenti che sentono deformazioni meccaniche opposte producono quindi contributi elettrici concordi. Una variazione relativa uguale su tutti i rami si cancella. Quest'ultima proprietà è esatta anche per variazioni finite, perché un fattore comune si semplifica in ciascun partitore di @ponte.
+
+=== Configurazioni e segni locali
+
+Nella @fig-ponti le frecce indicano i rami attivi. Per leggere le espressioni sotto gli schemi occorre identificare di nuovo i resistori. Il disegno ora procede dall'alto verso il basso prima a sinistra, poi dal basso verso l'alto a destra.
+
+#ill("ponti", 76%, [Quarto con ramo positivo o negativo, mezzo e ponte intero. Fonte 02-02, p. 77, ripresa a p. 78.]) <fig-ponti>
+
+#nota("Cambio di numerazione")[
+Alle pp. 71–76 il resistore inferiore sinistro è $R_4$ e il superiore destro è $R_2$. Alle pp. 77–78 sono scambiati. Entrambi compaiono con segno negativo in @somma. La formula al primo ordine resta quindi uguale, ma per il calcolo esatto cambiano gli abbinamenti nei denominatori.
+]
+
+Usiamo da qui alla fine della sezione la numerazione della @fig-ponti. A riposo ogni resistenza vale $R$, dopo il carico vale $R(1+x_i)$. A sinistra la caduta normalizzata sul ramo alto è $(1+x_1)/(2+x_1+x_2)$ e a destra è $(1+x_4)/(2+x_4+x_3)$. Per evidenziare lo scostamento dall'equilibrio sottraiamo $1/2$ da ciascun rapporto. Resta esattamente
+$ eta=(x_1-x_2)/(2(2+x_1+x_2))+(x_3-x_4)/(2(2+x_3+x_4)) . $ <quattro>
+
+Con il solo $x_2=x$ attivo si ottiene $-x/(4+2x)$, di segno opposto al quarto con sola $R_1$. Con due griglie attive a sinistra basta il primo termine. Se $x_1=x$ e $x_2=-x$, la somma al denominatore si annulla e si trova $eta=x/2$. Se anche $x_3=x$ e $x_4=-x$, i due termini sono uguali e si trova $eta=x$. Queste due ultime relazioni sono esatte rispetto a $x$ perché la resistenza complessiva di ogni partitore resta costante. Richiedono $abs(x)<1$ per la positività delle resistenze. La linearità rispetto alla forza richiede ulteriormente una risposta lineare dell'elemento elastico e delle griglie.
+
+Se invece una griglia longitudinale e una trasversale sentono $x_1=x$ e $x_2=-nu x$, il mezzo ponte dà $eta=(1+nu)x/(2(2+(1-nu)x))$. Solo al primo ordine rimane $(1+nu)x/4$. Contare le griglie attive senza specificarne orientazione e cablaggio non determina la sensibilità.
+
+*Esempio costruito sui dati di p. 70.* Alimentiamo il ponte a 5 V e assumiamo $K=2$, deformazione di modulo $10^(-3)$ e resistenze da 120 Ω. La variazione di modulo 0,24 Ω dà $x="0,002"$. Applichiamo @quattro nelle tre configurazioni della @tab-ponti, usando variazioni opposte di uguale modulo dove indicate.
+
+#figure(table(columns:(1.25fr,1.55fr,1fr,1fr),
+  table.header([Configurazione],[$(x_1,x_2,x_3,x_4)$],[Uscita esatta],[Primo ordine]),
+  [Quarto],[$(x,0,0,0)$],[2,4975 mV],[2,5000 mV],
+  [Mezzo],[$(x,-x,0,0)$],[5,0000 mV],[5,0000 mV],
+  [Intero],[$(x,-x,x,-x)$],[10,0000 mV],[10,0000 mV]),
+  caption:[Uscite calcolate a 5 V. I valori esatti rispetto al modello resistivo sono arrotondati a quattro decimali.]) <tab-ponti>
+
+Per il quarto la sostituzione diretta dà $5 dot "0,002"/"4,004"$ V. Lo scarto rispetto alla retta è circa 2,50 µV, cioè lo 0,1% del valore esatto. Per il mezzo le due variazioni cambiano la divisione di tensione senza cambiare la corrente totale del ramo. Il ponte intero fa muovere i due nodi in versi opposti e raddoppia ancora la differenza. Per scegliere la configurazione reale serve ora distinguere le deformazioni che cambiano segno da quelle che interessano tutti i rami nello stesso verso. La p. 78 segnala in particolare che la temperatura può produrre variazioni resistive comparabili a quelle meccaniche.
+
 == Temperatura e resistenza dei cavi
 #fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 79-92 / loc. 16-29")
 
@@ -44,15 +157,15 @@ La cancellazione richiede fili equivalenti alla stessa temperatura. La caduta su
 #fonte("02-02_Force_Sensing_pp064-117.pdf · orig. 93-113 / loc. 30-50")
 
 In elasticità lineare monoassiale, la tensione normale $sigma$ in Pa è la forza su area. Il modulo di Young $E$ è la pendenza del tratto lineare. La contrazione laterale di un provino di diametro $D$ definisce il coefficiente di Poisson $nu$.
-$ sigma=F/A=E epsilon_l, quad epsilon_l=Delta L/L, quad epsilon_t=Delta D/D=-nu epsilon_l . $ <assiale>
+$ sigma=F/A=E epsilon_l, quad epsilon_l=(Delta L)/L, quad epsilon_t=Delta D/D=-nu epsilon_l . $ <assiale>
 Siano $a=epsilon_N$, $b=epsilon_(M y)$ e $t$ la deriva comune. Per la coppia di facce simmetriche si leggono $a+b+t$ e $a-b+t$. Il contributo dell’altro momento si deve annullare scegliendo la posizione sulla sezione, altrimenti va incluso. Ruotando la griglia di 90° si ottiene $-nu(a plus.minus b)+t$. Sostituiamo in @somma e riportiamo il termine fra parentesi.
-#table(columns:(2fr,1fr,1fr),[Montaggio],[Per trazione],[Per flessione],
+#figure(table(columns:(2fr,1fr,1fr),[Montaggio],[Per trazione],[Per flessione],
 [Una longitudinale],[$a+b+t$],[—],
 [Con compensatrice],[$a+b$],[—],
 [Longitudinale e trasversa sulla stessa faccia],[$(1+nu)(a+b)$],[—],
 [Due longitudinali opposte, con due compensatrici per la somma o adiacenti per la differenza],[$2a$],[$2b$],
 [Due longitudinali e due trasverse],[$2(1+nu)a$],[$2(1+nu)b$],
-[Quattro longitudinali alternate per faccia],[—],[$4b$])
+[Quattro longitudinali alternate per faccia],[—],[$4b$]), caption:[Combinazioni delle deformazioni al primo ordine.]) <tab-montaggi>
 Per esempio per la flessione mista l’ordine è longitudinale sopra, longitudinale sotto, trasversa sotto, trasversa sopra. Il contributo assiale si cancella nella differenza di ciascuna coppia. Per la trazione si alternano invece gli orientamenti.
 
 *Esercizio del tubo.* Per $D=26$ mm, $d=20,32$ mm, $E=205$ GPa, $nu=0,30$, $K=2,055$ e $R_0=120$ Ω si scelgono le due coppie miste per trazione. L’uscita di 10,0 mV con alimentazione di 10,0 V richiede
