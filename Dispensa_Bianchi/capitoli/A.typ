@@ -3,23 +3,80 @@
 = Dal gesto alla misura <cap-A>
 
 == Premessa
-#fonte("01_Tactile Systems for Robotics_Intro.pdf · orig. 1-14 / loc. 1-14")
+#fonte("01_Tactile Systems for Robotics_Intro.pdf · orig. e loc. 1–14 · Calendario_Lezioni.pdf, pp. 1–3 · Suggerimenti_Prof.png, 14 dicembre")
 
-Come afferrare un frutto senza schiacciarlo? Una telecamera aiuta a scegliere dove chiudere le dita. Durante la presa servono anche indizi sulla pressione e sull’inizio dello scorrimento. Il problema ha due versi. Interroghiamo l’oggetto per decidere come muoverci e, in teleoperazione, restituiamo all’operatore qualcosa di quell’interazione. L’aptica (_haptics_) comprende lo studio del tatto, la sua acquisizione artificiale e la restituzione di stimoli (_rendering_).
+Come afferrare un frutto senza schiacciarlo? Una telecamera aiuta a scegliere dove chiudere le dita. Una volta che il frutto nasconde la superficie interna della pinza, due prese dall'aspetto simile possono avere esiti opposti. In una la buccia sta cedendo, nell'altra il frutto comincia a scivolare. Per decidere se allentare o stringere la presa occorre capire come il contatto evolve sotto carico.
 
-Le pp. 3–10 del file 01 affiancano il problema biologico e quello ingegneristico. Studiando la mano si cercano i meccanismi che rendono possibile la percezione. Nel robot si deve scegliere quali funzioni riprodurre. Il sensore converte l’interazione in informazioni per il controllo. L’interfaccia aptica usa sensori, attuatori e controllo per trasferire informazione, ed eventualmente energia, all’utilizzatore.
+L'*aptica* (_haptics_, dal greco _haptesthai_, toccare) studia il tatto. La mano, organo privilegiato dell'esplorazione, è allo stesso tempo lo strumento che modifica lo stimolo e la sede di molte misure. Le neuroscienze studiano come dall'attività sensoriale si arrivi a una percezione. In robotica si sceglie quale funzione riprodurre, come acquisire informazione sul contatto (_sensing_) e come restituire uno stimolo a una persona (_rendering_). Per leggere la @fig-aptica conviene seguire separatamente i due percorsi.
 
-Questa è una ricostruzione documentata. Mancano registrazioni verificabili delle lezioni. La p. 14 prevede un orale con possibile discussione di articoli e casi. L’avviso del 14 dicembre (`Suggerimenti_Prof.png`) considera sufficienti slide e spiegazioni in aula. Le letture integrali sono quindi facoltative. Gli esercizi di queste pagine sono proposte di studio.
+#ill("aptica", 68%, [Dalla cute alla rappresentazione sensoriale e dal sensore all'interfaccia. Fonte 01, p. 10, con esempi di Fani et al. e Yuan et al.]) <fig-aptica>
 
-Il registro (`Calendario_Lezioni.pdf`, pp. 1–3) distingue 48 ore di lezione e 9 di esercitazione, il 26 ottobre, 10 novembre e 14 dicembre per 3, 2 e 4 ore. Il 23 novembre è una lezione pratica. Il 5 ottobre l’attività è sospesa e il 9 novembre si tiene solo la prima ora. L’ordine per blocchi segue il registro. Le suddivisioni per pagina sono orientative, come nei quattro README. Nelle fonti si conta la copertina, distinguendo la pagina del documento originale dalla posizione nel PDF suddiviso. I prefissi nelle didascalie rinviano ai file indicati nella sezione.
-== Perché il tatto richiede un’azione
-#fonte("02-01_Force_Sensing_pp001-063.pdf · orig. 1-19 / loc. 1-19")
+In basso a destra, un dispositivo osserva una superficie e produce un'immagine. Per un robot autonomo può bastare che un algoritmo ne ricavi un allarme di scorrimento. A sinistra, il destinatario è una persona. Un'interfaccia aptica comprende sensori, attuatori e controllo. Misura il gesto, lo mette in relazione con un ambiente reale o simulato e produce uno stimolo percepibile. Un avviso vibratorio comunica un evento. Una forza che si oppone alla chiusura delle dita modifica anche il moto. In questo secondo caso si deve valutare l'energia che l'attuatore può scambiare con l'utente.
 
-Con un sensore CCD o CMOS si raccoglie in parallelo un’immagine a distanza. Anche qui si riduce l’informazione. La funzione plenottica descrive la luce per direzione unitaria $l$, posizione $v$, lunghezza d’onda $lambda$ e tempo $t$.
-$ p(l,v,lambda,t), quad l in S^2, quad v in RR^3, quad lambda in RR, quad t in RR^+ $ <pleno>
-Due coordinate angolari, tre spaziali, una spettrale e una temporale danno sette variabili. La rappresentazione del colore in tinta, saturazione e luminosità comprime lo spettro. Al contatto, già il passaggio dalla configurazione iniziale a quella deformata coinvolge campi distribuiti. Senza semplificare la meccanica non si ottiene un analogo elenco finito e universale.
+=== Dall'osservazione a una domanda sperimentale
 
-Un sensore sul polpastrello può dover separare pressione, taglio, vibrazioni, attrito, tessitura superficiale (_texture_), temperatura e flusso termico. Cambiando velocità di esplorazione o rivestimento cambia il segnale a oggetto invariato. Un rivestimento cedevole favorisce l’adattamento alla forma e redistribuisce gli sforzi. L’attrito che stabilizza la presa può ostacolare uno scorrimento voluto. Urti, abrasione, cablaggio e copertura di superfici curve impongono ulteriori compromessi. Conviene partire dal compito, per esempio reagire all’urto, riconoscere una superficie o regolare la forza di presa.
+I quattro casi di 01, p. 4, illustrano scelte diverse. Per un braccio che manipola oggetti su un tavolo (Averta et al., 2020) chiediamo quando sia sicuro sollevare. Per il polpastrello ottico (Lepora et al., 2021) chiediamo quali spostamenti interni siano informativi. Nel sistema indossato al braccio (Fani et al., 2018) interessa dove il corpo riceve lo stimolo. Nell'interazione con oggetti virtuali (Meli et al., 2014) il contatto deve essere calcolato a partire dal gesto. Sono domande motivate dalle immagini. I fotogrammi non forniscono una misura di prestazione.
+
+Il confronto attribuito a Johansson (2005) in 01, p. 7, affianca le condizioni “normal” e “blocked”. Per isolare il contributo della sensibilità si potrebbe ripetere una manipolazione mantenendo uguali oggetti, obiettivo e visibilità. Si misurerebbero separatamente tempo, errori di presa e carico massimo. Un soggetto potrebbe compensare la perdita di un indizio rallentando e guardando le dita. Un eguale numero di successi nasconderebbe allora un cambiamento di strategia. Questo è un possibile disegno di prova. Dai due fotogrammi non si ricavano protocollo di blocco, tempi né differenze statistiche.
+
+=== Percorso di studio e prova orale
+
+La prova orale richiede di discutere criticamente percezione umana, sistemi aptici, sensori di forza e tattili, progetto, controllo e teleoperazione bilaterale. Le discussioni guidate, le dimostrazioni e i casi sperimentali servono ad applicare la teoria. Per preparare un caso conviene partire dal compito, disegnare la catena fisica, identificare la misura disponibile e indicare un risultato che smentirebbe il modello adottato.
+
+Il programma di 01, p. 12, si può seguire in entrambe le direzioni. Dalla mano al robot si passa dai recettori alla trasduzione (@cap-B), al progetto multiasse (@cap-C) e alla localizzazione del contatto (@cap-D). Le immagini e le unità inerziali aggiungono indizi spaziali e temporali (@cap-E), la misura termica aiuta a distinguere materiali (@cap-F). Tornando all'utente, le interfacce a impedenza o ammettenza collegano moto e forza (@cap-G). Dispositivi indossabili, sostituzione cutanea e ambienti virtuali o aumentati richiedono di scegliere quali indizi restituire (@cap-H). Per il canale ritardato il programma menziona anche riferimento e perdite di energia, energie entranti e uscenti, TDPC unificato e variabili d'onda. L'elenco iniziale da solo non indica il dettaglio svolto in aula.
+
+La p. 14 ammette la discussione di articoli e casi applicativi. Nell'avviso del 14 dicembre il docente indica come sufficienti le slide aggiornate e le spiegazioni in aula. La p. 13 suggerisce, come riferimento, B. Siciliano e O. Khatib (a cura di), _Springer Handbook of Robotics_, seconda edizione, capitoli sui sensori di forza e tattili, sull'aptica e sulla telerobotica. I materiali sono distribuiti sulla piattaforma universitaria. Questa dispensa ricostruisce le lezioni dalle fonti disponibili, senza registrazioni. Le domande proposte servono all'autovalutazione.
+
+Il registro distingue 48 ore di lezione e 9 di esercitazione, il 26 ottobre, 10 novembre e 14 dicembre per 3, 2 e 4 ore. Il 23 novembre è una lezione pratica. Il 5 ottobre l'attività è sospesa e il 9 novembre si tiene solo la prima ora. I prefissi delle fonti seguono le guide del repository. La pagina originale conta la copertina, la locale riparte da uno in ogni segmento.
+
+== Perché il tatto richiede un'azione
+#fonte("02-01_Force_Sensing_pp001-063.pdf · orig. e loc. 1–19")
+
+La robotica studia il tatto da tanto tempo quanto la visione. La loro diversa diffusione industriale, richiamata all'inizio del corso, pone una domanda di progetto. Quali informazioni si possono raccogliere con un'unica architettura? Prima di confrontare le tecnologie, leggiamo per righe la @fig-compiti. Ciascuna riga conserva lo scopo del gesto passando dalla mano umana al robot.
+
+#ill("compiti", 96%, [Manipolazione, esplorazione e risposta a un contatto esterno. Fonte 02-01, pp. 4–5, Springer Handbook of Robotics, 2016.]) <fig-compiti>
+
+*Manipolare.* Abbottonare una camicia richiede piccoli aggiustamenti mentre il tessuto nasconde parte del bottone. Nella pinza robotica interessa dove sono i contatti, come si muovono e se le forze mantengono la presa stabile. Aumentare la forza può arrestare uno scorrimento, ma può anche danneggiare il frutto della raccolta automatica. Per fragole e pomodori, esempi della p. 6, localizzare il frutto prima della presa e regolare il serraggio durante il distacco sono problemi distinti.
+
+*Esplorare.* Facendo scorrere il dito su campioni diversi si cerca un'informazione sulla superficie. Premendo si interroga la risposta alla deformazione. Anche a riposo, il contatto termico può offrire un indizio sul materiale. L'identificazione dell'oggetto richiede di combinare questi indizi locali con la posizione in cui sono stati acquisiti.
+
+*Reagire.* Se una persona tocca il braccio del robot, il contatto può avvenire lontano dalla pinza. Un sensore sul solo polpastrello non copre il tratto urtato. Per distinguere un tocco leggero da un impatto contano anche la banda e il ritardo. Nelle applicazioni remote, dalle aree pericolose all'esplorazione subacquea o spaziale, la reazione locale e l'informazione inviata all'operatore possono avere tempi diversi. Nella micromanipolazione e nella chirurgia assistita si aggiunge il problema di cambiare scala.
+
+=== Che cosa si misura davvero
+
+Una matrice CCD trasferisce sequenzialmente le cariche verso un'uscita comune nello schema di p. 8. La matrice CMOS illustrata integra elettronica nei pixel e consente letture in parallelo. In entrambi i casi si ottiene una griglia regolare di campioni senza toccare l'oggetto. L'integrazione di milioni di elementi, la lettura efficiente e la fabbricazione su larga scala spiegano l'utilità di un formato comune di immagine.
+
+Sul dito bisogna già scegliere tra una forza normale in newton e una pressione in pascal. La prima somma i contributi locali. La seconda può evidenziare una concentrazione pericolosa anche a forza totale modesta. Lo stesso vale per il taglio tangenziale e la sua distribuzione. Vibrazione, deformazione, scorrimento, tessitura superficiale (_texture_), rugosità, temperatura e flusso termico richiedono interpretazioni diverse. Una telecamera interna può osservare la pelle di un sensore ottico, ma per inferire una forza occorre conoscere anche la risposta meccanica della pelle.
+
+*Ricostruzione meccanica dalle pp. 9–10.* Consideriamo una zona piana $A$ con normale costante e pressione compressiva $p_(n) (x,y) >= 0$. Suddividiamola in celle di area $Delta A_i$ in m². Se la pressione è quasi uniforme nella cella, questa trasmette $p_(n,i) Delta A_i$ newton. Sommando le forze parallele e affinando la suddivisione si ricava
+$ F_n approx sum_i p_(n,i) Delta A_i, quad F_n = integral.double_A p_(n) (x,y) dif A, quad overline(p)_n = F_n / A . $ <pressione>
+Qui $A$ indica anche l'area totale positiva nell'ultimo rapporto. Su una superficie curva cambiano le direzioni. Si devono sommare le trazioni vettoriali in un riferimento comune prima di proiettarle.
+
+*Esempio didattico.* Su un'impronta di 100 mm² una pinza esercita 2 N. Poiché 1 mm² vale $10^(-6)$ m², la pressione media è $2/10^(-4)=20 000$ Pa, cioè 20 kPa. Se su due metà di uguale area si hanno 30 e 10 kPa, la prima contribuisce con $30 000 dot 50 dot 10^(-6)=1,5$ N, la seconda con 0,5 N. Il totale torna a 2 N e il picco supera la media del 50%. Un solo canale di forza non distingue i due profili. Misurare anche il momento aiuterebbe a distinguere questi carichi asimmetrici, ma lascerebbe indeterminate molte distribuzioni simmetriche.
+
+La pressione stessa dipende dal comando. La forza applicata, la direzione e la velocità di avvicinamento, la geometria, il moto e la cedevolezza del rivestimento determinano il segnale. In appoggio statico, durante lo scorrimento e all'impatto si eccitano dinamiche diverse. Il controllo cambia il contatto al campione successivo. Questa dipendenza rende il progetto meccanico parte dell'esperimento.
+
+Una copertura cedevole si adatta a superfici curve e distribuisce il carico, ma può introdurre non linearità, isteresi e deriva. Un attrito elevato aiuta a trattenere e ostacola il riposizionamento per scorrimento. Irrigidire la protezione contro urti e abrasione può modificare il dettaglio trasmesso ai sensori. Estendere la copertura aggiunge cavi, punti di flessione e dati da trasferire. Il compromesso coinvolge così prestazioni, strategia di manipolazione e sicurezza dell'interazione.
+
+=== Sette coordinate della luce e infiniti gradi di libertà del contatto
+
+La @fig-raggi rappresenta più posizioni di osservazione dentro uno stesso volume. Per ciascuna posizione il ventaglio di raggi descrive le direzioni da cui arriva luce.
+
+#ill("raggi", 61%, [Campionamento della luce per posizione e direzione. Fonte 02-01, p. 16, S. E. Palmer, Vision Science, 1999.]) <fig-raggi>
+
+La funzione plenottica associa un valore del campo luminoso a una direzione $l$, alla posizione di osservazione $v$ in metri, alla lunghezza d'onda $lambda$ e all'istante $t$ in secondi. Conserviamo il dominio formale delle slide, usando lunghezze d'onda fisicamente positive.
+$ p(l,v,lambda,t), quad l in S^2, quad v in RR^3, quad lambda in RR, quad t in RR^+ . $ <pleno>
+Il versore $l$ appartiene alla sfera unitaria. Le sue tre componenti soddisfano $l_x^2+l_y^2+l_z^2=1$, quindi bastano localmente due angoli. Sommando due coordinate direzionali, tre di posizione, una spettrale e una temporale otteniamo sette variabili indipendenti. Il numero sette descrive il dominio della funzione. Memorizzarne tutti i valori richiederebbe comunque un continuo di campioni.
+
+Una camera ideale a foro centrale fissa $v$. Le due coordinate del pixel individuano una direzione. L'esposizione raccoglie luce per un intervallo temporale e il canale cromatico risponde a una banda di lunghezze d'onda. La descrizione percettiva in tinta, saturazione e luminosità riduce ulteriormente la complessità. Dalla terna non si ricostruisce in generale l'intero spettro. L'esempio di p. 17 mostra che una rappresentazione utile può perdere informazione.
+
+Per il tatto si considerino invece i due corpi della @fig-profili. Il grigio conserva la forma iniziale e il contorno scuro mostra la configurazione dopo il carico. Entrambi i corpi cambiano forma.
+
+#ill("profili", 57%, [Dal primo contatto alla deformazione dei solidi A e B. Fonte 02-01, p. 18, V. Hayward, “Is there a ‘plenhaptic’ function?”, 2011.]) <fig-profili>
+
+Per specificare come è stato prodotto lo stimolo si può dover assegnare lo spostamento di ogni punto dei corpi. In un modello continuo la configurazione stessa è una funzione. Una discretizzazione con $N$ nodi e tre spostamenti per nodo ha $3N$ incognite prima dei vincoli. Aumentando la risoluzione può aumentare $N$ senza un limite fissato dal problema generale. È qui che si colloca la difficoltà delle pp. 12–19. Anche se lo spazio fisico è tridimensionale, lo spazio delle configurazioni deformate ha in generale dimensione infinita.
+
+La relazione @pressione propone una riduzione drastica di questo problema. Si sceglie di conservare un integrale del campo. Se interessa la stabilità di una presa, si potranno aggiungere i momenti e un modello di attrito. Se interessa dove inizia a scorrere la pelle, si vorrà invece osservare il campo locale. La domanda biologica diventa allora precisa. Quali proprietà del contatto seleziona la mano e quali movimenti le rendono accessibili?
 == Pelle, movimento e percezione estesa
 #fonte("02-01_Force_Sensing_pp001-063.pdf · orig. 20-36 / loc. 20-36")
 

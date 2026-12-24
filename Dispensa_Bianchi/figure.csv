@@ -1,0 +1,36 @@
+﻿id,fonte,pagine_originali,descrizione,usata,motivo,riferimento,sezione,pagina_pdf,numero,interpretazione,verifica_grafica
+casi,01,4,Quattro casi di progetto,no,"Conservati come casi verbali, fotogrammi senza protocollo",,,,,vedi motivo,solo fonte
+blocco,01,7,Manipolazione con sensibilità modificata,no,"Interpretazione qualitativa, fotogrammi senza dati temporali",,,,,vedi motivo,solo fonte
+discipline,01,9,Due ambiti dell'aptica,no,Distinzione ripresa in fig-aptica,,,,,vedi motivo,solo fonte
+aptica,01,10,"Cute, sensori e interfacce",sì,Distingue acquisizione e restituzione,fig-aptica,1.1,4,1,sì,controllata nel PDF
+evoluzione,02-01,"2,3,7",Successione di telecamere e mani,no,Illustrazione introduttiva senza scala cronologica,,,,,vedi motivo,solo fonte
+compiti,02-01,"4,5",Tre funzioni della mano,sì,P. 5 include il pannello umano di p. 4,fig-compiti,1.2,5,2,sì,controllata nel PDF
+raccolta,02-01,6,"Teleoperazione, raccolta e collaborazione",no,Esempi descritti nel testo senza inferire dati,,,,,vedi motivo,solo fonte
+lettura,02-01,8,CCD e CMOS,no,"Meccanismi di lettura descritti, nessun circuito da dimensionare",,,,,vedi motivo,solo fonte
+canali,02-01,9,Segnali tattili,no,Confronto fisico sviluppato in testo ed esempio,,,,,vedi motivo,solo fonte
+azione,02-01,10,"Azione, contatto e retroazione",no,Anello spiegato con il frutto,,,,,vedi motivo,solo fonte
+progetto,02-01,11,Compromessi meccanici,no,Discussione esplicita di tutti i riquadri,,,,,vedi motivo,solo fonte
+raggi,02-01,16,Campo luminoso,sì,Distingue posizione e direzione,fig-raggi,1.2,7,3,sì,controllata nel PDF
+colore,02-01,17,Dallo spettro alla terna,no,Descrizione verbale delle tre componenti,,,,,vedi motivo,solo fonte
+profili,02-01,18,Configurazioni dei solidi,sì,Rende visibile la deformazione di entrambi,fig-profili,1.2,7,4,sì,controllata nel PDF
+gesti,02-01,21,Procedure esplorative,sì,"Figura della bozza, riesaminare con la sezione",fig-gesti,1.3,8,5,da controllare,da riesaminare
+cicli,02-01,50,"Ascissa in percentuale del campo, ordinata in percentuale del FSO",sì,"Figura della bozza, riesaminare con la sezione",fig-cicli,1.5,10,6,da controllare,da riesaminare
+ponte,02-02,71,Ponte di Wheatstone e polarità della diagonale,sì,"Figura della bozza, riesaminare con la sezione",fig-ponte,2.2,12,7,da controllare,da riesaminare
+polinomi,02-03,131,Coefficienti del denominatore di Butterworth dagli ordini 1 a 8,sì,"Figura della bozza, riesaminare con la sezione",fig-polinomi,2.6,15,8,da controllare,da riesaminare
+butter,02-03,134,Sezione attiva invertente,sì,"Figura della bozza, riesaminare con la sezione",fig-butter,2.6,15,9,da controllare,da riesaminare
+catena,02-03,140,Acquisizione del ponte fino al controllore,sì,"Figura della bozza, riesaminare con la sezione",fig-catena,2.7,16,10,da controllare,da riesaminare
+croce,02-04,172,Ricostruzione delle sei componenti dagli otto segnali,sì,"Figura della bozza, riesaminare con la sezione",fig-croce,3.1,18,11,da controllare,da riesaminare
+trave,03a degli utili,1,Mensola a due griglie opposte,sì,"Figura della bozza, riesaminare con la sezione",fig-trave,3.5,20,12,da controllare,da riesaminare
+corda,03b,274,Corda e normali uscenti nella prova di unicità,sì,"Figura della bozza, riesaminare con la sezione",fig-corda,4.3,23,13,da controllare,da riesaminare
+fit,03b,330,Identificazione della risposta normale dei provini S0 e S20,sì,"Figura della bozza, riesaminare con la sezione",fig-fit,4.6,25,14,da controllare,da riesaminare
+tactip,04-01,17,Struttura biomimetica e immagine interna,sì,"Figura della bozza, riesaminare con la sezione",fig-tactip,5.1,27,15,da controllare,da riesaminare
+riempi,04-01,59,Riempimento progressivo del campo di velocità,sì,"Figura della bozza, riesaminare con la sezione",fig-riempi,5.3,29,16,da controllare,da riesaminare
+densita,05,27,"Dalla densità al punto, alla regione e all’indice di deformazione",sì,"Figura della bozza, riesaminare con la sezione",fig-densita,6.2,36,17,da controllare,da riesaminare
+termocoppia,06,11,"Giunto di misura, riferimento e acquisizione",sì,"Figura della bozza, riesaminare con la sezione",fig-termocoppia,6.4,37,18,da controllare,da riesaminare
+calore,07,16,"Transitori a contatto con alluminio, vetro e legno",sì,"Figura della bozza, riesaminare con la sezione",fig-calore,6.9,39,19,da controllare,da riesaminare
+anello,08,6,Postazione locale e terminale remoto,sì,"Figura della bozza, riesaminare con la sezione",fig-anello,7.1,41,20,da controllare,da riesaminare
+nyquist,08,45,Margine di guadagno e margine di fase,sì,"Figura della bozza, riesaminare con la sezione",fig-nyquist,7.3,42,21,da controllare,da riesaminare
+porte,08,92,Rete a due porte con le due terminazioni,sì,"Figura della bozza, riesaminare con la sezione",fig-porte,7.8,44,22,da controllare,da riesaminare
+pc,09,14,Due controllori di passività a causalità di impedenza,sì,"Figura della bozza, riesaminare con la sezione",fig-pc,8.2,47,23,da controllare,da riesaminare
+ciclo,09,116,Dai sensori articolari all’amplificatore,sì,"Figura della bozza, riesaminare con la sezione",fig-ciclo,8.10,53,24,da controllare,da riesaminare
+ihip,09,126,Il punto di superficie deve rispettare la storia del contatto,sì,"Figura della bozza, riesaminare con la sezione",fig-ihip,8.10,53,25,da controllare,da riesaminare

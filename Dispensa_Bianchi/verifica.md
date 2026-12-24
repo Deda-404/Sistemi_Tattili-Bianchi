@@ -1,10 +1,27 @@
-# Registro di verifica della dispensa
+# Verifica progressiva
+
+PDF di 60 pagine con 96 gruppi di formule, 25 figure e 681 collegamenti con destinazione interna valida. Controllo grafico delle pp. 4–7, corretti ritaglio di 01 p. 10 e pedice della pressione. Compilazione senza avvisi e confronto binario da ZIP riuscito. Dei 933 originali, lettura individuale di 33, di cui 7 organizzativi e 26 didattici confrontati. Ripresa da 02-01 p. 20. Resta il secondo controllo generale.
+
+## Lettura dei registri
+
+- [Copertura](copertura.csv) conserva i campi della bozza. `stato`, `seconda_lettura`, `esempi_sezione` e `dubbi_sezione` sono storici. Leggere `lettura_individuale` e `confronto_inverso` per il nuovo ciclo. Le annotazioni individuali riportano scelte di integrazione, esempi e limiti. Un campo vuoto nelle righe ancora aperte non esclude contenuti.
+- [Equazioni](equazioni.csv) indicizza gruppi numerati. A indica una derivazione della fonte, B una ricostruzione, C un approfondimento e D un risultato assunto o una definizione. Le relazioni in linea possono essere discusse nelle note. I rinvii tematici in attesa di controllo non certificano la provenienza di una singola formula.
+- [Figure](figure.csv) comprende anche le immagini discusse solo a parole. I prefissi rimandano ai fondamentali salvo indicazione esplicita degli utili. I riferimenti di pagina e i numeri delle formule provengono dalla posizione degli elementi in Typst. Nessuno stato scientifico è dedotto dalle coordinate.
+- [Materiali complementari](complementi.csv) conserva la distinzione tra censimento, consultazione ed esecuzione. Le prove storiche sotto riportate non sono nuove esecuzioni.
+
+Compilazione dalla directory della dispensa con `typst compile main.typ Dispensa_Bianchi.pdf`. Per la prova binaria è stato usato il modulo Python typst 0.15.2 con `ignore_system_fonts=True` e `timestamp=1797991912`, anche sull'archivio estratto. ZIP con cartella radice Dispensa_Bianchi e PDF distribuito separatamente. La verifica geometrica delle coordinate è distinta dall'ispezione visiva.
+
+---
+
+**Da qui in poi dati storici della bozza iniziale.** Numeri di pagina, versioni, conteggi e istruzioni di ripresa che seguono si riferiscono esclusivamente a 00ff431. Per riprendere usare [lo stato corrente](stato_avanzamento.md).
+
+### Archivio della bozza 00ff431
 
 **Base esaminata** — [0720ef57445766e3190862e1748d89c647575931](https://github.com/Deda-404/Sistemi_Tattili-Bianchi/tree/0720ef57445766e3190862e1748d89c647575931). Il ramo `main` consultato coincide con la revisione indicata nella traccia. Gli originali rimangono nella posizione iniziale.
 
 **Stato** — Gli otto capitoli sono redatti e compilati. La verifica analitica è parziale. Le due letture in tavole ridotte permettono di controllare la successione dei temi e di individuare figure, esempi e varianti. Per 234 pagine è registrato anche un confronto mirato a dimensioni maggiori. Rimane da verificare puntualmente la corrispondenza di ogni formula secondaria, valore, didascalia e conclusione con il testo. Anche nelle pagine con riscontro mirato il controllo riguarda i singoli elementi esaminati. In assenza di audio o trascrizioni non si possono ricostruire interventi orali.
 
-## Come usare i file
+### Come usare i file
 
 - [Dispensa_Bianchi.pdf](Dispensa_Bianchi.pdf) contiene i capitoli A–H alle pp. 4–51, i glossari alle pp. 52–53, le istruzioni e le letture a p. 54 e l’indice delle formule alle pp. 55–56. L’indice iniziale e le voci delle formule sono navigabili.
 - [copertura.csv](copertura.csv) collega ciascuna pagina alla sezione e alla pagina iniziale nel PDF compilato. Per risalire alla fonte dalla dispensa, filtrare per `paragrafo`, quindi per `tema` o etichetta della formula. Il nome del file e gli intervalli si trovano sotto il titolo della sezione.
@@ -12,7 +29,7 @@
 
 I percorsi delle fonti nei due CSV sono relativi alla radice del repository. I CSV usano UTF-8, separatore virgola e campi tra virgolette quando necessario. Importare `stampata_rilevata` e `paragrafo` come testo per conservare zeri e punti.
 
-## Controlli sulle fonti
+### Controlli sulle fonti
 
 Letti il README principale, i tre README delle raccolte, `Calendario_Lezioni.pdf` pp. 1–3, `Suggerimenti_Prof.png` e la presentazione 01, compresa p. 14. Il calendario documenta 57 ore, di cui 9 di esercitazione. Le corrispondenze tra singole pagine e blocchi sono editoriali. Nessun PDF fondamentale mancante o ridotto a puntatore.
 
@@ -50,7 +67,7 @@ La pagina originale è la prima del segmento più la pagina locale meno uno. Il 
 
 Le colonne delle formule associano, nello stesso ordine, etichetta Typst, numero e pagina della relazione **correlata al tema**. Una cella vuota ammette relazioni in linea o contenuti qualitativi. `figura_estratta` indica un ritaglio da quella pagina. La mensola proviene invece da 03a degli utili, p. 1. Esempi e dubbi sono riportati a livello di sezione, anche sulle righe in cui il singolo esempio non compare. Una prosecuzione conserva il tema indicato. L’identità visiva delle ripetizioni è valutata alla risoluzione di confronto.
 
-## Prove riproducibili
+### Prove riproducibili
 
 1. **Calibrazione, § 4.7.** Eseguito `03e_Calibrazione/main_completo.py` con i due CSV del corso e grafica non interattiva. Sui 31 campioni si trovano intercetta −22,3024 N, pendenza −9,660312 × 10⁻⁷ N/conteggio e R² = 0,998843. Sui quattro oggetti di validazione l’errore medio è 0,0445 N e la radice dell’errore quadratico medio è 0,0622 N.
 2. **ITS, § 4.7.** In una copia isolata del pacchetto `03f_ITS/its`, sostituito lo scheletro con `its_solver_completo.py` ed eseguito il solo `tests/test_its.py` con pytest. Superati 13 test su 17. Le quattro varianti di `test_fingertip_pose` per sfera, ellissoide, cilindro e piano si fermano alla riga 42 per l’argomento `orientation` non accettato. Manca anche `displacement` nella firma. I test non arrivano alla stima della posa. Nessun intervento sui file di partenza.
@@ -60,7 +77,7 @@ Le colonne delle formule associano, nello stesso ordine, etichetta Typst, numero
 
 Per le letture facoltative si sono usati il dettaglio di composizione a p. 1 di 07a e, dopo `09d_Notes.docx`, il passo evidenziato in 09c a p. 3 fisica, 743 stampata. `08a_Refs.docx` è un elenco bibliografico. Le note matematiche sulla realtà positiva sono invece il PDF 08a degli utili.
 
-## Punti da ricontrollare sulle fonti
+### Punti da ricontrollare sulle fonti
 
 | Pagine originali | Controllo e limite |
 |---|---|
@@ -77,7 +94,7 @@ Per le letture facoltative si sono usati il dettaglio di composizione a p. 1 di 
 
 **Punto di ripresa per la revisione analitica** — Prima riga senza riscontro mirato, file 01, locale 1, § 1.1. Per i contenuti tecnici iniziare da 01, locale 3. Filtrare `seconda_lettura` su `confronto tematico in tavola`, procedere in ordine di blocco e confrontare a piena risoluzione formule, valori e legende con il paragrafo. Per le righe già ingrandite restano da controllare gli elementi secondari. In senso inverso partire dalla prima equazione a p. 4 e usare le etichette del CSV insieme alle righe di provenienza. Per le ambiguità non risolte dalle fonti occorre un riscontro didattico.
 
-## Compilazione e controllo dell’archivio
+### Compilazione e controllo dell’archivio
 
 Dalla cartella `Dispensa_Bianchi`, anche dopo l’estrazione dello ZIP, con Typst 0.14.2 eseguire
 

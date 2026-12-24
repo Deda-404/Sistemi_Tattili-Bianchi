@@ -1,6 +1,7 @@
 #import "stile.typ": *
 #pagebreak()
 = Indice delle formule
+#voce(<pressione>, [Pressione locale e risultante normale])
 #voce(<pleno>, [Variabili della funzione plenottica])
 #voce(<dinamica>, [Guadagno e gamma dinamica in ampiezza])
 #voce(<ist>, [Isteresi relativa al fondo scala])
@@ -96,3 +97,6 @@
 #voce(<fyd>, [Inversione della rigidezza del tessuto])
 #voce(<parete>, [Parete digitale e condizione di passività])
 #voce(<unilaterale>, [Contatto unilaterale e coppie richieste])
+
+#pagebreak()
+#outline(title: [Indice delle figure], target: figure.where(kind: image))
