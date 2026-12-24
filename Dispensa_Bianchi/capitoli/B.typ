@@ -683,19 +683,182 @@ Due sezioni identiche del secondo ordine Butterworth danno al taglio un modulo c
 #pagebreak(weak:true)
 
 == Una catena per segnali di pochi millivolt
-#fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 139-158 / loc. 22-41")
+#fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 139–158 / loc. 22–41")
 
-Seguiamo il percorso in alto e poi la linea di riferimento comune in basso.
-#ill("catena", 98%, [Acquisizione del ponte fino al controllore · 02-03, p. 140]) <fig-catena>
-La sensibilità è $S_B=1000 V_("out,FS")/V_"exc"$ in mV/V. Con 2 mV/V e 5 V si hanno ±10 mV agli estremi. La p. 149 usa il nodo sinistro come positivo e scambia i numeri inferiori rispetto a p. 71. Occorre riferire il segno a VBR+ e VBR−.
+=== Percorso del segnale e percorso del riferimento
 
-Il circuito riporta REF5050 (titolo “REF 550”) alimentato a 7–12 V e inseguitore OPA197 per erogare corrente senza caricare il riferimento. Lavorare esattamente sul limite positivo di alimentazione del buffer è problematico. Ai due lati del riferimento compaiono 1 e 10 µF. Il disaccoppiamento offre una via a bassa impedenza ai disturbi veloci. Con $Z_C=1/(j 2pi f C)$ e 1 µF si passa da circa 159 Ω a 1 kHz a 1,59 Ω a 100 kHz. Nella misura raziometrica il codice dipende da $V_"in"/V_"ref"$. Se il primo è proporzionale all’eccitazione e questa coincide con il riferimento, la variazione comune lenta si semplifica.
+Nella @fig-catena leggiamo prima la linea superiore. Dal ponte si passa alla protezione dalle interferenze elettromagnetiche (EMI), all'amplificatore da strumentazione, al filtro di Butterworth e alla rete differenziale di ingresso del convertitore. L'ADS1220 consegna il dato al controllore tramite l'interfaccia seriale SPI. La linea tratteggiata inferiore distribuisce una tensione comune all'eccitazione del ponte e al riferimento del convertitore. Seguire solo la linea superiore impedirebbe di capire da che cosa dipende il codice finale.
 
-Due resistenze uguali da 100 Ω e due capacità a massa $C_"CM"=1$ nF preservano la simmetria. Fra i fili è posto $C_D=10$ nF. Per modo differenziale le capacità verso massa sono in serie, per modo comune il condensatore trasversale non vede tensione.
-$ f_D=1/(2pi R(2C_D+C_"CM")) approx 75.8 " kHz", quad f_"CM"=1/(2pi R C_"CM") approx 1.59 " MHz". $ <emi>
-Questi tagli sopprimono interferenze ad alta frequenza. La banda utile arriva a 50 Hz. L’INA333 usa $2R_1=100$ kΩ, $R_G=1,15$ kΩ, secondo stadio unitario. Da @ina si ha circa $2,5 " V"+88 V_"diff"$, dunque un’escursione di ±0,88 V intorno al riferimento.
+#ill("catena", 100%, [Ponte, condizionamento e conversione. Fonte 02-03, p. 140. I riquadri evidenziati nelle pagine successive individuano gli stadi studiati.]) <fig-catena>
 
-Il filtro antiripiegamento (_anti-aliasing_) ha taglio a 100 Hz, tra 50 Hz e Nyquist a 1000 Hz. Per $n=4$ gli angoli iniziano da $5pi/8$ con passo $pi/4$. Le coppie coniugate stabili danno fattori normalizzati $s^2+0,7654s+1$ e $s^2+1,8478s+1$, con variabile normalizzata alla pulsazione di taglio. Le sezioni hanno $(Q,xi)$ pari a $(0.5412,0.9239)$ e $(1.3065,0.3827)$. Le due inversioni di @sezione si compensano.
+La p. 141 specifica la sensibilità del ponte al fondo scala. Usiamo $V_"exc"$ per l'eccitazione applicata e $V_("out,FS")$ per il modulo dell'uscita differenziale al fondo scala dopo l'azzeramento. Il rapporto $s_B$ fra tensioni entrambe in volt è adimensionale. Indichiamo con $S_B$ il valore numerico dello stesso rapporto espresso in mV/V. Con questa distinzione le espressioni delle pp. 141 e 149 coincidono,
+$ s_B=V_("out,FS")/V_"exc", quad S_B=10^3 s_B, quad V_("out,FS")=10^(-3) S_B V_"exc" . $ <sens-ponte>
+
+Con 2 mV/V e 5 V di eccitazione troviamo $s_B="0,002"$ e un segnale di 10 mV a fondo scala. Il diagramma assume una misura bipolare da −10 a +10 mV. Non sono 10 mV per newton. Per una misura di forza lineare e simmetrica con fondo scala positivo $F_"FS"$, la pendenza in V/N è $s_B V_"exc"/F_"FS"$. Senza la portata o una calibrazione indipendente non si ricava un valore in newton. Il tubo di @tubo aveva 10 mV a 10 V e quindi un rapporto diverso.
+
+=== Perché alimentare il ponte con un riferimento seguito da un buffer
+
+La p. 142 evidenzia il ramo comune. Nella @fig-ref5050 distinguiamo tre nodi. A sinistra è indicata l'alimentazione da 7 a 12 V. Al centro il riferimento di precisione produce nominalmente 5,000 V. A destra l'inseguitore OPA197 riproduce questa tensione e fornisce la corrente richiesta. Il titolo delle pp. 143–147 riporta “REF 550”. Usiamo la sigla REF5050 che compare nel blocco, nella descrizione del componente e nello schema generale.
+
+#ill("ref5050", 79%, [Riferimento di precisione e inseguitore. Fonte 02-03, p. 143. Il ramo superiore va al ponte, quello inferiore al riferimento ADC.]) <fig-ref5050>
+
+La corrente del ponte può essere considerevole rispetto a quella assorbita dall'ingresso del buffer. Per valutare l'ordine di grandezza assumiamo, come esempio, quattro resistenze uguali da 120 Ω. La @eccitazione-cavi dà una resistenza equivalente di 120 Ω. Senza cadute sui cavi, a 5 V la corrente totale è $5/120$ A, circa 41,7 mA. Ogni griglia ha ai capi 2,5 V e dissipa $"2,5"^2/120$ W, circa 52 mW. La potenza dissipata può riscaldare le griglie. Non è lecito assegnare questa resistenza al ponte di p. 140 a partire dalla sola specifica di 2 mV/V.
+
+Per @inseguitore il riferimento deve pilotare principalmente l'ingresso dell'OPA197. È l'uscita del buffer che deve sostenere il carico. La dicitura superiore troncata nel disegno individua l'eccitazione del ponte, come conferma p. 147. La p. 146 segnala che alimentarlo esattamente a 5 V richiederebbe 5 V di uscita sul limite positivo di alimentazione anche sotto corrente. La tensione disponibile sotto carico e la corrente ammissibile sono verifiche di progetto distinte. La figura specifica l'ingresso del riferimento e non documenta tutte le alimentazioni degli operazionali.
+
+=== I due condensatori del riferimento
+
+A p. 144 è cerchiato il condensatore da 1 µF a monte. Partendo da $i=C (dif v)/(dif t)$ in regime sinusoidale, la derivazione temporale equivale a moltiplicare il fasore per $j 2 pi f$. Dividendo il fasore della tensione per quello della corrente otteniamo per $f>0$
+$ Z_C=1/(j 2 pi f C), quad abs(Z_C)=1/(2 pi f C), quad
+ abs(Z_C (100 " kHz"))/abs(Z_C (1 " kHz"))=1/100 . $ <disaccoppiamento>
+Con $C=10^(-6)$ F si passa da circa 159 Ω a 1 kHz a 1,59 Ω a 100 kHz. Il condensatore offre un percorso locale a bassa impedenza alle componenti veloci. L'attenuazione della tensione dipende anche dall'impedenza che precede il nodo. Un condensatore da solo in parallelo a un generatore ideale di tensione non può modificarne la tensione imposta.
+
+A p. 145 è cerchiato il condensatore da 10 µF all'uscita del REF5050, prima dell'inseguitore. Il riferimento reale è descritto come 5,000 V più una piccola perturbazione. A parità di frequenza la capacità dieci volte maggiore presenta un modulo d'impedenza dieci volte minore. Durante un transitorio può anche cedere carica. Se per un breve intervallo fornisse da sola una corrente costante $I$, il calo di tensione in modulo sarebbe $(I Delta t)/C$, integrando la legge del condensatore. È una stima locale. Il ramo che porta la corrente del ponte si trova dopo il buffer.
+
+#pagebreak(weak:true)
+=== Che cosa si cancella nella misura raziometrica
+
+Fissiamo il carico e chiamiamo $s(F)$ il rapporto con segno fra uscita del ponte e tensione di eccitazione. Consideriamo variazioni lente, così che i due percorsi abbiano il tempo di assestarsi. Se il guadagno della catena è $G$ e l'offset di centraggio viene sottratto, l'ingresso è $V_d=G s(F) V_"exc"$. A meno del fattore che dipende dal numero di bit, il codice ideale non saturo di p. 147 è proporzionale al rapporto
+$ V_d/V_"ref"=G s(F) V_"exc"/V_"ref"=G s(F) quad "per" quad V_"exc"=V_"ref"!=0 . $ <raziometrico>
+Con $s(F)="0,002"$, se 5 V diventano 4,95 V, il segnale prima del guadagno scende da 10 a 9,90 mV. Dividendo entrambi i segnali per le rispettive eccitazioni si ritrova 0,002. Se il convertitore continua invece a usare 5 V, il secondo rapporto è 0,00198 e resta un errore dell'1%.
+
+Una caduta fra uscita del buffer e ponte come in @eccitazione-cavi, un offset residuo additivo o risposte dinamiche diverse nei due percorsi limitano la cancellazione. Con un residuo additivo $e$ compare infatti anche $e/V_"ref"$. La tensione di riferimento di 5 V del convertitore va distinta dai 2,5 V usati per centrare l'uscita dell'amplificatore.
+
+=== Dal ponte al filtro contro le interferenze
+
+La p. 148 mette in evidenza i primi due blocchi. Nella @fig-filtroingresso il nodo sinistro del ponte è marcato VBR+ e quello destro VBR−. I resistori inferiori sono ora $R_3$ a sinistra e $R_4$ a destra. Sottraendo i potenziali nel verso dichiarato dalle etichette si ottiene
+$ V_"BR"=V_"BR+"-V_"BR−"=V_"exc" (R_3/(R_1+R_3)-R_4/(R_2+R_4)) . $ <segno-br>
+In questa convenzione aumentare soltanto $R_1$ fa diminuire l'uscita. Il controllo è immediato osservando il primo partitore. Non si può trascrivere la @ponte senza cambiare indici e polarità.
+
+#ill("filtroingresso", 74%, [Ponte e filtro EMI nella rappresentazione originale. Fonte 02-03, p. 149. Per le connessioni si veda la verifica seguente.]) <fig-filtroingresso>
+
+#nota("Ambiguità del disegno alle pp. 149–152")[
+La linea da VBR− raggiunge graficamente il ramo etichettato IN+, mentre l'inizio del ramo inferiore è libero. Anche le connessioni a massa delle capacità laterali sono poco distinguibili. Per il verso adottiamo VBR+ verso IN+ e VBR− verso IN−, come a p. 154. Per la rete usiamo i due rami simmetrici descritti dalle formule delle pp. 151–152. È una ricostruzione funzionale. Invertendo i due segnali cambierebbe la polarità del dato.
+]
+
+
+La @fig-rete-simmetrica esplicita il circuito usato per i calcoli. La linea superiore parte da VBR+ e raggiunge IN+. La linea inferiore collega VBR− a IN−. Il punto comune ai due condensatori laterali è a massa.
+
+Le due linee trasportano sia il piccolo segnale differenziale sia disturbi. Un doppino intrecciato riduce l'area efficace delle spire formate dai conduttori e favorisce l'esposizione simile dei due fili ai campi esterni. Lo schermo aiuta a limitare l'accoppiamento elettrico. La p. 150 distingue il disturbo comune, che si presenta uguale sui due ingressi, da quello differenziale, che si aggiunge direttamente alla tensione da leggere. Un sottrattore ideale elimina il primo. Se il secondo cade in banda, il sottrattore lo amplifica insieme al segnale utile.
+
+=== Due tagli della stessa rete simmetrica
+
+#figure(
+ block(width:395pt,height:119pt)[
+  #set text(size:10pt,fill:blu)
+  #let wire(x,y,dx,dy) = place(top+left,dx:x*1pt,dy:y*1pt,line(end:(dx*1pt,dy*1pt),stroke:0.9pt+blu))
+  #let node(x,y) = place(top+left,dx:(x - 2)*1pt,dy:(y - 2)*1pt,circle(radius:2pt,fill:verde))
+  #let tag(x,y,t) = place(top+left,dx:x*1pt,dy:y*1pt,t)
+  #let cap(x,y) = {
+    wire(x,y,0,13)
+    wire(x - 9,y + 13,18,0)
+    wire(x - 9,y + 18,18,0)
+    wire(x,y + 18,0,13)
+  }
+  #for y in (22,96) {
+    wire(44,y,34,0)
+    tag(78,y - 5,rect(width:36pt,height:10pt,stroke:.9pt+blu,fill:chiaro))
+    tag(93,y - 18,[$R$])
+    wire(114,y,309 - 114,0)
+    node(161,y)
+    node(228,y)
+  }
+  #tag(6,18,[$u_1$ (+)])
+  #tag(6,92,[$u_2$ (−)])
+  #tag(314,18,[$v_1$ (+)])
+  #tag(314,92,[$v_2$ (−)])
+  #wire(161,22,0,21)
+  #cap(161,43)
+  #wire(161,74,0,22)
+  #tag(130,55,[$C_D$])
+  #cap(228,22)
+  #wire(228,53,0,12)
+  #cap(228,65)
+  #wire(228,59,57,0)
+  #node(228,59)
+  #tag(244,34,[$C_"CM"$])
+  #tag(244,76,[$C_"CM"$])
+  #tag(290,55,[0 V])
+ ],kind:image,caption:[Ricostruzione didattica dalle equazioni delle pp. 151–152 di 02-03. I due condensatori laterali terminano sullo stesso riferimento a 0 V.]) <fig-rete-simmetrica>
+
+Per evitare ambiguità chiamiamo $R$ la resistenza *di ciascun ramo*, qui 100 Ω. A valle di ciascuna resistenza assumiamo un condensatore $C_"CM"=1$ nF verso massa. Fra i due nodi d'uscita si trova $C_D=10$ nF. Supponiamo ingressi dell'amplificatore a impedenza infinita e sorgenti ideali. Indichiamo con $u_1,u_2$ le tensioni prima delle resistenze e con $v_1,v_2$ quelle dopo le resistenze.
+
+*Ricostruzione nodale.* Con condizioni iniziali nulle, la corrente in arrivo su ciascun nodo alimenta il suo condensatore verso massa e quello fra i due fili. Le due correnti nel condensatore trasversale sono opposte,
+$ (u_1-v_1)/R=s C_"CM" v_1+s C_D(v_1-v_2), quad
+ (u_2-v_2)/R=s C_"CM" v_2+s C_D(v_2-v_1) . $ <nodi-emi>
+Sottraiamo le equazioni. Ponendo $u_d=u_1-u_2$ e $v_d=v_1-v_2$ resta $(u_d-v_d)/R=s(C_"CM"+2 C_D)v_d$. Sommiamole invece e dividiamo per due. Con $u_c=(u_1+u_2)/2$ e $v_c=(v_1+v_2)/2$ resta $(u_c-v_c)/R=s C_"CM" v_c$. Isolando le uscite troviamo due passa-basso del primo ordine,
+$ v_d/u_d=1/(1+s R(2 C_D+C_"CM")), quad
+ v_c/u_c=1/(1+s R C_"CM") . $ <modi-emi>
+Il taglio di ciascuno si ottiene imponendo che il modulo del termine in $j omega$ al denominatore sia 1. Convertendo la pulsazione in hertz,
+$ f_D=1/(2 pi R(2 C_D+C_"CM")) approx "75,8" " kHz", quad
+ f_"CM"=1/(2 pi R C_"CM") approx "1,59" " MHz" . $ <emi>
+
+*Controllo della p. 151.* Visti fra i due fili in modo puramente differenziale, i due condensatori uguali verso massa compaiono in serie. La capacità equivalente è $C_"CM"^2/(2 C_"CM")=C_"CM"/2$. In parallelo con $C_D$ dà 10,5 nF. La resistenza attraverso cui si caricano è $2R=200$ Ω. La costante di tempo è quindi $200 dot "10,5"$ ns, ossia 2,1 µs. La slide scrive $R=200$ Ω e poi usa $1/(2 pi R(2 C_D+C_"CM"))$. In questa seconda scrittura $R$ deve valere 100 Ω per ritrovare 75,8 kHz. Inserire 200 Ω anche qui conterebbe due volte il raddoppio e darebbe circa 37,9 kHz.
+
+*Controllo della p. 152.* Per tensioni uguali $v_1=v_2$ il condensatore trasversale non scambia corrente. Ogni ramo presenta 100 Ω e 1 nF, cioè una costante di tempo di 100 ns. Questo spiega il taglio molto più alto per il modo comune. Se i due rami non sono uguali, un disturbo comune produce due uscite diverse e si converte in disturbo differenziale prima dell'amplificatore.
+
+*Limite del calcolo.* Con un ponte simmetrico da 120 Ω ed eccitazione ideale, ciascun punto medio avrebbe 60 Ω di resistenza equivalente verso la sorgente annullata. Sommando questi 60 Ω ai 100 Ω di ogni ramo, i due tagli scenderebbero a circa 47,4 kHz e 995 kHz. È un esempio di carico dipendente dalla frequenza, non una specifica del ponte della slide. In entrambi i casi i tagli sono troppo alti per delimitare una banda utile di 50 Hz.
+
+=== Amplificare intorno a 2,5 V
+
+La p. 153 seleziona il terzo blocco. Nella @fig-ina333 gli ingressi VBR+ e VBR− sono distinti dai terminali per il resistore di guadagno $R_G$. Il riferimento REF a 2,5 V determina il livello di uscita a differenza nulla. Il disegno riporta 5 V e massa.
+
+#ill("ina333", 80%, [Guadagno e centraggio del segnale dell'INA333. Fonte 02-03, p. 154.]) <fig-ina333>
+
+Ricolleghiamoci ai due stadi di @ina. Nella parametrizzazione della lezione $2 R_1=100$ kΩ e $R_3/R_2=1$. Il guadagno è quindi fissato dal primo stadio. Usiamo $R_G="1,15"$ kΩ. In banda, trascurando la piccola attenuazione della rete EMI, la differenza di ingresso è quella di @segno-br. Per il riferimento traslato della seconda sezione si trova
+$ G=1+(100 " kΩ")/("1,15" " kΩ") approx "87,9565", quad V_"INA"="2,5" " V"+G V_"BR" . $ <guadagno-ina>
+
+All'estremo positivo si aggiungono 0,879565 V. All'estremo negativo si sottrae la stessa quantità. L'intervallo teorico è quindi da circa 1,6204 a 3,3796 V. Il valore 88 sul diagramma è arrotondato. Il guadagno moltiplica la differenza, mentre i 2,5 V vengono sommati dopo l'amplificazione. Moltiplicare anche i 2,5 V per 88 farebbe prevedere una saturazione inesistente nel modello.
+
+Se la differenza è nulla ma entrambi gli ingressi sono a 2,5 V, il primo stadio segue il loro livello comune e quello successivo dà 2,5 V grazie a REF. Il valore medio dei due segnali esterni, il potenziale applicato al terminale REF e il riferimento di conversione sono tre quantità concettualmente distinte. La compatibilità con i limiti reali del componente sotto carico non si dimostra con i soli guadagni ideali.
+
+=== Perché il quarto ordine deve avere due sezioni diverse
+
+La p. 155 indica un taglio di 100 Hz e ordine quattro. La p. 156 riprende la topologia della @fig-butter con i valori del secondo ordine preso isolatamente. Per passare alla cascata della @fig-cascata occorre conservare la topologia e ricalcolare i parametri. La @fig-poli4 spiega da dove provengono i due valori di smorzamento.
+
+#ill("cascata", 81%, [Parametri delle due sezioni in cascata. Fonte 02-03, p. 157. Disegno funzionale con collegamenti incompleti.]) <fig-cascata>
+
+#nota("Come leggere la p. 157")[
+Nel disegno le punte degli operazionali non risultano collegate alla linea di uscita. Anche la chiusura della retroazione capacitiva è incompleta. Le equazioni delle pp. 134–138 e il circuito a p. 156 consentono di ricostruire il collegamento. In ciascuna sezione l'uscita deve essere il nodo comune alla punta dell'operazionale, al resistore superiore di ritorno e al terminale esterno di $C_2$. L'uscita della prima sezione pilota l'ingresso della seconda.
+]
+
+#ill("poli4", 55%, [Coppie coniugate e coefficienti normalizzati evidenziati a p. 158 di 02-03. La slide cita Bonivento, Melchiorri e Zanasi, _Sistemi di Controllo Digitale_.]) <fig-poli4>
+
+Nella @fig-poli4 i cerchi azzurri individuano i poli più a sinistra. Dalla @coppia-butter i loro fattori hanno termine lineare $-2 cos(7 pi/8) approx "1,8478"$. I cerchi verdi, vicini all'asse immaginario, danno $-2 cos(5 pi/8) approx "0,7654"$. La p. 158 scrive $s^2+(1/Q)s+1$. Qui $s$ è normalizzata. Torniamo alla notazione $u=s/omega_f$ per distinguere la variabile fisica da quella adimensionale.
+
+Le due funzioni hanno segno statico negativo per @sezione. Il loro prodotto ha guadagno statico positivo. Definiamo $d_i=1/Q_i=2 xi_i$ per $i=1,2$. Con $omega_f=2 pi dot 100$ rad/s si ha
+$ H_i (s)=(-1)/(u^2+d_i u+1), quad
+ H(s)=H_1 (s) H_2 (s)=1/((u^2+d_1 u+1)(u^2+d_2 u+1)) . $ <cascata>
+Il prodotto restituisce il polinomio di @quarto-butter. Alla pulsazione naturale comune, $u=j$ e il modulo di ciascuna vale $1/d_i=Q_i$. Il prodotto dei due fattori di qualità deve valere $1/sqrt(2)$. Ciascuna sezione, presa da sola, ha in generale il punto a −3 dB a una frequenza diversa dai 100 Hz del filtro complessivo.
+
+*Dimensionamento costruito.* Manteniamo il valore di scala $C=100$ nF dell'esempio precedente e usiamo in ogni posizione $R=1/(omega_f C) approx "15,915"$ kΩ. Dalla @dimensiona-butter segue $C_(1,i)=(3 C)/d_i$ per la capacità a massa e $C_(2,i)=(d_i C)/3$ per la retroazione. La @tab-cascata usa gli angoli esatti prima degli arrotondamenti.
+
+#figure(table(columns:(1.25fr,1fr,1fr,1fr,1.3fr,1.3fr),
+ table.header([Sezione],[$d_i$],[$xi_i$],[$Q_i$],[$C_(1,i)$],[ $C_(2,i)$]),
+ [1, azzurro],[1,84776],[0,92388],[0,54120],[162,36 nF],[61,59 nF],
+ [2, verde],[0,76537],[0,38268],[1,30656],[391,97 nF],[25,51 nF]),
+ caption:[Componenti ideali per il quarto ordine a 100 Hz. Calcolo dai poli di p. 158 con la topologia di p. 156.]) <tab-cascata>
+
+La p. 157 riporta rispettivamente $Q_1="0,5412"$, $xi_1="0,9239"$ e $Q_2="1,3065"$, $xi_2="0,3827"$. Il valore di $Q_2$ dipende dall'approssimazione usata per lo smorzamento. Con $1/(2 dot "0,3827")$ si ottiene circa 1,3065. Il prodotto delle capacità di ogni riga è pari a $C^2$ prima dell'arrotondamento.
+
+Le due sezioni ideali possono essere scambiate senza modificare il prodotto. Il segnale intermedio cambia. A 100 Hz la prima lo riduce a circa il 54% e la seconda amplifica quanto riceve di un fattore 1,307. Invertendo l'ordine si avrebbe l'amplificazione già nel nodo intermedio, con un diverso margine alla saturazione.
+
+=== Controllare banda, fase e livello continuo
+
+Con frequenza dei dati di 2 kHz il limite di Nyquist dei dati è 1 kHz. La p. 157 indica $50 " Hz" << 100 " Hz" << 1000 " Hz"$. Il primo rapporto è solo 2. Per valutare la separazione conviene calcolare il modulo, senza assumere trascurabili tutti gli effetti a 50 Hz. La collocazione a 100 Hz rispetta l'ordine delle tre frequenze. Non coincide con la media aritmetica di 525 Hz suggerita come prima indicazione a p. 131.
+
+Per $f=50$ Hz, $r="0,5"$ e @butter dà $1/sqrt(1+"0,5"^8) approx "0,99805"$. La perdita è circa 0,0169 dB. A 1 kHz il rapporto vale 10 e il modulo è circa $10^(-4)$, cioè −80 dB. Sono valori del solo filtro analogico ideale. Il ruolo della frequenza interna del convertitore va considerato separatamente.
+
+*Controllo di fase.* Per $r<1$, la parte reale del denominatore di ciascuna sezione è positiva. Le due inversioni si compensano. La fase del prodotto, continua a partire da zero, è quindi $-arctan((d_1 r)/(1-r^2))-arctan((d_2 r)/(1-r^2))$. A 50 Hz si ottengono circa −50,93° e −27,03°, per un totale di −77,96°. Un segnale quasi invariato in ampiezza può arrivare sensibilmente sfasato. Per la sola sinusoide a 50 Hz il ritardo equivalente è circa $"77,96"/(360 dot 50)$ s, cioè 4,33 ms. Non è un ritardo costante valido a tutte le frequenze.
+
+*Controllo del livello di lavoro.* Il circuito a massa di p. 156, alimentato con 2,5 V in continua, richiederebbe −2,5 V all'uscita della prima sezione. La cascata ideale restituisce +2,5 V, ma solo se entrambe le sezioni lavorano linearmente. Le slide non precisano come venga realizzata l'alimentazione del filtro. Non si può assumere automaticamente il funzionamento fra 0 e 5 V con lo schema riferito a massa.
+
+Una possibilità progettuale, qui aggiunta per spiegare il problema, è usare come riferimento locale una tensione stabile $V_0="2,5"$ V. Se si riferiscono i nodi di segnale e le masse funzionali del filtro a questo potenziale, si applica @sezione alle variazioni $v_i=V_i-V_0$ e $v_o=V_o-V_0$. In continua si ha $V_o=2 V_0-V_i$. Il primo stadio scambia i due estremi 1,6204 e 3,3796 V, il secondo li riporta nell'ordine iniziale. Occorre comunque verificare la capacità del riferimento di sostenere le correnti e i limiti degli operazionali. È una soluzione possibile, non un dettaglio documentato della scheda.
+
+Dopo il filtro si dispone così, nel modello lineare, di una tensione centrata a 2,5 V. Per misurare soltanto la variazione si porterà al secondo ingresso del convertitore lo stesso riferimento di centraggio.
+
+#pagebreak(weak:true)
+
 == Quali bit rappresentano la forza?
 #fonte("02-03_Force_Sensing_pp118-166.pdf · orig. 159-166 / loc. 42-49")
 
