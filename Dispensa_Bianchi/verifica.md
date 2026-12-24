@@ -1,8 +1,8 @@
 # Verifica progressiva
 
-PDF di 119 pagine. A 4–24, B 25–69, C 70–77, D 78–82, E 83–90, F 91–96, G 97–102, H 103–110. Glossario e laboratori 111–113, formule 114–116, figure 117–119. Verificati 1334 collegamenti con pagina interna valida, 174 gruppi numerati e 88 figure (87 immagini e una ricostruzione nativa Typst). Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
+PDF di 125 pagine. A 4–24, B 25–69, C 70–82, D 83–87, E 88–95, F 96–101, G 102–107, H 108–115. Glossario e laboratori 116–118, formule 119–122, figure 123–125. Verificati 1425 collegamenti con pagina interna valida, 190 gruppi numerati e 91 figure (90 immagini e una ricostruzione nativa Typst). Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
 
-Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02, 02-03 e 02-04 pp. 167–174 si raggiungono 188 letture, 166 verifiche didattiche, 17 pagine organizzative e cinque da chiarire. Restano 745 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
+Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02, 02-03 e 02-04 pp. 167–196 si raggiungono 210 letture, 186 verifiche didattiche, 19 pagine organizzative e cinque da chiarire. Restano 723 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
 
 ## Riscontri di A
 
@@ -34,6 +34,8 @@ Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabell
 
 - § 3.1, pp. 70–74 del PDF. Confrontate le sei righe della matrice 6 × 8 con p. 172 e le direzioni delle otto letture con p. 171. Distinte calibrazione e risposta diretta. Il disaccoppiamento incompleto di p. 170 non impone da solo più di sei uscite. Verificato con un controesempio algebrico. Per p. 174 la condizione che conserva la trasformazione è la posa relativa costante.
 - Due esempi numerici. Somma e differenza delle forze 6 N e 4 N a 4 cm (10 N e 0,08 N m) e cambio simultaneo di polo e base (10 N lungo y e momento −2, 0, 1 N m). Verifica Python di andata e ritorno con quattro rotazioni intorno a z, tre bracci e tre torsori, 36 prove entro 10⁻¹² sulle componenti in unità SI. Inclusi braccio nullo e coppia pura.
+- § 3.2, pp. 74–80, incluse le figure 75–77 e le voci aggiornate degli indici. Corrette parentesi finite a pedice nelle disuguaglianze e ricontrollate con ingrandimento. Distinte l'inversione nominale dei dati fisici perturbati e la perturbazione della matrice invertita. Verificati entrambi i limiti in 1000 prove numeriche (NumPy, seme 42, 200 matrici casuali per ciascun ordine da 2 a 6, N_C εc inferiore a 0,99).
+- Tre esempi principali. Due ponti in millivolt (1,50 e 0,50), due perturbazioni con la stessa matrice (Kp=0,01 e 100), matrici di p. 195 con condizionamento 1 e 1,729748. Il secondo esempio smentisce l'inferenza di p. 188 se Kp è il rapporto effettivo di p. 185. La minimizzazione riguarda la maggiorazione. Verificati anche i valori singolari 129,72077, 90,28521 e 74,99402 della seconda matrice.
 
 ## Lettura dei registri
 

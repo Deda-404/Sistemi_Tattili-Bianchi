@@ -99,18 +99,144 @@ La p. 174 associa la costanza delle quantità cerchiate alla quiete dell'organo 
 La misura completa richiede dunque due operazioni. Prima la calibrazione traduce otto letture in sei componenti nel riferimento del sensore. Poi la geometria le esprime rispetto al vincolo. Per progettare il sensore dobbiamo percorrere la prima operazione nel verso opposto e chiederci quali segnali generi un carico assegnato.
 
 == Quali errori amplifica l’inversione?
-#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 175-196 / loc. 9-30")
+#fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 175–196 / loc. 9–30. Le pp. 175–176 rimandano al criterio di A. Bicchi, MIT AI Lab Memo 1263, 1990.")
 
-Per scegliere geometria, materiale, rigidezze e pose delle griglie serve il modello *diretto*. Il vettore $p in RR^n$ contiene carichi normalizzati per i rispettivi massimi nominali. Le $m$ misure $v$ soddisfano idealmente
-$ v=C p, quad v_i=sum_(j=1)^n C_(i j) p_j, quad v_"reale"=(C+delta C)p+delta v . $ <diretto>
-Qui $C in RR^(m times n)$ è la matrice di cedevolezza (_compliance matrix_) o caratteristica. Ogni colonna è la risposta a un carico unitario normalizzato. L’identificabilità richiede rango $n$, quindi $m>=n$. Errori sul modello elastico, calibrazione, non linearità e incollaggio alterano $C$. Rumore elettrico, conversione e amplificazione perturbano le letture.
+=== Il problema di progetto precede la taratura
 
-Per $m=n$ il sensore è minimale e $p=C^(-1)v$. Con norma euclidea e norma indotta definiamo $epsilon_z=norm(delta z)/norm(z)$ per $z=v,C,p$ non nulli. La stima di perturbazione usata nelle slide è
-$ N_C=norm(C) norm(C^(-1))=sigma_max/sigma_min, quad epsilon_p <= (epsilon_v+epsilon_c) N_C/(1-N_C epsilon_c). $ <cond>
-#nota("Derivazione ricostruita")[Per il sistema perturbato $(C+delta C)(p+delta p)=v+delta v$ si ha $C delta p=delta v-delta C(p+delta p)$. Applichiamo $C^(-1)$, la disuguaglianza triangolare e $norm(v)<=norm(C) norm(p)$. Dividendo per $norm(p)$ risulta $epsilon_p<=N_C(epsilon_v+epsilon_c+epsilon_c epsilon_p)$. Si può isolare l’errore solo per $N_C epsilon_c<1$.]
-Le pp. 185–188 indicano il fattore di propagazione $K_p$ con limite superiore $N_C/(1-N_C epsilon_c)$. Non è un errore osservato. A tecnologia fissata il limite cresce con $N_C>=1$. Il minimo si raggiunge per colonne ortogonali di uguale norma. Allora il limite è $1/(1-epsilon_c)$, vicino a 1 per piccoli errori.
+Nella croce di Malta abbiamo assunto noti i pesi di calibrazione. Ora immaginiamo che il sensore sia ancora da costruire. Dove conviene incollare le griglie? Quali dimensioni dare alle barre? A parità di rumore, con quale geometria e quale elaborazione l'errore nel carico stimato rimane più piccolo? La domanda di p. 176 richiede di collegare la meccanica della struttura all'inversione dei dati.
 
-Le pp. 189–192 distinguono la riduzione degli errori di base, intervenendo su trasduttori, circuiti, fabbricazione e taratura, dal contenimento della loro amplificazione attraverso geometria e orientamento delle griglie. La prima strada può aumentare i costi. Raddoppiando $C$ raddoppiano tutti i valori singolari. Il rapporto resta uguale ma il segnale raddoppia. Il condizionamento misura quindi l’equilibrio tra direzioni, mentre occorre imporre separatamente una sensibilità minima. Per la configurazione minimale le pp. 224–225 usano $F(C,I)=(epsilon_c+epsilon_v)K_p(C)$, con $F^* <= (epsilon_c+epsilon_v)/(1-epsilon_c)$ se il minimo condizionamento è raggiungibile. Il progetto minimizza $F(x)$ con disuguaglianze $g_i(x)<=0$, uguaglianze $h_j(x)=0$ e limiti $x_(i,"inf")<=x_i<=x_(i,"sup")$. Un algoritmo accurato non recupera l’informazione persa in una direzione debolmente osservata.
+Raccogliamo in $bold(x)=(x_1,...,x_r)^T$ le $r$ variabili di progetto. Possono rappresentare spessori, lunghezze, posizioni, orientamenti delle griglie, proprietà dei materiali e parametri strutturali. Le unità dipendono dalla singola variabile. Indichiamo con $F$ la funzione scalare che si vuole ridurre. In questo paragrafo $F$ è un costo di progetto. La formulazione di p. 177 è
+$ min_(bold(x)) F(bold(x)) quad "con" quad
+ g_i (bold(x))<=0, quad h_j (bold(x))=0, quad x_(k,"inf")<=x_k<=x_(k,"sup") . $ <progetto>
+La slide numera le disuguaglianze da 1 a $p$, le uguaglianze da 1 a $q$ e i limiti da 1 a $r$. Il conteggio $p$ va distinto dal vettore dei carichi $bold(p)$. Una tensione massima ammissibile si scrive $g_1=sigma_max-sigma_"adm"<=0$. Analogamente una freccia massima limita lo spostamento. Per imporre una sensibilità minima $S_min$ il verso cambia, dunque $g_3=S_min-S(bold(x))<=0$. Un'uguaglianza può imporre che due griglie stiano alla medesima distanza dall'incastro. I limiti sulle variabili escludono, per esempio, posizioni oltre la lunghezza della barra.
+
+L'insieme dei punti che rispettano simultaneamente le condizioni è la regione ammissibile. Una geometria che separa perfettamente i carichi ma supera la tensione ammissibile non è una soluzione. Se la regione è vuota, cambiare algoritmo di minimizzazione non permette di soddisfare vincoli incompatibili.
+
+=== Normalizzare forze e momenti
+
+Scegliamo $n<=6$ componenti da misurare e indichiamo con $bold(l) in RR^n$ i valori fisici. Per ciascuna fissiamo un massimo nominale positivo $l_(j,"max")$ nella stessa unità della componente. Sia $D$ la matrice diagonale $n times n$ di questi valori. La normalizzazione di p. 178 equivale a
+$ p_j=l_j/l_(j,"max"), quad bold(p)=D^(-1) bold(l), quad bold(l)=D bold(p) . $ <normalizzazione>
+Un carico a metà della portata ha componente normalizzata 0,5 sia che si tratti di 50 N su 100 N sia che si tratti di 1 N m su 2 N m. La normalizzazione non rende ammissibile ogni combinazione di massimi simultanei. I vincoli strutturali possono escluderne alcune.
+
+Siano $m$ i canali e $bold(v) in RR^m$ le loro letture dopo la sottrazione dello zero. Nel campo lineare, se la legge in unità fisiche è $bold(v)=A bold(l)$, sostituendo $bold(l)=D bold(p)$ si trova $C=A D$. Per le pp. 178–180 la *matrice di cedevolezza* o *matrice caratteristica* (_compliance matrix_) così definita ha $m$ righe e $n$ colonne,
+$ bold(v)=C bold(p), quad v_i=sum_(j=1)^n C_(i j) p_j, quad
+ C_(i j)=(partial v_i)/(partial p_j)=A_(i j) l_(j,"max") . $ <diretto>
+
+Il coefficiente $C_(i j)$ esprime la risposta del canale $i$ alla componente $j$ unitaria normalizzata. Se si leggono volt, ha unità di volt. Se si leggono deformazioni, è adimensionale. Questo uso della parola cedevolezza include la posizione e l'orientamento dei trasduttori e l'eventuale scala di lettura. Non si può attribuire automaticamente a ogni elemento l'unità m/N di una cedevolezza traslazionale.
+
+*Esempio costruito.* Due ponti in millivolt rispondono a una forza e a un momento. Le colonne fisiche sono $(2,2)^T dot 10^(-2)$ mV/N e $(1,-1)^T$ mV/(N m). Con portate di 100 N e 2 N m,
+$ C=mat("0,02",1;"0,02",-1) mat(100,0;0,2)=mat(2,2;2,-2), quad
+ C vec("0,50","0,25")=vec("1,50","0,50") " mV" . $ <esempio-normalizzato>
+Il carico rappresenta 50 N e 0,5 N m. La prima lettura somma i contributi e la seconda li sottrae. Se si esprimesse il momento in N mm, la seconda colonna fisica verrebbe divisa per 1000 e la portata moltiplicata per 1000. Il loro prodotto rimarrebbe invariato. Cambiare invece la portata fisica richiesta modifica il problema e può cambiare il condizionamento.
+
+=== Rango e visibilità dei carichi
+
+Per leggere una colonna di $C$ basta applicare il vettore unitario $bold(e)_j$. Infatti $C bold(e)_j$ seleziona la risposta al solo carico $j$ al suo massimo nominale. Una riga descrive invece come un singolo canale combina tutti i carichi. Materiale e geometria determinano il campo di deformazione. Posizione e orientamento determinano quali proiezioni di quel campo vengono misurate.
+
+Perché a p. 180 si richiede rango $n$? Due carichi distinti $bold(p)_1,bold(p)_2$ produrrebbero gli stessi dati se $C(bold(p)_1-bold(p)_2)=bold(0)$. Per escluderlo su tutto lo spazio dei carichi l'unico vettore annullato da $C$ deve essere il vettore nullo. Per il teorema rango-nullità,
+$ dim ker C=n-"rank"(C), quad
+ ker C=lr(\{bold(0)\}) quad <=> quad "rank"(C)=n quad => quad m>=n . $ <rango-c>
+La sola condizione $m>=n$ non basta. Due colonne uguali sono entrambe non nulle, ma alla loro differenza corrisponde una direzione invisibile. Anche controllare separatamente tutte le singole componenti senza confrontarne le firme sui canali non basta.
+
+Con $m=n$ il sensore è *minimale* nel senso delle pp. 183–184. Se il rango è pieno esiste $C^(-1)$ e $bold(p)=C^(-1) bold(v)$. Con $m>n$ l'applicazione può ancora essere iniettiva ma non copre tutto $RR^m$. Un vettore di misure affetto da rumore può non corrispondere esattamente ad alcun carico. È la situazione che motiverà i minimi quadrati.
+
+=== Due ingressi dell'errore
+
+Osserviamo la mensola della @fig-errori-sensore. Sotto la barra si riconoscono una discretizzazione del corpo deformato, la taratura mediante un carico noto, il dettaglio del collegamento fra superficie e griglia e una curva che si allontana dalla retta. Lungo il filo si riconoscono invece un disturbo, il campionamento e una lettura a gradini. Le pp. 181–182 raggruppano le prime cause sotto la variazione della matrice e le seconde sotto la variazione delle letture.
+
+#ill("errori-sensore", 78%, [Origine meccanica e strumentale degli errori. Fonte 02-04, p. 181, illustrazione senza i riquadri sovrapposti.]) <fig-errori-sensore>
+
+Scriviamo $delta C in RR^(m times n)$ per lo scarto della caratteristica effettiva da quella nominale e $delta bold(v) in RR^m$ per la perturbazione additiva. La prima può riassumere errori del modello elastico, taratura incerta, risposta non lineare e rigidezza imperfetta dell'adesivo. La seconda può includere rumore elettrico, rumore dell'amplificatore e quantizzazione. Se la non linearità è importante, una matrice di scarto costante è soltanto una descrizione locale.
+$ bold(v)_"mis"=(C+delta C) bold(p)+delta bold(v),
+ quad bold(v)_"mis"-bold(v)=delta C bold(p)+delta bold(v) . $ <modello-reale>
+Con carico nullo il primo termine dell'errore si annulla, mentre un offset elettrico può restare. Un errore di guadagno dell'amplificatore, pur avendo origine elettronica, è più naturalmente incluso nella matrice se agisce in proporzione al segnale. La scelta dipende dal modo in cui l'errore entra nel modello.
+
+Definiamo le norme impiegate nel seguito. Per un vettore reale $bold(z)$ la norma euclidea è $sqrt(sum_i z_i^2)$. Per una matrice usiamo la norma indotta, il massimo allungamento di un vettore unitario. In queste norme, per dati nominali non nulli, le quantità di p. 182 sono
+$ norm(C)_2=max_(norm(bold(u))_2=1) norm(C bold(u))_2, quad
+ epsilon_v=norm(delta bold(v))/norm(bold(v)), quad epsilon_c=norm(delta C)/norm(C), quad
+ epsilon_p=norm(delta bold(p))/norm(bold(p)) . $ <errori-relativi>
+Nelle tre frazioni è sottinteso il pedice 2. La lettera $epsilon$ rappresenta qui un errore relativo, distinto dalla deformazione meccanica. Per confrontare canali con unità o scale differenti si devono scegliere scale coerenti anche sulle uscite. A carico nullo l'errore relativo non è definito. In prossimità dello zero sono più adatti un limite assoluto o un errore riferito alla portata.
+
+=== Quale matrice viene invertita?
+
+*Primo esperimento.* Supponiamo di avere costruito il sensore con caratteristica effettiva $C+delta C$ e di usare per il calcolo la matrice nominale invertibile $C$. La stima è $hat(bold(p))=C^(-1) bold(v)_"mis"$. Sostituiamo @modello-reale, sottraiamo il carico vero e poniamo $delta bold(p)=hat(bold(p))-bold(p)$,
+$ delta bold(p)=C^(-1)(delta C bold(p)+delta bold(v)), quad
+ epsilon_p<=norm(C^(-1)) norm(C)(epsilon_c+epsilon_v) . $ <inversa-nominale>
+Per ottenere il limite abbiamo applicato la disuguaglianza triangolare, $norm(C^(-1) bold(u))<=norm(C^(-1)) norm(bold(u))$ e $norm(bold(v))<=norm(C) norm(bold(p))$. Quest'ultima proprietà segue dividendo il vettore non nullo per la sua norma e usando la definizione di @errori-relativi. Qui si inverte $C$, che è fissata. Non compare un denominatore di perturbazione.
+
+*Secondo esperimento.* Consideriamo ora l'incertezza sulla matrice che entra nel sistema risolto. Confrontiamo il problema nominale $C bold(p)=bold(v)$ e quello con matrice e termine noto perturbati. Qui $delta C$ designa la variazione della matrice usata nella soluzione. È la convenzione con cui si ricostruisce il limite di p. 186,
+$ (C+delta C)(bold(p)+delta bold(p))=bold(v)+delta bold(v)
+ quad => quad C delta bold(p)=delta bold(v)-delta C bold(p)-delta C delta bold(p) . $ <sistema-perturbato>
+Il segno della perturbazione di matrice e il prodotto $delta C delta bold(p)$ distinguono questo confronto dal precedente. Non bisogna sommare i due limiti come se le due prove fossero errori indipendenti della stessa misura.
+
+Applichiamo $C^(-1)$, prendiamo la norma e usiamo la disuguaglianza triangolare,
+$ norm(delta bold(p))<=norm(C^(-1))(norm(delta bold(v))+norm(delta C)(norm(bold(p))+norm(delta bold(p)))) . $ <triangolare-c>
+Dividiamo per $norm(bold(p))$. Nel primo addendo $norm(delta bold(v))/norm(bold(p))=epsilon_v norm(bold(v))/norm(bold(p))<=epsilon_v norm(C)$. Nel secondo usiamo $norm(delta C)=epsilon_c norm(C)$. Raccogliendo il prodotto delle norme, detto *numero di condizionamento*, si ottiene
+$ N_C=norm(C) norm(C^(-1)), quad
+ epsilon_p<=N_(C) (epsilon_v+epsilon_c+epsilon_c epsilon_p) . $ <prima-stima>
+Portiamo a sinistra il termine contenente l'incognita. Rimane $(1-N_C epsilon_c)epsilon_p<=N_(C) (epsilon_v+epsilon_c)$. Per dividere senza cambiare il verso occorre un coefficiente strettamente positivo,
+$ N_C epsilon_c<1 quad => quad
+ epsilon_p <= (N_C (epsilon_v+epsilon_c))/(1-N_C epsilon_c) . $ <cond>
+
+*Perché la condizione è anche una garanzia di invertibilità?* Se $(C+delta C)bold(z)=bold(0)$, allora $bold(z)=-C^(-1)delta C bold(z)$. Passando alla norma si trova $norm(bold(z))<=N_C epsilon_c norm(bold(z))$. Se $N_C epsilon_c<1$ l'unica possibilità è $bold(z)=bold(0)$. La matrice perturbata quadrata ha quindi nucleo nullo. Il mancato rispetto della condizione non dimostra che la matrice sia singolare. Significa che questo argomento non assicura più l'invertibilità né fornisce un limite finito sull'errore.
+
+=== Il limite peggiore e la singola misura
+
+Per $epsilon_c+epsilon_v>0$ leggiamo la relazione di p. 185 come definizione del fattore effettivo $K_p$. La notazione $K_(p) (C)$ evidenzia la matrice di progetto e lascia impliciti i dati e i disturbi. Indichiamo con $B$ la maggiorazione delle pp. 186–188,
+$ K_p=epsilon_p/(epsilon_v+epsilon_c)<=B(N_C), quad
+ B(t)=t/(1-t epsilon_c), quad 1<=t<1/epsilon_c . $ <fattore-effettivo>
+Per $epsilon_c=0$ si intende $B(t)=t$ per ogni $t>=1$. Perché $N_C>=1$? L'identità lascia invariato qualsiasi vettore unitario, quindi $1=norm(I)=norm(C C^(-1))<=norm(C)norm(C^(-1))$. Questo ragionamento limita dal basso il *numero di condizionamento*. Dalla disuguaglianza superiore per $K_p$ non segue invece $K_p>1$ per ogni prova, come potrebbe suggerire la p. 188.
+
+*Prova con disturbi ortogonali.* Usiamo uscite in una comune unità di lettura, $C="diag"(1,10^(-2))$, $delta C=0$. La prima direzione ha risposta cento volte più grande della seconda. Indichiamo con $bold(e)_1,bold(e)_2$ i due vettori della base canonica. In entrambi i casi imponiamo un disturbo di ampiezza pari allo 0,1% della norma del segnale.
+
+- Con $bold(p)=bold(e)_2$ si legge $bold(v)="0,01" bold(e)_2$. Prendiamo $delta bold(v)=10^(-5) bold(e)_1$. L'inversa non cambia la prima componente, dunque $epsilon_p=10^(-5)$ e $K_p="0,01"$.
+- Con $bold(p)=bold(e)_1$ si legge $bold(v)=bold(e)_1$. Prendiamo $delta bold(v)=10^(-3) bold(e)_2$. L'inversa moltiplica la seconda componente per cento, dunque $epsilon_p="0,1"$ e $K_p=100$. Si raggiunge il limite.
+
+La peggior combinazione ha segnale nominale sulla direzione più sensibile e disturbo sulla direzione che l'inversione amplifica di più. Anche un'ottima taratura può quindi lasciare un errore rilevante, come sottolinea p. 187. Con la stessa matrice e $epsilon_c="0,009"$ il limite $B(100)$ salirebbe a 1000. Già con $epsilon_c="0,01"$ la perturbazione $delta C="diag"(0,-10^(-2))$ cancellerebbe una colonna.
+
+=== Come riconoscere una matrice ottima
+
+La matrice simmetrica $C^T C$ ammette una base ortonormale di autovettori $bold(q)_i$. I corrispondenti autovalori sono non negativi perché $bold(z)^T C^T C bold(z)=norm(C bold(z))^2$. Le loro radici quadrate, in ordine decrescente, sono i *valori singolari* $sigma_1,...,sigma_n$. Espandiamo un carico unitario nella base appena scelta,
+$ bold(u)=sum_i a_i bold(q)_i, quad sum_i a_i^2=1, quad
+ norm(C bold(u))^2=bold(u)^T C^T C bold(u)=sum_i sigma_i^2 a_i^2 . $ <direzioni-c>
+L'ultima somma è una media pesata dei quadrati. Il minimo e il massimo si ottengono scegliendo rispettivamente $bold(q)_n$ e $bold(q)_1$. Se $C$ è quadrata e invertibile, ponendo $bold(y)=C bold(z)$ si ha
+$ norm(C^(-1))=max_(bold(y)!=bold(0)) norm(C^(-1)bold(y))/norm(bold(y))
+ =max_(bold(z)!=bold(0)) norm(bold(z))/norm(C bold(z))=1/sigma_n ,
+ quad N_C=sigma_1/sigma_n . $ <rapporto-c>
+
+Un sensore con $N_C=1$ ha tutti i valori singolari uguali a uno stesso $alpha>0$. Poiché $C^T C$ moltiplica *ogni* vettore della base per $alpha^2$, risulta $C^T C=alpha^2 I$. Viceversa questa identità assicura $norm(C bold(z))=alpha norm(bold(z))$ per qualunque carico. Gli elementi fuori diagonale di $C^T C$ sono prodotti scalari tra colonne diverse. Quelli diagonali sono norme al quadrato. Le colonne devono quindi essere ortogonali e di uguale norma. La sfera dei carichi unitari viene trasformata in una sfera di raggio $alpha$ anziché in un ellissoide con un asse molto più corto degli altri.
+
+A parità di $epsilon_c$ la derivata del limite si calcola con la regola del quoziente,
+$ B'(t)=(1-t epsilon_c+t epsilon_c)/(1-t epsilon_c)^2>0,
+ quad B(1)=1/(1-epsilon_c)=1+epsilon_c/(1-epsilon_c) . $ <ottimo-c>
+Il progetto con $N_C=1$, se ammissibile, minimizza la maggiorazione. Per piccoli $epsilon_c$ il limite per $epsilon_p$ è dunque vicino alla somma $epsilon_v+epsilon_c$. L'uguaglianza non è obbligata. Se la matrice è esatta e isotropa, invece, l'inversa scala segnale e disturbo nello stesso modo e $epsilon_p=epsilon_v$ esattamente.
+
+=== Due scelte progettuali e il costo dell'errore
+
+#ill("due-strade", 91%, [Interventi sugli errori elementari e sull’amplificazione. Fonte 02-04, pp. 191–192, evidenziazione di p. 192.]) <fig-due-strade>
+
+La @fig-due-strade riunisce le due scelte delle pp. 189–192. A sinistra si interviene sugli errori elementari. Un trasduttore o un amplificatore meno rumoroso riduce il disturbo sulle letture. Materiali più ripetibili, un modello più fedele, un banco e procedure di taratura migliori riducono lo scarto sulla matrice. La freccia relativa al costo ricorda che aumentare la qualità tecnologica può aumentare la spesa. A destra si agisce sulle direzioni misurabili variando la geometria della struttura, per esempio lo spessore delle barre, oppure la posizione e l'orientamento delle griglie.
+
+Il criterio delle pp. 193–194 è scegliere $F(bold(x))=N_(C(bold(x)))$ in @progetto. Per @ottimo-c questo riduce il limite a tecnologia fissata, nell'ipotesi che gli errori relativi elementari siano confrontabili. Se assottigliare una barra aumenta il segnale a rumore assoluto costante, anche $epsilon_v$ può cambiare. In quel caso si deve ricalcolare l'intero bilancio. La sensibilità della soluzione esatta ai dati è propria del problema. Un algoritmo numerico può aggiungere errori di arrotondamento, ma neppure un calcolo esatto elimina la sensibilità a perturbazioni già presenti nei dati.
+
+=== Sensibilità assoluta e direzione più debole
+
+#ill("sens-assoluta", 86%, [Confronto fra matrici e rappresentazione qualitativa delle ampiezze. Fonte 02-04, p. 195, ripresa a p. 196.]) <fig-sens-assoluta>
+
+Nella @fig-sens-assoluta le barre associate ai carichi suggeriscono di confrontare le uscite a parità di ingresso. Le sei barre corrispondono alle due polarità di tre forze. La matrice ha tre colonne perché invertire il segno di un carico in un modello lineare inverte il segno dell’uscita, senza aggiungere una direzione indipendente. La bilancia richiama l’uniformità fra assi. Le oscillazioni e la lente illustrano la difficoltà di leggere un segnale piccolo. Non si possono dedurre una frequenza o un rumore efficace dal disegno. Prendiamo le due matrici mostrate, supponendo uguali le unità dei canali e la normalizzazione,
+$ C_a=I_3, quad C_b=mat(120,15,8;15,95,10;8,10,80), quad
+ N_(C_a)=1, quad N_(C_b) approx "1,730" . $ <ampiezze-c>
+La seconda matrice è simmetrica e definita positiva. Gli autovalori, che qui coincidono con i valori singolari, sono circa 129,721, 90,285 e 74,994. Si possono ritrovare annullando $det(C_b-lambda I)$. Anche la risposta più piccola a un carico unitario è dunque molto maggiore di quella di $C_a$. Tuttavia $C_a$ è più uniforme. Per isolare l'effetto della scala confrontiamo $C$ con $2C$. Tutti i valori singolari raddoppiano, il loro rapporto rimane invariato e a disturbo additivo assoluto fissato si dimezza l'errore assoluto dovuto a quel disturbo nell'inversione esatta.
+
+Indichiamo con $bold(c)_i^T$ la riga $i$ di $C$. Il massimo valore assoluto ottenibile su quel canale dipende dall'insieme dei carichi ammessi,
+$ max_(norm(bold(p))_2<=1) abs(bold(c)_i^T bold(p))=norm(bold(c)_i)_2,
+ quad max_(abs(p_j)<=1 thin forall j) abs(bold(c)_i^T bold(p))=sum_j abs(C_(i j)) . $ <sens-riga>
+Nel primo caso la disuguaglianza di Cauchy e Schwarz dà il limite e basta scegliere il carico parallelo alla riga non nulla per raggiungerlo. Nel secondo la disuguaglianza triangolare dà il limite e si sceglie ogni componente con il segno del suo coefficiente. Una riga nulla ha massimo nullo in entrambi i casi.
+
+La p. 196 propone di fissare un livello minimo di sensibilità come vincolo e minimizzare il condizionamento. Una soglia sulla norma di ciascuna riga evita canali sempre troppo deboli. Due righe grandi e quasi parallele possono però nascondere una direzione di carico. Per garantire un segnale complessivo minimo *in ogni direzione* della sfera unitaria si richiede direttamente $sigma_n>=S_min$, come segue da @direzioni-c. Occorre controllare anche la saturazione ai massimi carichi.
+
+Nel caso minimale si può già leggere l'obiettivo delle pp. 224–225 come $F(C,I)=(epsilon_c+epsilon_v)K_(p) (C)$. Se il progetto isotropo è ammissibile e gli errori di base sono fissati, il minimo di questo errore è al più $(epsilon_c+epsilon_v)/(1-epsilon_c)$. Per capire la presenza di $I$ e che cosa cambia quando si aggiunge una griglia, occorre esaminare la combinazione delle letture.
+
 == Dalla ridondanza ai minimi quadrati
 #fonte("02-04_Force_Sensing_pp167-225.pdf · orig. 197-205 / loc. 31-39   •   03b_Least-Squares Regression_2026.pdf · orig. 1-22 / loc. 1-22")
 
