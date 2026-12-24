@@ -1,6 +1,15 @@
 # Verifica progressiva
 
-PDF di 60 pagine con 96 gruppi di formule, 25 figure e 681 collegamenti con destinazione interna valida. Controllo grafico delle pp. 4–7, corretti ritaglio di 01 p. 10 e pedice della pressione. Compilazione senza avvisi e confronto binario da ZIP riuscito. Dei 933 originali, lettura individuale di 33, di cui 7 organizzativi e 26 didattici confrontati. Ripresa da 02-01 p. 20. Resta il secondo controllo generale.
+PDF di 74 pagine. A 4–24, B 25–30, C 31–34, D 35–39, E 40–47, F 48–53, G 54–59, H 60–67. Glossario e laboratori 68–70, formule 71–72, figure 73–74. Verificati 790 collegamenti con pagina interna valida, 106 gruppi numerati e 38 immagini. Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
+
+Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Restano 856 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
+
+## Riscontri di A
+
+- In 02-01 pp. 20, 27, 33 i totali 12000 e 20000 divergono. La somma presuppone cinque dita e insiemi disgiunti omogenei. Mancano definizioni comuni per preferirne uno. La scala fino a 140 afferenze/cm² e il massimo 500+ di p. 34 non sono stati fusi. Le bande della tabella di p. 34 e le indicazioni di sensibilità nella figura di p. 62 sono trascritte separatamente.
+- P. 58 indica un riferimento 0,7 rispetto all'immagine a riposo. Non permette di convertirlo in forza o di precisare la trasformazione della SSIM. P. 62 letta anche con ingrandimento, incluse frequenze, sonde, campi e densità.
+- Otto esempi numerici individuabili in A per argomento, senza ricontare il ripasso o le varianti dello stesso problema. Pressione integrata (p. 6), creste (8–9), gamma (14), carico (15), doppia scala (16), errore (17), due cicli (18–19), primo ordine (20). Ricalcolo Python su dati e operazioni espliciti del capitolo. Ottenuti 2 N, 40 Hz a 60°, 73,9794 dB con soglia 2 mV, rapporto 0,990099, 610 psi, scarti percentuali 1,2 / 1,1 / 0,2 / 0,1 e linearità 0,8. Per 10 ms risultano 21,972 ms, 39,120 ms e 15,915 Hz.
+- Gli inventari sono progressivi. In A sono ricostruite o sviluppate le relazioni pressione, creste, sensibilità, carico, scale, errore riportato all'ingresso, taratura, isteresi, gradino, tempi, banda e serraggio. Plenottica e gamma partono da definizioni. Il conteggio delle derivazioni dell'intero corso richiede ancora il confronto B–H.
 
 ## Lettura dei registri
 

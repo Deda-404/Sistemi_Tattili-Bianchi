@@ -4,7 +4,7 @@ Ramo `codex/dispensa-bianchi`. Bozza di riferimento 00ff431. Conteggi del nuovo 
 
 |Cap.|Fonti in ordine|Tot.|Lette|Integrate didattiche|V|O|Ripresa e controlli pendenti|
 |---|---|---:|---:|---:|---:|---:|---|
-|A|01, 02-01|77|33|26|26|7|02-01 p. 20, § 1.3. Afferenze, curve, transitori e classificazioni|
+|A|01, 02-01|77|77|68|65|9|§§ 1.1–1.7 redatti. 02-01 pp. 20, 27, 33 da chiarire, confronto delle bande pp. 34 e 62 documentato|
 |B|02-02, 02-03|103|0|0|0|0|02-02 loc. 1, orig. 64. Griglia, ponti, circuiti e ADC|
 |C|02-04 loc. 1–46, 03, 02-04 loc. 47–59|84|0|0|0|0|02-04 loc. 1, orig. 167. Croce, rango, SVD, mensola|
 |D|03b|108|0|0|0|0|03b loc. 1, orig. 226. Coni, ellissoide, chiusura e test di posa|
@@ -15,4 +15,6 @@ Ramo `codex/dispensa-bianchi`. Bozza di riferimento 00ff431. Conteggi del nuovo 
 
 Per le sezioni, le formule e le figure ancora da rivedere si veda [la valutazione per capitolo](revisione_iniziale.md). B–H rimangono alla stesura 00ff431 finché non indicato diversamente. Ultimo salvataggio effettivo del registro con `git log -1 -- Dispensa_Bianchi/stato_avanzamento.md`.
 
-Completati §§ 1.1–1.2, file 01 intero e 02-01 pp. 1–19. Prossima pagina 02-01_Force_Sensing_pp001-063.pdf p. 20. Per H confrontare anche il programma 01 p. 12 con 09. Ultimo commit precedente 2eee72c. Compilazione A–H e ZIP separato, Typst 0.15.2, 60 pagine.
+Prima lettura analitica e confronto inverso locale di A eseguiti. Le tre pagine dubbie sono integrate e non conteggiate in V. Verificare anche la portata del programma 01 p. 12 alla lettura di 09. Resta la seconda revisione globale su tutti i file.
+
+Ripresa da `Appunti_Fondamentali/02-02_Force_Sensing_pp064-117.pdf`, locale 1, originale 64. Capitolo B, § 2.1, motivazione della misura di forza e griglia estensimetrica. Precedente commit utile f962a37. Ultima compilazione A–H, 74 pagine, Typst Python 0.15.2, prova da ZIP identica.
