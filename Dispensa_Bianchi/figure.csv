@@ -1,0 +1,229 @@
+﻿id,fonte,pagine_originali,descrizione,usata,motivo,riferimento,sezione,pagina_pdf,numero,interpretazione,verifica_grafica
+aptica,01,10,"Cute, sensori e interfacce",sì,Distingue acquisizione e restituzione,<fig-aptica>,1.1,5,1,sì,controllata nel PDF
+compiti,02-01,"4,5",Tre funzioni della mano,sì,P. 5 include il pannello umano di p. 4,<fig-compiti>,1.2,6,2,sì,controllata nel PDF
+raggi,02-01,16,Campo luminoso,sì,Distingue posizione e direzione,<fig-raggi>,1.2.2,8,3,sì,controllata nel PDF
+profili,02-01,18,Configurazioni dei solidi,sì,Rende visibile la deformazione di entrambi,<fig-profili>,1.2.2,8,4,sì,controllata nel PDF
+gesti,02-01,21,Procedure esplorative,sì,Associa sei gesti agli indizi,<fig-gesti>,1.3,9,5,sì,controllata nel PDF
+fuso,02-01,31,Vie del fuso,sì,Localizza fibre e afferenze. Il gesto cutaneo è illustrato da p. 22,<fig-fuso>,1.3.2,10,6,sì,controllata nel PDF
+stiramento,02-01,22,Stiramento aumentato e naturale,sì,Confronta le condizioni sperimentali,<fig-stiramento>,1.3.2,11,7,sì,controllata nel PDF
+cute,02-01,"20,27,33,34",Sezione glabra,sì,Schematizza profondità e sede delle terminazioni,<fig-cute>,1.3.3,11,8,sì,controllata nel PDF
+mappe,02-01,33,Densità sulla mano,sì,Confronta la scala con p. 34,<fig-mappe>,1.3.4,13,9,sì,controllata nel PDF
+vie,02-01,35,Termorecettori,sì,Segue la propagazione dei segnali,<fig-vie>,1.3.4,13,10,sì,controllata nel PDF
+span,02-01,41,Fondo scala e limiti,sì,Separa campo e banda di accuratezza,<fig-span>,1.4.2,15,11,sì,controllata nel PDF
+carico,02-01,44,Sorgenti equivalenti,sì,Polarità e verso delle correnti necessari alla derivazione,<fig-carico>,1.4.3,16,12,sì,controllata nel PDF
+scale,02-01,47,Grafico a scale doppie,sì,Rende superfluo il pannello a sole percentuali,<fig-scale>,1.5.1,17,13,sì,controllata nel PDF
+scarto,02-01,48,Indicazione e riferimento,sì,Distingue le due letture dello scostamento,<fig-scarto>,1.5.2,18,14,sì,controllata nel PDF
+cicli,02-01,50,Isteresi e ripetibilità,sì,Discrimina ciclo e verso,<fig-cicli>,1.5.3,19,15,sì,controllata nel PDF
+gradini,02-01,51,Linearità e risoluzione,sì,Separa soglia e passo verticale,<fig-gradini>,1.5.4,20,16,sì,controllata nel PDF
+guscio,02-01,61,Cella a sei assi,sì,Evidenzia il percorso della forza,<fig-guscio>,1.6.1,22,17,sì,controllata nel PDF
+sonda,02-01,59,Dito e immagine interna,sì,Distingue vista esterna e marcatori,<fig-sonda>,1.6.2,23,18,sì,controllata nel PDF
+campi,02-01,62,Campi e densità,sì,Ritaglio delle due colonne grafiche e traduzione ragionata dei quattro profili,<fig-campi>,1.6.3,24,19,sì,controllata nel PDF
+griglia,02-02,"68,69",Pista e strati della griglia CEA,sì,La seconda rappresentazione identifica anche le piazzole,<fig-griglia>,2.1.1,26,20,sì,controllata nel PDF
+gf,02-02,70,Pendenza ed esempio,sì,Lettura con scale e riscontro aritmetico,<fig-gf>,2.1.4,28,21,sì,controllata nel PDF
+ponte,02-02,71,Diagonale del ponte,sì,Fissa le polarità per la derivazione,<fig-ponte>,2.2,29,22,sì,controllata nel PDF
+nodi,02-02,72,Nodi e correnti,sì,Seconda lettura delle maglie,<fig-nodi>,2.2,29,23,sì,controllata nel PDF
+ponti,02-02,77,Quattro configurazioni del ponte,sì,"Confronto degli indici, stesso pannello a p. 78",<fig-ponti>,2.2.3,31,24,sì,controllata nel PDF
+compensa,02-02,81,Tassello di compensazione,sì,Confronto fra i carichi dei due pezzi,<fig-compensa>,2.3.2,33,25,sì,controllata nel PDF
+mezzo,02-02,82,Griglie sui due rami superiori,sì,Segni opposti in uscita,<fig-mezzo>,2.3.2,33,26,sì,controllata nel PDF
+duefili,02-02,"84,85",Quarto a due fili,sì,Percorso completo della corrente,<fig-duefili>,2.3.4,34,27,sì,controllata nel PDF
+trefili,02-02,86,Quarto a tre fili,sì,"Schema originale estratto senza sovrapposizioni, filo 3 sulla diagonale",<fig-trefili>,2.3.4,34,28,sì,controllata nel PDF
+quattromezzo,02-02,87,Mezzo a quattro fili,sì,Giunzione presso lo strumento,<fig-quattromezzo>,2.3.5,35,29,sì,controllata nel PDF
+tremezzo,02-02,88,Mezzo a tre fili,sì,Filo di misura 2 evidenziato nella fonte,<fig-tremezzo>,2.3.5,35,30,sì,controllata nel PDF
+ottofili,02-02,89,Ponte disteso a otto fili,sì,"Archetti e nodi, ripreso con formula a p. 90",<fig-ottofili>,2.3.6,35,31,sì,controllata nel PDF
+quattrointero,02-02,91,Ponte locale a quattro fili,sì,Caduta sui due conduttori di alimentazione,<fig-quattrointero>,2.3.7,36,32,sì,controllata nel PDF
+provino,02-02,93,Provino in trazione,sì,Confronto fra diametro e lunghezza,<fig-provino>,2.4.1,37,33,sì,controllata nel PDF
+sforzo,02-02,93,Curva tensione deformazione,sì,Lettura della pendenza e del campo lineare,<fig-sforzo>,2.4.1,37,34,sì,controllata nel PDF
+carichi,02-02,96,Carichi elementari,sì,Torsione distinta dalle flessioni,<fig-carichi>,2.4.2,38,35,sì,controllata nel PDF
+trazuno,02-02,98,Trazione 1,sì,Griglia singola,<fig-trazuno>,2.4.4,39,36,sì,controllata nel PDF
+trazdue,02-02,99,Trazione 2,sì,Tassello scarico,<fig-trazdue>,2.4.4,39,37,sì,controllata nel PDF
+traztre,02-02,100,Trazione 3,sì,Assi ortogonali,<fig-traztre>,2.4.4,40,38,sì,controllata nel PDF
+trazquattro,02-02,101,Trazione 4,sì,Due compensatrici,<fig-trazquattro>,2.4.4,40,39,sì,controllata nel PDF
+trazcinque,02-02,102,Trazione 5,sì,Rami opposti con la stessa orientazione,<fig-trazcinque>,2.4.4,40,40,sì,controllata nel PDF
+flessuno,02-02,104,Flessione 1,sì,Longitudinali adiacenti nel circuito,<fig-flessuno>,2.4.5,41,41,sì,controllata nel PDF
+flessdue,02-02,105,Flessione 2,sì,Ordine delle trasversali,<fig-flessdue>,2.4.5,41,42,sì,controllata nel PDF
+flesstre,02-02,106,Flessione 3,sì,Raddoppio su entrambe le facce,<fig-flesstre>,2.4.5,41,43,sì,controllata nel PDF
+tubo,02-02,108,Tubo e sezione,sì,"Diametri esterno e interno, ripresa pp. 109 e 112",<fig-tubo>,2.4.6,42,44,sì,controllata nel PDF
+viste,02-02,110,Griglie sulle due facce del tubo,sì,Controllo della direzione dei tratti sensibili,<fig-viste>,2.4.6,42,45,sì,controllata nel PDF
+pontetubo,02-02,111,Numerazione delle resistenze,sì,Ripreso qui il circuito comune agli otto casi,<fig-pontetubo>,2.4.6,42,46,sì,controllata nel PDF
+daq,02-02,"115,117",Catena di acquisizione,sì,La versione evidenziata mostra anche la posizione del condizionamento,<fig-daq>,2.5.1,44,47,sì,controllata nel PDF
+repliche,02-02,116,Spettro e campionamento,sì,Confronto di scale e distanza delle copie,<fig-repliche>,2.5.1,44,48,sì,controllata nel PDF
+pontezin,02-03,"120,121",Carico visto dalla sorgente,sì,La seconda pagina aggiunge la parentesi del carico piccolo,<fig-pontezin>,2.5.3,46,49,sì,controllata nel PDF
+follower,02-03,122,Inseguitore,sì,Percorso della retroazione unitaria,<fig-follower>,2.5.3,46,50,sì,controllata nel PDF
+opamp,02-03,124,Tre amplificatori,sì,Confronto morsetti e reti,<fig-opamp>,2.5.5,47,51,sì,controllata nel PDF
+maglieop,02-03,"125,126,127,128",Schema non invertente,sì,"Ripreso circuito senza titolo errato, percorsi colorati spiegati nel testo",<fig-maglieop>,2.5.5,48,52,sì,controllata nel PDF
+ina,02-03,129,Amplificatore a tre operazionali,sì,Individuazione dell'ordine dei segnali ai due stadi,<fig-ina>,2.5.7,49,53,sì,controllata nel PDF
+rumore,02-03,131,Rumore sulla retroazione,sì,Distinzione fra misura e uscita del processo,<fig-rumore>,2.6.1,50,54,sì,controllata nel PDF
+alias,02-03,131,Intersezione delle repliche,sì,Confronto con p. 116,<fig-alias>,2.6.1,50,55,sì,controllata nel PDF
+poli,02-03,132,Raggi e poli del quarto ordine,sì,"Cerchi letti con la formula della slide, croci non attribuite",<fig-poli>,2.6.3,52,56,sì,controllata nel PDF
+polinomi,02-03,131,Tabella dei coefficienti,sì,Confronto con prodotti delle radici per n da 1 a 8,<fig-polinomi>,2.6.4,52,57,sì,controllata nel PDF
+ordini,02-03,133,Risposta in frequenza e gradino,sì,Interpretazione delle tre scale e verifica del secondo ordine,<fig-ordini>,2.6.5,53,58,sì,controllata nel PDF
+butter,02-03,134,Filtro attivo invertente,sì,Riferimento anche per i due nodi evidenziati a pp. 135 e 136,<fig-butter>,2.6.6,54,59,sì,controllata nel PDF
+catena,02-03,140,Architettura di acquisizione,sì,"Una volta in apertura, evidenziazioni di pp. 141–142,148,153,155,159,161 discusse a parte",<fig-catena>,2.7.1,56,60,sì,controllata nel PDF
+ref5050,02-03,143,Riferimento e buffer,sì,"Stesso schema pp. 144–147, dicitura troncata in originale chiarita nel testo",<fig-ref5050>,2.7.2,57,61,sì,controllata nel PDF
+filtroingresso,02-03,149,Ponte e protezione,sì,"Ripreso alle pp. 150–152, tracciato ambiguo confrontato con la ricostruzione",<fig-filtroingresso>,2.7.5,58,62,sì,controllata nel PDF
+rete-simmetrica,02-03,151–152,Schema didattico nativo Typst,sì,"Ricostruzione da equazioni di modo, nessuna attribuzione del cablaggio reale",<fig-rete-simmetrica>,2.7.6,59,63,sì,controllata nel PDF
+ina333,02-03,154,INA333 con traslazione,sì,Distinzione riferimento e alimentazione,<fig-ina333>,2.7.7,60,64,sì,controllata nel PDF
+cascata,02-03,157,Parametri della cascata,sì,Riprodotto lo schema incompleto con avvertenza,<fig-cascata>,2.7.8,61,65,sì,controllata nel PDF
+poli4,02-03,158,Poli e fattori di secondo ordine,sì,Colore delle coppie associato alle due sezioni,<fig-poli4>,2.7.8,61,66,sì,controllata nel PDF
+adc-in,02-03,160,Rete RC davanti all'ADC,sì,Segnale e centraggio sui due ingressi,<fig-adc-in>,2.8.1,63,67,sì,controllata nel PDF
+delta-sigma,02-03,162,"Modulazione, filtro e decimazione",sì,Distingue frequenza interna e frequenza dei dati,<fig-delta-sigma>,2.8.2,64,68,sì,controllata nel PDF
+adc-spi,02-03,162,Catena interna fino al bus,sì,PGA e lettura dei dati,<fig-adc-spi>,2.8.2,64,69,sì,controllata nel PDF
+rumore-q,02-03,163,Spettro prima del sovracampionamento,sì,Stesso grafico a sinistra a p. 164,<fig-rumore-q>,2.8.3,65,70,sì,controllata nel PDF
+decima,02-03,164,Sovracampionamento e filtro digitale,sì,Confronto di banda e potenza residua,<fig-decima>,2.8.3,65,71,sì,controllata nel PDF
+polso,02-04,168,Collegamento e terne del polso,sì,Richiamata anche per le pp. 169–170 e 173–174,<fig-polso>,3.1.1,71,72,sì,controllata nel PDF
+barre,02-04,171,Croce di Malta e versi dei segnali,sì,Vista separata per identificare gli otto ponti,<fig-barre>,3.1.3,73,73,sì,controllata nel PDF
+croce,02-04,172,Matrice di calibrazione 6 per 8,sì,Tutti gli elementi non nulli confrontati con le sei equazioni,<fig-croce>,3.1.3,73,74,sì,controllata nel PDF
+errori-sensore,02-04,181,Origine fisica degli errori,sì,"Immagine incorporata senza sovrapposizioni, esempi distinti nel testo",<fig-errori-sensore>,3.2.4,77,75,sì,controllata nel PDF
+due-strade,02-04,192,Tecnologia e progetto,sì,Ramo destro evidenziato nella seconda versione della tavola di p. 191,<fig-due-strade>,3.2.8,79,76,sì,controllata nel PDF
+sens-assoluta,02-04,195,Condizionamento e sensibilità,sì,"Matrici lette e confrontate anche quantitativamente, stessa immagine a p. 196",<fig-sens-assoluta>,3.2.9,80,77,sì,controllata nel PDF
+proiezioni,02-04,202,Piano delle letture realizzabili,sì,"Figura comune anche alla 203, matrice di selezione scritta in Typst",<fig-proiezioni>,3.3.2,82,78,sì,controllata nel PDF
+ellissi-ls,03b utili,7,Curve di livello del costo,sì,Interpretazione della compensazione fra parametri,<fig-ellissi-ls>,3.3.4,84,79,sì,controllata nel PDF
+media-ls,03b utili,13,Scarti dalla media,sì,Base di confronto per la variabilità,<fig-media-ls>,3.3.6,85,80,sì,controllata nel PDF
+residui-ls,03b utili,14,Scarti dalla previsione,sì,Confronto con la previsione costante,<fig-residui-ls>,3.3.6,86,81,sì,controllata nel PDF
+anscombe,03b utili,16,Quartetto di Anscombe,sì,Quattro interpretazioni e rischio di carichi poco variati,<fig-anscombe>,3.3.7,86,82,sì,controllata nel PDF
+interpolante,03b utili,18,Cinque dati,sì,Interpolazione fra i nodi verificata su esempio distinto,<fig-interpolante>,3.3.8,87,83,sì,controllata nel PDF
+grado-ls,03b utili,17,"Gradi 1, 3 e 12",sì,Curvatura e oscillazioni al bordo,<fig-grado-ls>,3.3.8,88,84,sì,controllata nel PDF
+flesso,03b utili,21,Rendimenti decrescenti e flesso,sì,Ripresa del grafico di p. 20 con precisazione sul numero massimo,<fig-flesso>,3.3.8,88,85,sì,controllata nel PDF
+valida-ls,03b utili,19,Stima e validazione,sì,Distinguere il compromesso dal minimo della curva,<fig-valida-ls>,3.3.8,89,86,sì,controllata nel PDF
+errori-ls,02-04,205,Due contributi all'errore,sì,"Precisate le dimensioni, distinguendo proiezione e soluzione",<fig-errori-ls>,3.3.9,89,87,sì,controllata nel PDF
+nucleo,03,8–11,Due coppie di sottospazi in Typst,sì,Ricostruzione dalla dimostrazione per confrontare complementarità e ortogonalità,<fig-nucleo>,3.4.4,92,88,sì,controllata nel PDF
+mensola-tre,02-04,213,Mensola a tre griglie,sì,"Configurazione generale ripetuta fino a p. 224, evidenziati S1 e S2 da p. 215",<fig-mensola-tre>,3.5.1,95,89,sì,controllata nel PDF
+trave,03a utili,1,Vista laterale e distanze,sì,Risolta la prospettiva del disegno generale,<fig-trave>,3.5.1,95,90,sì,controllata nel PDF
+asse-neutro,03a utili,2,Trazioni e compressioni,sì,Segni sulle facce ricostruiti dalla curvatura,<fig-asse-neutro>,3.5.2,96,91,sì,controllata nel PDF
+colonne-trave,03a utili,4,Colonne della matrice,sì,Distinzione di forze e griglie,<fig-colonne-trave>,3.5.3,97,92,sì,controllata nel PDF
+salisbury,03b,226,Mano di Salisbury in presa,sì,Apertura del problema di forze interne,<fig-salisbury>,4.1.1,102,93,sì,controllata nel PDF
+tre-dita,03b,238,Cilindro con tre contatti,sì,"Stesso schema anche nelle pp. 230–236, mantenuti i riferimenti",<fig-tre-dita>,4.1.1,102,94,sì,controllata nel PDF
+cono-hf,03b,230,Cono locale,sì,Sezione circolare e semiangolo letti in dettaglio,<fig-cono-hf>,4.1.3,104,95,sì,controllata nel PDF
+cinque-giunti,03b,237,Due catene cinematiche e azione esterna,sì,"Interpretazione di basi, normali e tangenti senza dedurre il rango dal disegno",<fig-cinque-giunti>,4.1.8,107,96,sì,controllata nel PDF
+dito-interno,03b,246,Rivestimento separato e assemblato,sì,Architettura di misura interna,<fig-dito-interno>,4.2.1,109,97,sì,controllata nel PDF
+braccio-its,03b,247,Mensola con forza in punto ignoto,sì,Segni delle reazioni e origine della distanza,<fig-braccio-its>,4.2.1,109,98,sì,controllata nel PDF
+prima-its,03b,248,Guscio prima del contatto,sì,Confronto fra le due configurazioni,<fig-prima-its>,4.2.2,110,99,sì,controllata nel PDF
+dopo-its,03b,249,Area di contatto,sì,Corpo cedevole deformato,<fig-dopo-its>,4.2.2,110,100,sì,controllata nel PDF
+centroide,03b,251,Dalle trazioni alla coppia e forza nel centroide,sì,Stessa equivalenza nelle pp. 252–253,<fig-centroide>,4.2.2,111,101,sì,controllata nel PDF
+piano-its,03b,256,Piano e retta di supporto,sì,Interpretazione geometrica e integrale,<fig-piano-its>,4.2.3,112,102,sì,controllata nel PDF
+sezione-its,03b,257,Taglio del profilo nominale,sì,"Verso di e e normali n e n′, ripresa a p. 258",<fig-sezione-its>,4.2.4,113,103,sì,controllata nel PDF
+pelle-its,Approfondimenti 03b,29,Piano separatore e proiezioni,sì,Figura 2 del lavoro citato nella slide 259 per visualizzare anche il bordo del piano,<fig-pelle-its>,4.2.5,114,104,sì,controllata nel PDF
+attrito-its,03b,260,Calotta e pareti,sì,Il cono in alto nella slide è già illustrato nel § 4.1,<fig-attrito-its>,4.2.6,115,105,sì,controllata nel PDF
+riferimento-its,03b,261,Terna B e guscio dello strumento,sì,Distingue i sei canali dalla forma esterna,<fig-riferimento-its>,4.3.1,116,106,sì,controllata nel PDF
+bilancio-its,03b,"262,264,263",Azioni ai due poli,sì,Dettaglio ripetuto a illustrazione dei vincoli SF,<fig-bilancio-its>,4.3.1,116,107,sì,controllata nel PDF
+corda,03b,"272,273,275,276,277,274",Due candidati su superficie convessa,sì,Riferimento per i due prodotti scalari,<fig-corda>,4.3.4,118,108,sì,controllata nel PDF
+rientranza-its,03b,278,Due ingressi e due uscite,sì,Freccia della forza discussa e corretta a testo con esempio indipendente,<fig-rientranza-its>,4.3.5,119,109,sì,controllata nel PDF
+toolbox,03b,298,Schermata del Tactile Toolbox su un'interfaccia piana,sì,,<fig-toolbox>,4.6.1,124,110,nel testo,ritaglio e pagina PDF controllati a video
+loc-num,03b,300,"Punti nominali e ricostruiti, con distanza media e deviazione standard",sì,,<fig-loc-num>,4.6.1,124,111,nel testo,ritaglio e pagina PDF controllati a video
+thimble,03b,306,"Supporto interno (rosso), cella (blu) e supporto esterno (verde)",sì,,<fig-thimble>,4.6.3,125,112,nel testo,ritaglio e pagina PDF controllati a video
+deform-its,03b,322,Profilo nominale S(r) e profilo deformato S_d (r),sì,,<fig-deform-its>,4.7.1,127,113,nel testo,ritaglio e pagina PDF controllati a video
+fit,03b,330,Caratteristiche forza–penetrazione dei provini S0 e S20,sì,,<fig-fit>,4.7.3,128,114,nel testo,ritaglio e pagina PDF controllati a video
+soft-err,03b,332,"Errore medio per strategia, provino e legge di deformazione (blu lineare, arancio quadratica)",sì,,<fig-soft-err>,4.7.3,129,115,nel testo,ritaglio e pagina PDF controllati a video
+e-fotometrico,04-01,12,Schema di illuminazione e base di un sensore della famiglia GelSight,sì,,<fig-fotometrico>,5.2,133,116,nel testo,ritaglio e pagina PDF controllati a video
+e-oreo,04-01,13,"Contatto con un biscotto, immagine interna e superficie ricostruita",sì,,<fig-oreo>,5.2,133,117,nel testo,ritaglio e pagina PDF controllati a video
+e-marker,04-01,14,"Campi di spostamento dei marcatori per forza normale, forza di taglio, coppia nel piano e coppia di inclinazione. Le barre rosse indicano la scala, 0,5 o 0,1 mm",sì,,<fig-marker>,5.2,134,118,nel testo,ritaglio e pagina PDF controllati a video
+e-tactip,04-01,17,"Struttura del TacTip, confronto con la pelle glabra e integrazione in una mano",sì,,<fig-tactip>,5.3,134,119,nel testo,ritaglio e pagina PDF controllati a video
+e-merkel,04-01,18,"Spostamenti dei perni colorati secondo il taglio lungo x e y, campi a curve di livello e leva dei perni su un bordo",sì,,<fig-merkel>,5.3,135,120,nel testo,ritaglio e pagina PDF controllati a video
+e-slip,04-01,19,"Rilevazione dell'inizio dello scorrimento: prova sperimentale, campi prima e all'inizio dello scorrimento, spostamenti (px) e velocità (px per fotogramma) dei perni contro il numero di fotogramma",sì,,<fig-slip>,5.3,135,121,nel testo,ritaglio e pagina PDF controllati a video
+e-vincolo,04-01,37,Retta di vincolo nel piano delle velocità. Ogni suo punto spiega la stessa osservazione locale,sì,,<fig-vincolo>,5.6,137,122,nel testo,ritaglio e pagina PDF controllati a video
+e-normale,04-01,39,Decomposizione in componente di norma minima e componente libera,sì,,<fig-normale>,5.6,137,123,nel testo,ritaglio e pagina PDF controllati a video
+e-cubo,04-01,47,Cubo di campioni per la stima delle derivate,sì,,<fig-cubo>,5.7.2,138,124,nel testo,ritaglio e pagina PDF controllati a video
+e-filling,04-01,59,"Propagazione schematica dal bordo all'interno: in verde il flusso vincolato dai dati, in blu quello dedotto dalla regolarità",sì,,<fig-riempi>,5.8,140,125,nel testo,ritaglio e pagina PDF controllati a video
+e-risultati,04-01,61,"Traslazione di un motivo di (0,5; 1,0) pixel per intervallo: stime dopo 1, 4, 16 e 64 iterazioni (A–D)",sì,,<fig-risultati>,5.8,140,126,nel testo,ritaglio e pagina PDF controllati a video
+e-bordo,04-01,66,Campo vero e campo stimato con vincolo globale di regolarità presso il confine fra due oggetti,sì,,<fig-bordo>,5.9,141,127,nel testo,ritaglio e pagina PDF controllati a video
+e-rango,04-01,71,"Finestra con soli bordi verticali: gradienti paralleli, rango uno, infinite soluzioni su una retta",sì,,<fig-rango>,5.9.1,142,128,nel testo,ritaglio e pagina PDF controllati a video
+e-apparato,04-02,89,"Contatto sul polpastrello e apparato di indentazione con TacTip, provino e cella a sei assi",sì,,<fig-apparato>,5.13.1,144,129,nel testo,ritaglio e pagina PDF controllati a video
+e-casr,04-02,91,"CASR in funzione della forza (N), distribuzione dei valori per provino e curva di taratura fra d A\/d F e rigidezza",sì,,<fig-casr>,5.13.2,145,130,nel testo,ritaglio e pagina PDF controllati a video
+e-vsa,04-02,94,Muscoli antagonisti e attuatore a rigidezza variabile,sì,,<fig-vsa>,5.14.1,146,131,nel testo,ritaglio e pagina PDF controllati a video
+e-casr2,04-02,96,CASR con regolazione dell'impedenza: curve in funzione della forza e quartili per provino,sì,,<fig-casr2>,5.14.1,146,132,nel testo,ritaglio e pagina PDF controllati a video
+e-barbiere,04-02,108,"Rotazione del cilindro, campo di moto e flusso apparente",sì,,<fig-barbiere>,5.15,147,133,nel testo,ritaglio e pagina PDF controllati a video
+e-tattile,04-02,113,"Apparato e direzione percepita, in gradi rispetto al moto reale, in funzione dell'orientamento delle creste (30°–150°)",sì,,<fig-tattile>,5.16,148,134,nel testo,ritaglio e pagina PDF controllati a video
+e-deviazione,04-02,121,Traiettorie di un partecipante e deviazione angolare (gradi) per orientamento delle creste,sì,,<fig-deviazione>,5.16,148,135,nel testo,ritaglio e pagina PDF controllati a video
+e-guanto,04-02,123,A: angolo di moto medio per orientamento. B: pendenze individuali e di gruppo,sì,,<fig-guanto>,5.16,149,136,nel testo,ritaglio e pagina PDF controllati a video
+e-kalman,04-02,125,Schema di predizione e correzione con misura visuo-tattile combinata,sì,,<fig-kalman>,5.17.1,149,137,nel testo,ritaglio e pagina PDF controllati a video
+e-robot,04-02,142,"Architettura robotica: braccio, stima del flusso tattile, filtro di Kalman e controllo predittivo",sì,,<fig-robot>,5.18,151,138,nel testo,ritaglio e pagina PDF controllati a video
+e-traiettoria,04-03,146,"Traiettoria dell'organo terminale nel piano orizzontale: ascisse Y e ordinate X in metri, con le direzioni del bersaglio reale (rosso) e virtuale (verde)",sì,,<fig-traiettoria>,5.18.1,151,139,nel testo,ritaglio e pagina PDF controllati a video
+e-skinsource,04-03,148,"Punti di stimolo e misura, risposte nel tempo (0–100 ms) e in frequenza (fino a 800 Hz), mappe di attenuazione in dB e struttura dello strumento",sì,,<fig-skinsource>,5.19,152,140,nel testo,ritaglio e pagina PDF controllati a video
+e-imu,04-03,155,"Accelerazioni, posizione e orientamento del polso in funzione del tempo; la finestra ingrandita mostra contatto e rimbalzo",sì,,<fig-imu>,5.20,153,141,nel testo,ritaglio e pagina PDF controllati a video
+e-primitive,04-03,157,Le 13 primitive di riassetto (D1–D13) per dito e direzione di contatto sulle falangi distali,sì,,<fig-primitive>,5.20,153,142,nel testo,ritaglio e pagina PDF controllati a video
+e-architettura,04-03,167,"Classificatore (YOLOv2, selettore, Inception-v3, strati densi, SoftMax), primitive anticipatorie e reattive e sistema fisico con IMU e webcam",sì,,<fig-architettura>,5.21,154,143,nel testo,ritaglio e pagina PDF controllati a video
+e-confusione,04-03,177,"Matrice di confusione normalizzata: righe etichetta vera, colonne predetta",sì,,<fig-confusione>,5.21.1,155,144,nel testo,ritaglio e pagina PDF controllati a video
+e-arapi,04-03,198,"Flusso dei segnali, architetture del classificatore e del predittore, apparato e oggetti",sì,,<fig-arapi>,5.22,156,145,nel testo,ritaglio e pagina PDF controllati a video
+e-bimano,04-03,202,"Predizione con rete ricorrente, ripresa bimanuale e tipi di scorrimento (centrale e laterale) per presa dall'alto e laterale",sì,,<fig-bimano>,5.22,156,146,nel testo,ritaglio e pagina PDF controllati a video
+f-ellissoide,,,Ellissoide con i semiassi ridotti della deformazione misurata otticamente,sì,,<fig-f-ellissoide>,6.1,161,147,nel testo,ritaglio e pagina PDF controllati a video
+f-supporto,,,Supporto in ABS stampato in 3D che unisce schermo del TacTip e sensore forza/momento,sì,,<fig-f-supporto>,6.1,161,148,nel testo,ritaglio e pagina PDF controllati a video
+f-catena,05,13,"Catena completa: elaborazione e inseguimento dei perni, densità gaussiana, stima di Delta d, soluzione ITS in forma chiusa",sì,,<fig-f-catena>,6.1,161,149,nel testo,ritaglio e pagina PDF controllati a video
+f-cono,05,19,Ogni pixel di bordo è compatibile con un cono di cerchi nello spazio dei parametri,sì,,<fig-f-cono>,6.2,162,150,nel testo,ritaglio e pagina PDF controllati a video
+f-voti,05,20,Votazione nell'accumulatore tridimensionale,sì,,<fig-f-voti>,6.2,162,151,nel testo,ritaglio e pagina PDF controllati a video
+f-centri,05,25,"Dai cerchi accettati alle posizioni iniziali (u_m^((0)),v_m^((0)))=(hat(a)_m,hat(b)_m)",sì,,<fig-f-centri>,6.2,163,152,nel testo,ritaglio e pagina PDF controllati a video
+f-gkd,05,27,"Dai centri alla densità e alle tre uscite: punto, regione e «volume di deformazione»",sì,,<fig-f-gkd>,6.3.2,164,153,nel testo,ritaglio e pagina PDF controllati a video
+f-taratura,05,31,Spostamento della superficie (mm) in funzione del volume di deformazione; punti sperimentali e legge di potenza,sì,,<fig-f-taratura>,6.4.1,164,154,nel testo,ritaglio e pagina PDF controllati a video
+f-prova,05,30,"Robot, protocollo e geometria del polpastrello: semiassi a=""15,11"", b=""18,49"", c=""4,74"" mm",sì,,<fig-f-prova>,6.4.2,165,155,nel testo,ritaglio e pagina PDF controllati a video
+f-errori,05,32,Norma dell'errore del centroide (mm) per le quindici combinazioni posizione–profondità e posizioni stimate sulla superficie,sì,,<fig-f-errori>,6.4.2,165,156,nel testo,ritaglio e pagina PDF controllati a video
+f-circuito,,,"Giunto di misura, giunti di riferimento a T_F, fili di rame e strumento a T_L",sì,,<fig-f-circuito>,6.5.1,166,157,nel testo,ritaglio e pagina PDF controllati a video
+f-caratteristiche,06,30,"Caratteristiche statiche E(T_C,0) in mV per J, K e T: ricostruzione schematica dichiarata dalla slide",sì,,<fig-f-caratteristiche>,6.6,167,158,nel testo,ritaglio e pagina PDF controllati a video
+f-ponte,06,39,Ponte con sonda R(T) e resistore di bilanciamento R_S,sì,,<fig-f-ponte>,6.7.1,168,159,nel testo,ritaglio e pagina PDF controllati a video
+f-termistori,06,46,"A sinistra resistenza in scala logaritmica (la tacca n indica 10^n Ω) per due modelli; a destra NTC da 100 Ω, 1 kΩ e 5 kΩ a 25 °C confrontati con una Pt100. Curve schematiche",sì,,<fig-f-termistori>,6.8,169,160,nel testo,ritaglio e pagina PDF controllati a video
+f-riflesso,,,Zone termiche e riflessi di ritrazione in una pelle elettronica: temperatura (°C) nel tempo (s),sì,,<fig-f-riflesso>,6.9,170,161,nel testo,ritaglio e pagina PDF controllati a video
+f-fbg,,,Principio del reticolo di Bragg: la variazione di temperatura sposta il picco riflesso di Delta lambda_B,sì,,<fig-f-fbg>,6.9,171,162,nel testo,ritaglio e pagina PDF controllati a video
+f-ionogel,07,11,"Preparazione per colata da soluzione (PVA, PVP e lattato di colina) e degradazione in soluzione salina tamponata in pochi minuti",sì,,<fig-f-ionogel>,6.10,171,163,nel testo,ritaglio e pagina PDF controllati a video
+f-trazione,07,12,Sforzo (kPa) in funzione della deformazione (%) fino a rottura per diversi provini,sì,,<fig-f-trazione>,6.10.1,172,164,nel testo,ritaglio e pagina PDF controllati a video
+f-corrente,07,13,(D) corrente con gradini di tensione alternata a 1 kHz; (E) stessi gradini in continua; (F) caratteristica corrente–tensione,sì,,<fig-f-corrente>,6.10.1,172,165,nel testo,ritaglio e pagina PDF controllati a video
+f-resistenza,07,14,(G) variazione relativa di resistenza per gradini da ambiente a 70 °C e ritorno; (H) cicli a 7 °C; (J) valori in funzione della temperatura,sì,,<fig-f-resistenza>,6.10.1,173,166,nel testo,ritaglio e pagina PDF controllati a video
+f-caratt,07,15,"Dispositivo e caratterizzazione: curve statiche, rumore, transitori, ripetibilità e sensibilità alla forza",sì,,<fig-f-caratt>,6.10.2,173,167,nel testo,ritaglio e pagina PDF controllati a video
+f-transitori,07,16,"(A) uscita in V al contatto con alluminio, vetro e legno a 7 °C; (B) derivata prima",sì,,<fig-f-transitori>,6.11.1,174,168,nel testo,ritaglio e pagina PDF controllati a video
+f-materiali,07,19,"Matrice di confusione per alluminio, legno, plastica e vetro (30 prove ciascuno) e segnali con le derivate",sì,,<fig-f-materiali>,6.11.2,175,169,nel testo,ritaglio e pagina PDF controllati a video
+anello,,,"Postazione operatore, barriera e postazione remota; _master_ e _slave_",sì,,<fig-anello>,7.1,178,170,nel testo,ritaglio e pagina PDF controllati a video
+g-architetture,08,15,Dal controllo diretto al controllo supervisivo: l'autonomia del teleoperatore cresce da sinistra a destra,sì,,<fig-g-arch>,7.2,179,171,nel testo,ritaglio e pagina PDF controllati a video
+g-telesensore,08,22,"Anello predittivo in simulazione (in alto), base comune del modello del mondo (al centro) e anello reale con autonomia locale (in basso)",sì,,<fig-g-tsp>,7.2.1,180,172,nel testo,ritaglio e pagina PDF controllati a video
+g-rimbalzo,08,48,"Rimbalzo al contatto: la forza arriva in ritardo, l'operatore corregge troppo, il robot si stacca e urta di nuovo",sì,,<fig-g-rimbalzo>,7.3,181,173,nel testo,ritaglio e pagina PDF controllati a video
+g-blocchi,08,38,"G_1 trasmette il moto, G_2 la forza; Z_e è l'ambiente, Z_h l'operatore",sì,,<fig-g-blocchi>,7.3.1,181,174,nel testo,ritaglio e pagina PDF controllati a video
+nyquist,08,45,"Margine di guadagno (a sinistra, attraversamento del semiasse reale negativo) e margine di fase (a destra, punto di modulo unitario). Assi: parte reale e immaginaria",sì,,<fig-nyquist>,7.4,182,175,nel testo,ritaglio e pagina PDF controllati a video
+g-guadagno,08,46,Due guadagni a confronto; la curva più grande circonda -1,sì,,<fig-g-guadagno>,7.4.1,183,176,nel testo,ritaglio e pagina PDF controllati a video
+g-ritardo,08,47,G(s)=10 e^(-s T)\/((s+1)(s+2)(s+3)) per T=0 (blu) e T=2 s (arancio),sì,,<fig-g-ritardo>,7.4.2,183,177,nel testo,ritaglio e pagina PDF controllati a video
+g-molla,08,53,"La molla restituisce al più l'energia immagazzinata: con E(0)=10 J sono ammessi 2, 5 o 10 J, non 15",sì,,<fig-g-molla>,7.6,185,178,nel testo,ritaglio e pagina PDF controllati a video
+g-mollasmorz,08,68,Accoppiamento posizione–posizione come molla K e smorzatore B fra le estremità,sì,,<fig-g-pp>,7.8,186,179,nel testo,ritaglio e pagina PDF controllati a video
+porte,08,92,Rete master–canale–slave con sorgenti esogene e impedenze di operatore e ambiente,sì,,<fig-porte>,7.12,188,180,nel testo,ritaglio e pagina PDF controllati a video
+h-posizione,09,22,Il PO legge in tempo reale le quattro grandezze alle due porte del controllore bilaterale e ne accumula la potenza,sì,,<fig-h-po>,8.3,194,181,nel testo,ritaglio e pagina PDF controllati a video
+pc,09,14,"Due controllori di passività in serie, con causalità di impedenza",sì,,<fig-pc>,8.3,195,182,nel testo,ritaglio e pagina PDF controllati a video
+h-casi,09,42,"Tavola riassuntiva dei casi: condizioni sul saldo e sulle potenze, controllore da attivare e coefficienti. Le frecce rosse indicano energia uscente dalla rete",sì,,<fig-h-casi>,8.5,197,183,nel testo,ritaglio e pagina PDF controllati a video
+h-canale,09,45,Canale a due porte con ritardo di andata e di ritorno,sì,,<fig-h-canale>,8.6,198,184,nel testo,ritaglio e pagina PDF controllati a video
+h-serbatoi,09,52,"Architettura a due livelli: sopra il canale informativo fra i livelli di trasparenza, sotto il canale energetico fra i due serbatoi",sì,,<fig-h-serbatoi>,8.7,199,185,nel testo,ritaglio e pagina PDF controllati a video
+h-sostituzione,09,58,Teleoperazione con retroazione cinestetica (sinistra) e con sostituzione cutanea (destra): nel secondo caso il ramo di ritorno non agisce sul giunto del master,sì,,<fig-h-sost>,8.8,200,186,nel testo,ritaglio e pagina PDF controllati a video
+h-indossabili,09,60,"Dispositivo a terra (a), esoscheletro vincolato al corpo (b), dispositivo sul polpastrello (c)",sì,,<fig-h-indoss>,8.8,200,187,nel testo,ritaglio e pagina PDF controllati a video
+h-exvivo,09,72,"Indentazione di campioni uterini ex vivo e curve forza–affondamento per due uteri (U1, U2): ascissa in mm, ordinata in N",sì,,<fig-h-exvivo>,8.9,201,188,nel testo,ritaglio e pagina PDF controllati a video
+h-palpazione,09,73,"Il master comanda l’affondamento, lo slave indenta il provino e misura la forza; la rigidezza stimata e scalata pilota il ditale",sì,,<fig-h-palpazione>,8.9,202,189,nel testo,ritaglio e pagina PDF controllati a video
+h-cutaneo,09,79,La differenza fra coppia richiesta e coppia ammessa è convertita da g nel comando cutaneo,sì,,<fig-h-cutaneo>,8.10,203,190,nel testo,ritaglio e pagina PDF controllati a video
+h-addestramento,09,82,Vincoli virtuali di regione proibita (sinistra) e controllo di passività (destra),sì,,<fig-h-addestr>,8.11,203,191,nel testo,ritaglio e pagina PDF controllati a video
+h-commutazione,09,86,Controllo di passività a commutazione: la forza restituita dipende dalla distanza d rispetto alla soglia c,sì,,<fig-h-commut>,8.11,204,192,nel testo,ritaglio e pagina PDF controllati a video
+h-validazione,09,87,"Mappa delle forze nel piano X–Z (assi in m, colore in N), forze comandate e misurate nel tempo, traiettoria lungo X con le fasce del vincolo",sì,,<fig-h-valid>,8.12,205,193,nel testo,ritaglio e pagina PDF controllati a video
+h-pneumatico,09,92,"Il servomotore con albero a camme è sostituito da una sacca di silicone gonfiata da una pompa esterna, che solleva il telaio",sì,,<fig-h-pneum>,8.13,206,194,nel testo,ritaglio e pagina PDF controllati a video
+h-rigidezza,09,95,"Taratura: rigidezza in modo attivo al variare di theta (sinistra, mm e N) e spostamento in funzione della pressione in modo passivo (destra)",sì,,<fig-h-rigid>,8.13,207,195,nel testo,ritaglio e pagina PDF controllati a video
+h-gonfiaggio,09,94,"Errore di pressione, controllore PI con saturazione, comando PWM della pompa e logica dell’elettrovalvola",sì,,<fig-h-gonf>,8.13,208,196,nel testo,ritaglio e pagina PDF controllati a video
+h-bode,09,96,"Modulo del modello identificato: ascissa in rad/s (logaritmica), ordinata in dB",sì,,<fig-h-bode>,8.13,208,197,nel testo,ritaglio e pagina PDF controllati a video
+ciclo,09,116,"Sette fasi, dai sensori articolari (1) all’amplificatore (7)",sì,,<fig-ciclo>,8.16,210,198,nel testo,ritaglio e pagina PDF controllati a video
+ihip,09,126,L’IHIP non si può scegliere con la sola distanza: in P_4 il punto più vicino è sulla faccia laterale,sì,,<fig-ihip>,8.16,211,199,nel testo,ritaglio e pagina PDF controllati a video
+h-parete,09,132,"Posizione reale dell’avatar dentro la parete, posizione ideale sul bordo e forza di reazione",sì,,<fig-h-parete>,8.17,212,200,nel testo,ritaglio e pagina PDF controllati a video
+casi,01,4,Quattro casi di progetto,no,"Conservati come casi verbali, fotogrammi senza protocollo",,,,,vedi motivo,solo fonte
+blocco,01,7,Manipolazione con sensibilità modificata,no,"Interpretazione qualitativa, fotogrammi senza dati temporali",,,,,vedi motivo,solo fonte
+discipline,01,9,Due ambiti dell'aptica,no,Distinzione ripresa in fig-aptica,,,,,vedi motivo,solo fonte
+evoluzione,02-01,"2,3,7",Successione di telecamere e mani,no,Illustrazione introduttiva senza scala cronologica,,,,,vedi motivo,solo fonte
+raccolta,02-01,6,"Teleoperazione, raccolta e collaborazione",no,Esempi descritti nel testo senza inferire dati,,,,,vedi motivo,solo fonte
+lettura,02-01,8,CCD e CMOS,no,"Meccanismi di lettura descritti, nessun circuito da dimensionare",,,,,vedi motivo,solo fonte
+canali,02-01,9,Segnali tattili,no,Confronto fisico sviluppato in testo ed esempio,,,,,vedi motivo,solo fonte
+azione,02-01,10,"Azione, contatto e retroazione",no,Anello spiegato con il frutto,,,,,vedi motivo,solo fonte
+progetto,02-01,11,Compromessi meccanici,no,Discussione esplicita di tutti i riquadri,,,,,vedi motivo,solo fonte
+colore,02-01,17,Dallo spettro alla terna,no,Descrizione verbale delle tre componenti,,,,,vedi motivo,solo fonte
+corpo,02-01,"25,26",Schema di intelligenza incarnata e mani morbide,no,Percorso e due dispositivi spiegati in prosa,,,,,vedi motivo,solo fonte
+morbido,02-01,"28,36",Mano e stimoli termomeccanici,no,Esempi evocativi trattati in prosa,,,,,vedi motivo,solo fonte
+strati,02-01,"32,33",Cute pelosa e glabra,no,"Anatomia descritta, preferita la sezione glabra di p. 34",,,,,vedi motivo,solo fonte
+retta,02-01,52,Pendenza e intercetta,no,Stesso ciclo discusso con le figure di pp. 48 e 50,,,,,vedi motivo,solo fonte
+albero,02-01,57–63,Classificazione di Dahiya,no,Riorganizzata nella tabella 3 per mostrare i due assi,,,,,vedi motivo,solo fonte
+tocco,02-01,58,Shadow Hand e scheda di prova,no,"Set point e oggetti trascritti, nessuna curva ricavabile",,,,,vedi motivo,solo fonte
+penna,02-02,66,Presa con mano robotica,no,"Caso discusso in apertura, la foto non dà grandezze misurate",,,,,vedi motivo,solo fonte
+bilaterale,02-02,67,Interazione attraverso la barriera,no,Percorsi descritti in apertura e schema rinviato al capitolo G,,,,,vedi motivo,solo fonte
+asta,02-02,68,Lunghezza iniziale e deformata,no,"Lettura degli estremi nel testo, griglia mostrata a p. 69",,,,,vedi motivo,solo fonte
+quadro-cavi,02-02,83,Cinque collegamenti,no,Sostituito dagli schemi di dettaglio delle pagine seguenti,,,,,vedi motivo,solo fonte
+class-polso,02-04,167,Classificazione del tatto,no,"Ramo intrinseco esplicitato, albero già discusso in A",,,,,vedi motivo,solo fonte
+riga-doppia,02-04,198,Riquadro attorno alle righe ripetute,no,Matrici riscritte e confrontate con la p. 197,,,,,vedi motivo,solo fonte
+flusso-reg,03b utili,"2,22",Cinque fasi della modellazione,no,Passi esplicitati nel testo,,,,,vedi motivo,solo fonte
+nuvola-reg,03b utili,"3,5,6","Tendenza, retta e residui",no,Stessa serie confrontata in media-ls e residui-ls,,,,,vedi motivo,solo fonte
+retta-reg,03b utili,11,Cinque campioni e loro retta,no,Tabella numerica con previsioni e scarti in mV,,,,,vedi motivo,solo fonte
+schema-m,03,4–15,Riquadri sui passaggi SVD,no,"Formule riscritte con ipotesi e passaggi, confronto anche con 02-04 p. 209",,,,,vedi motivo,solo fonte
+schema-ls,03,20–25,Due termini colorati e limite finale,no,"Ordine dei passaggi seguito nel testo, confronto con 02-04 pp. 210–212",,,,,vedi motivo,solo fonte
+class-its,03b,"226,227,243",Classificazione di Dahiya e fotografie dei sensori,no,"Rami evidenziati discussi nel testo, schema del guscio già nel capitolo A",,,,,vedi motivo,solo fonte
