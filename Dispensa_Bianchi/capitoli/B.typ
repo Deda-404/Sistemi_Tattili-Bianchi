@@ -784,8 +784,8 @@ Le due linee trasportano sia il piccolo segnale differenziale sia disturbi. Un d
 Per evitare ambiguità chiamiamo $R$ la resistenza *di ciascun ramo*, qui 100 Ω. A valle di ciascuna resistenza assumiamo un condensatore $C_"CM"=1$ nF verso massa. Fra i due nodi d'uscita si trova $C_D=10$ nF. Supponiamo ingressi dell'amplificatore a impedenza infinita e sorgenti ideali. Indichiamo con $u_1,u_2$ le tensioni prima delle resistenze e con $v_1,v_2$ quelle dopo le resistenze.
 
 *Ricostruzione nodale.* Con condizioni iniziali nulle, la corrente in arrivo su ciascun nodo alimenta il suo condensatore verso massa e quello fra i due fili. Le due correnti nel condensatore trasversale sono opposte,
-$ (u_1-v_1)/R=s C_"CM" v_1+s C_D(v_1-v_2), quad
- (u_2-v_2)/R=s C_"CM" v_2+s C_D(v_2-v_1) . $ <nodi-emi>
+$ (u_1-v_1)/R=s C_"CM" v_1+s C_D (v_1-v_2), quad
+ (u_2-v_2)/R=s C_"CM" v_2+s C_D (v_2-v_1) . $ <nodi-emi>
 Sottraiamo le equazioni. Ponendo $u_d=u_1-u_2$ e $v_d=v_1-v_2$ resta $(u_d-v_d)/R=s(C_"CM"+2 C_D)v_d$. Sommiamole invece e dividiamo per due. Con $u_c=(u_1+u_2)/2$ e $v_c=(v_1+v_2)/2$ resta $(u_c-v_c)/R=s C_"CM" v_c$. Isolando le uscite troviamo due passa-basso del primo ordine,
 $ v_d/u_d=1/(1+s R(2 C_D+C_"CM")), quad
  v_c/u_c=1/(1+s R C_"CM") . $ <modi-emi>
