@@ -395,68 +395,268 @@ Poniamo $bold(p)=(-2,0,0)^T$ N e $bold(q)=bold(0)$. La compressione è 2 N in en
 
 La distinzione della p. 279 ha una conseguenza operativa. Prima si cercano i candidati, poi si controllano la superficie, il bilancio di momento e la compressione. Su un corpo convesso, se un candidato supera i controlli, la ricerca di un secondo centroide è superflua. Resta da costruire un metodo per ottenere il primo.
 
-== Soluzione analitica sull’ellissoide
-#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 280-291 / loc. 55-66")
+== Soluzione analitica sull’ellissoide <sec-ellissoide>
+#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 280–291 / loc. 55–66. Confronto con la guida del laboratorio 03f.")
 
-Si scelgano assi principali, origine nel centro e $A="diag"(1/alpha,1/beta,1/gamma)$ positiva definita. Con $R>0$ i semiassi sono $R alpha,R beta,R gamma$. A p. 283 i tre coefficienti diagonali sono positivi e al più unitari, una scelta che si può ottenere riscalando insieme $A$ e $R$. La sfera ha $A=I$. Mandare un semiasse all’infinito porta a un cilindro, due a un limite piano per ciascun ramo. In tali limiti non si può usare l’inversa di $A$.
-$ S(c)=c^T A^2 c-R^2, quad Gamma=K A^2-S(f), quad Gamma c=m, quad det Gamma=K(K^2 D^2+norm(A f)^2). $ <ellisse>
-Qui $D=det A$ e $S(f)$ nella matrice indica il prodotto vettoriale di @polo. Infatti $nabla S=2 A^2 c$ e $c times f=-S(f)c$. Per $u=f^T m!=0$ la torsione è non nulla. Invertendo il sistema di p. 287,
-$ c=(K^2 D^2 A^(-2)m+K (A^2 f) times m+u f)/(K(K^2 D^2+norm(A f)^2)). $ <centro>
-Si impone ora $norm(A c)^2=R^2$. Il termine trasversale è ortogonale agli altri due dopo la trasformazione, poiché $A(A^2 f times m)=D (A f times A^(-1)m)$. Perciò il suo quadrato vale $D^2(norm(A f)^2 norm(A^(-1)m)^2-u^2)$. Espandendo e semplificando il fattore comune si trova
-$ D^2 R^2 K^4-sigma K^2-u^2=0, quad sigma=D^2 norm(A^(-1)m)^2-R^2 norm(A f)^2 . $ <biquad>
-Le due soluzioni in $K^2$ hanno prodotto negativo. Si tiene quella positiva. Da $u=f^T q=K f^T A^2 c$ e compressione, $K$ ha segno opposto a $u$.
-$ K=(-"sign"(u))/(sqrt(2) R D) sqrt(sigma+sqrt(sigma^2+4D^2 R^2 u^2)), quad n=(A^2 c)/norm(A^2 c). $ <radice>
-Per $u=0$ e compressione stretta $K=0$. @centro diventa singolare. Prendendo $f times m=f times (c times f)$ si ricava la componente di $c$ ortogonale a $f$. Il resto è lungo la retta d’azione.
-$ c=c_0+t f, quad c_0=(f times m)/norm(f)^2, quad norm(A f)^2 t^2+2 c_0^T A^2 f t+norm(A c_0)^2-R^2=0 . $ <asse>
-Una radice reale non basta. Si sceglie l’intersezione entrante, con $f^T n<0$. Una tangenza non soddisfa la disuguaglianza stretta. La forza nulla non definisce l’asse.
-== Soluzione iterativa e dispositivi
-#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 292-320 / loc. 67-95")
+=== Perché proprio l’ellissoide
 
-Per una superficie differenziabile generica si cercano gli zeri del residuo $g(x)$ con $x=(c_1,c_2,c_3,K/2)^T$. Le prime tre righe sono $x_4 nabla S+c times f-m$, la quarta è $S(c)$. La p. 294 discute Newton–Raphson, costo e cattivo condizionamento per piccole torsioni, e propone il rilassamento. La convergenza è locale e dipende da inizializzazione e passo. Va controllata anche l’ammissibilità fisica.
-*Derivazione ricostruita.* Per distinguere i due metodi di p. 294, indichiamo con $J_g$ la matrice delle derivate delle quattro equazioni rispetto alle quattro incognite. Troncando Taylor a $g(x+d) approx g(x)+J_g(x)d$ si può imporre l’annullamento del modello lineare oppure cercare una direzione che riduca il costo $L=g^T g/2$.
-$ J_g d_"N"=-g, quad nabla L=J_g^T g, quad d_"G"=-eta J_g^T g . $ <newton>
-Il primo sistema determina un passo unico se $J_g$ è invertibile. Per il secondo, $nabla L^T d_"G"=-eta norm(J_g^T g)^2$ è negativo se $eta>0$ e il gradiente è diverso da zero. Questo vale al primo ordine. Un passo finito troppo grande può far crescere il costo. Le tre equazioni di momento e quella geometrica hanno scale diverse. La fonte non fissa una normalizzazione comune, né una regola universale per il passo.
-#nota("Controllo dei segni")[A p. 293 la terza riga scalare appare come $x_4 partial S/partial x_3-f_1 x_2+f_2 x_1-m_3$. È proprio la componente $z$ del prodotto $c times f$. Nella formulazione deformabile di p. 326 il moltiplicatore del gradiente è scritto $K$ invece di $K/2$. Il fattore va assorbito nella definizione del parametro.]
+Nel paragrafo precedente abbiamo stabilito che, su un corpo convesso e regolare, il centroide compatibile con le misure è uno solo. Manca un procedimento per calcolarlo. Le quattro equazioni di @ridotto-its sono non lineari per una superficie generica. Esiste però una famiglia abbastanza ricca per approssimare molti polpastrelli, per la quale tutto si riduce a un'equazione di secondo grado. Scegliamo gli assi della terna $B$ coincidenti con gli assi principali e l'origine nel centro. La superficie è
+$ S(bold(r))=bold(r)^T A^T A bold(r)-R^2=0, quad A="diag"(1/alpha,1/beta,1/gamma) , $
+dove $R>0$ è un fattore di scala introdotto per comodità. Poiché $A$ è diagonale, $A^T A=A^2$. Ponendo due coordinate a zero si legge subito che i semiassi sono $R alpha$, $R beta$, $R gamma$. Le slide richiedono $0<1\/alpha,1\/beta,1\/gamma<=1$, cioè $A$ definita positiva con coefficienti al più unitari. Non è una restrizione geometrica, perché moltiplicando $A$ e $R$ per la stessa costante la superficie non cambia.
 
-Il Tactile Toolbox di p. 296 acquisisce un sensore a sei assi, visualizza il contatto e contempla stime di attrito statico lineare e torsionale. Per l’interfaccia 46 × 46 mm di p. 300, i punti nominali e ricostruiti sono confrontati nel piano $x,y$ in mm. In ordine da 1 a 8 le distanze medie in mm sono 1,06, 0,86, 0,72, 1,17, 0,81, 0,83, 0,77 e 0,88. Le deviazioni standard sono 0,21, 0,13, 0,16, 0,01, 0,056, 0,083, 0,042 e 0,14 mm. Sono dati delle slide.
+La p. 284 elenca tre casi particolari. La sfera ha $A=I$. Il cilindro attorno a $z$ si ottiene per $gamma->infinity$, cioè $1\/gamma->0$, con $alpha=beta=1$. Per il piano la slide mostra $A="diag"(1\/gamma,1\/gamma,1)$ con $gamma->infinity$. Restano allora $z^2=R^2$, due piani paralleli, dei quali si usa quello del sensore. In questi limiti $A$ diventa singolare e le formule che contengono $A^(-1)$ non sono più utilizzabili. Il codice del laboratorio tratta infatti cilindro e piano con funzioni separate.
 
-Il manipolando strumentato usa 3+1 sensori e compensa gli offset al variare della posa per studiare prese con superfici di diversa rigidezza. Nel ditale ThimbleSense il carico passa dal supporto esterno al sensore e a quello interno. L’intercapedine da 1 mm evita un percorso meccanico parallelo. La p. 306 indica 9,1 g per il solo sensore. La p. 307 riporta ATI Nano 17, 35 N, 250 N mm e 22 g complessivi, con pareti da 1 e 0,5 mm. Il disegno quota 42, 22 e 21 mm e indica Al 7075. I LED permettono il tracciamento. Gli esempi includono palla, uovo e bottiglia. Sulla Pisa/IIT SoftHand stringere indiscriminatamente rischia di rompere un oggetto fragile. Il controllo riflesso richiede informazione sullo scorrimento. Exosense introduce un esoscheletro passivo per ridurre la dipendenza dalla cattura ottica della posa.
-== Come cambia la stima su una superficie morbida?
-#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 321-333 / loc. 96-108")
+=== Dal sistema non lineare a un sistema lineare in $bold(c)$
 
-Un dito che si deforma molto può perdere localmente la convessità. Un centroide sul profilo indeformato può ancora localizzare la zona nelle ipotesi precedenti ma non riproduce automaticamente la nuova geometria. Le slide parametrizzano la deformazione con $Delta d=(Delta d_x,Delta d_y,Delta d_z)^T$ e una legge $f=h(Delta d)$. Chiamati $a_i$ i semiassi iniziali, si sostituiscono $a_i-Delta d_i$ purché positivi.
-$ S'(c;Delta d)=sum_(i=1)^3 c_i^2/(a_i-Delta d_i)^2-1=0, quad (f-h(Delta d))^T n=0 . $ <morbida>
-Con $A'="diag"(1/(a_1-Delta d_1),1/(a_2-Delta d_2),1/(a_3-Delta d_3))$ si recupera @ellisse con scala unitaria. Si può risolvere sul profilo scalato oppure minimizzare i residui di momento, superficie e proiezione normale con Levenberg–Marquardt. Il metodo ibrido usa la soluzione chiusa per inizializzare il secondo. Le cinque righe mostrate a p. 326 con sette componenti di stato non specificano da sole come vincolare tutte le deformazioni. Occorre chiarire la parametrizzazione effettiva.
+Calcoliamo il gradiente. Per una matrice $B$ qualsiasi vale $nabla (bold(r)^T B bold(r))=(B+B^T) bold(r)$. Con $B=A^2$ simmetrica,
+$ nabla S(bold(c))=2 A^2 bold(c), quad bold(n)=(A^2 bold(c))/norm(A^2 bold(c)), quad bold(q)=K/2 nabla S=K A^2 bold(c) . $
+Sostituiamo $bold(p)=bold(f)$ e quest'ultima espressione di $bold(q)$ nel bilancio dei momenti di @its. Il prodotto vettoriale è lineare in $bold(c)$. Scriviamo $S(bold(f))$ per la matrice antisimmetrica di @antisimmetrica, da non confondere con la funzione di superficie $S(bold(r))$, e usiamo $bold(c) times bold(f)=-bold(f) times bold(c)=-S(bold(f))bold(c)$. Otteniamo
+$ Gamma(K) bold(c)=bold(m), quad Gamma(K)=K A^2-S(bold(f))=mat(K\/alpha^2,f_3,-f_2;-f_3,K\/beta^2,f_1;f_2,-f_1,K\/gamma^2), quad bold(c)^T A^2 bold(c)=R^2 . $ <ellisse>
+Il guadagno concettuale è notevole. Per un valore fissato di $K$ la posizione si ricava risolvendo un sistema lineare. L'unica non linearità rimasta è lo scalare $K$, che verrà fissato dal vincolo di appartenenza alla superficie.
 
-Si confrontino le due leggi sulla stessa prova. I punti neri sono i dati, il blu indica la retta e il rosso la parabola. La retta sovrastima la forza nel tratto iniziale e la sottostima alle penetrazioni maggiori.
-#ill("fit", 70%, [Identificazione della risposta normale dei provini S0 e S20 · 03b, p. 330 · Ciotti et al., 2019]) <fig-fit>
-A p. 330 le ordinate sono forze in N e le ascisse affondamenti $d$ in mm. Per S0 sono riportati $1,3d$ e $0,089d^2+0,5d$, per S20 $0,91d$ e $0,053d^2+0,23d$. La curvatura rende la pendenza dipendente dal punto di lavoro. A p. 332 per la forma chiusa gli errori medi assoluti lineare/quadratico sono 1,7/1,3 e 2,3/1,3 mm. Per l’ibrido sono 1,2/0,4 e 1,5/0,5 mm. Il riquadro precisa 0,39 e 0,54 mm. Con avvio rigido il quadratico fallisce nel caso riportato, con avvio analitico convergono entrambi. Sono indicati meno di 1 ms per l’ibrido, ciclo ROS a 200 Hz e acquisizione a 50 Hz.
-== Laboratorio del 26 ottobre
-#fonte("03c_Calibration_and_Intrinsic_Tactile_Sensing.pdf · orig. 1-4 / loc. 1-4 · Appunti_Utili/03e_Calibrazione e 03f_ITS · guide, dati e codice")
+*Quando si può invertire?* Con $D=det A=1\/(alpha beta gamma)$, sviluppando il determinante i termini incrociati $f_1 f_2 f_3$ si elidono e restano
+$ det Gamma(K)=K(K^2 D^2+norm(A bold(f))^2) . $ <det-gamma>
+La parentesi è strettamente positiva se $bold(f)!=bold(0)$. L'unico valore singolare è quindi $K=0$, che per @invariante-its corrisponde a $bold(f)^T bold(m)=0$, cioè a torsione nulla. Sono due regimi distinti, da trattare separatamente.
 
-*03e, asse verticale ATI Mini 45.* Il file `main.py` lascia da implementare caricamento, stima, grafici e verifiche. La soluzione `main_completo.py` usa i conteggi grezzi. Si applica @reg nella direzione conteggio → N, diversa dall’esempio tensione in funzione della forza.
+=== Torsione non nulla: l’inversa esplicita
 
-+ Leggi `data/dataset_pesi.csv`. Per ciascuna delle 31 righe poni $x=$ `count` e $y=9,81 m$ con massa in kg. Ignora la colonna di conversione di fabbrica.
-+ Costruisci le colonne uno e $x$, risolvi con `numpy.linalg.lstsq`, calcola $y-hat(y)$ e confronta salita e discesa alle masse comuni.
-+ Blocca i parametri. Su `dataset_pesi_valid.csv` usa $e=hat(y)-y$, media, radice dell’errore quadratico medio (RMSE) e massimo assoluto.
+Con $u=bold(f)^T bold(m)!=0$ le slide scrivono direttamente il risultato. Lo ricaviamo, perché all'orale è il passaggio meno ovvio. Poniamo $P=K A^2$, diagonale e invertibile, così $Gamma=P-S(bold(f))$. Consideriamo la matrice
+$ Lambda="adj"(P)+bold(f) bold(f)^T+S(P bold(f)), quad "adj"(P)=det(P) P^(-1)=K^2 D^2 A^(-2) . $
+Moltiplichiamo $Gamma Lambda$ e raccogliamo i sei termini. Il primo è $P thin "adj"(P)=det(P) I$. Per il prodotto delle due matrici antisimmetriche vale $S(bold(a))S(bold(b))=bold(b) bold(a)^T-(bold(a)^T bold(b))I$, quindi $-S(bold(f))S(P bold(f))=(bold(f)^T P bold(f))I-P bold(f) bold(f)^T$. L'ultimo addendo cancella $P bold(f) bold(f)^T$. Il termine $S(bold(f)) bold(f) bold(f)^T$ è nullo. Restano $P S(P bold(f))-S(bold(f))"adj"(P)$, che si annullano per l'identità $P(P bold(f) times bold(x))=det(P)(bold(f) times P^(-1) bold(x))$ valida per $P$ simmetrica invertibile. Dunque
+$ Gamma Lambda=(det P+bold(f)^T P bold(f)) I=det(Gamma) I, $
+e l'inversa è $Lambda\/det Gamma$. Applicandola a $bold(m)$ si ottiene la formula di p. 287,
+$ bold(c)(K)=(K^2 D^2 A^(-2) bold(m)+K (A^2 bold(f)) times bold(m)+u bold(f))/(K(K^2 D^2+norm(A bold(f))^2)) . $ <centro>
 
-Ricalcolo sui file forniti, con $a_0=-22,30236$ N, $a_1=-9,66031 dot 10^(-7)$ N/conteggio e $R^2=0,998843$. Il segno è coerente con conteggi più negativi all’aumentare della massa. Sui 31 campioni il residuo $r=y-hat(y)$ ha media 0,0000 N, deviazione standard campionaria 0,1542 N e massimo assoluto 0,2762 N. Con intercetta libera, la media nulla è già imposta dalle equazioni normali. Per il controllo dell’isteresi si accoppiano invece righe con la stessa massa nei due versi. Il massimo scarto assoluto è 0,4576 N a 0 kg. I conteggi iniziale e finale sono −22 800 685 e −23 274 339. Moltiplicando la differenza iniziale meno finale per la pendenza negativa si ottiene −0,4576 N. Questa prova da sola non separa una deriva temporale dall’effetto della storia del carico.
+=== Dal vincolo di superficie alla biquadratica
 
-Sulla validazione si usa il segno opposto al residuo di taratura. Gli errori per palla da tennis, tazza, angolare e Johnson sono rispettivamente 0,03671, 0,06514, 0,09711 e −0,02079 N. Media 0,04454 N, RMSE 0,06216 N e massimo 0,09711 N. Questi quattro oggetti non caratterizzano da soli l’intero intervallo.
+Imponiamo ora $norm(A bold(c))^2=R^2$. A prima vista il numeratore genera un'equazione di grado sei. Moltiplichiamolo per $A$ e usiamo l'identità $A(bold(a) times bold(b))=det(A)(A^(-1)bold(a)) times (A^(-1)bold(b))$,
+$ A bold(N)=K^2 D^2 A^(-1) bold(m)+K D (A bold(f)) times (A^(-1) bold(m))+u A bold(f) , $
+dove $bold(N)$ è il numeratore di @centro. Il termine centrale è ortogonale agli altri due. Il quadrato della sua norma si calcola con l'identità di Lagrange, ricordando che $(A bold(f))^T (A^(-1) bold(m))=u$. Posto $M=norm(A^(-1)bold(m))^2$ e $F=norm(A bold(f))^2$, si ha
+$ norm(A bold(N))^2 &=K^4 D^4 M+K^2 D^2(F M-u^2)+2 K^2 D^2 u^2+u^2 F \
+ &=(K^2 D^2+F)(K^2 D^2 M+u^2) . $
+La prima parentesi coincide con un fattore del denominatore al quadrato e si semplifica. Rimane $R^2 K^2(K^2 D^2+F)=K^2 D^2 M+u^2$, cioè
+$ D^2 R^2 K^4-sigma K^2-u^2=0, quad sigma=D^2 norm(A^(-1) bold(m))^2-R^2 norm(A bold(f))^2 . $ <biquad>
+È un'equazione di secondo grado in $K^2$.
 
-*03f, contatto su ATI Nano 17.* In `its/its_solver.py` l’ellissoide è fornito. `its/its_solver_completo.py` completa sfera, cilindro circolare e piano. Le unità sono N, mm e N mm.
+*Quale delle quattro radici?* Il prodotto delle due radici in $K^2$ vale $-u^2\/(D^2 R^2)<0$. Una è negativa e produce $K$ immaginari. Resta una sola radice positiva, con due segni possibili per $K$. Il segno lo decide la fisica. Da $u=bold(f)^T bold(q)=K bold(f)^T A^2 bold(c)$ e dal vincolo di compressione $bold(f)^T A^2 bold(c)<0$ segue che $K$ ha segno opposto a $u$,
+$ K=(-"sign"(u))/(sqrt(2) R D) sqrt(sigma+sqrt(sigma^2+4 D^2 R^2 u^2)) . $ <radice>
+Sostituendo in @centro si ottiene $bold(c)$, poi $bold(n)$, la coppia $bold(q)=K A^2 bold(c)$ e la scomposizione di $bold(f)$ in parte normale e tangenziale. La soluzione è chiusa, deterministica e di costo costante, qualità decisive in un anello di controllo.
 
-+ Definisci la superficie con `set_surface` e porta le misure nello stesso riferimento. Scarta $norm(f)<10^(-3)$ N. Per la sfera poni $A=I$ nelle relazioni precedenti.
-+ Per il cilindro attorno a $z$ poni $b=(f_x,f_y,0)^T$, $a=(0,0,m_z)^T$ e $L=R^2 norm(b)^2-m_z^2$. Rifiuta $L<=0$, altrimenti $K=-u/sqrt(L)$. Per $K!=0$ usa $c=(K^2 a+K b times m+u f)/(K norm(b)^2)$. Se $K=0$ interseca l’asse con la superficie.
-+ Sul piano $z=h$ con normale $+z$ rifiuta $abs(f_z)<10^(-12)$ e calcola $c=((0,0,f_z)^T times m+h f_z f)/f_z^2$.
-+ Rifiuta valori non finiti o $f^T n>=0$. Restituisci $c,n,-f^T n,f-(f^T n)n$ e $(m-c times f)^T n$.
+*Una cautela numerica.* Se $sigma<0$ e $abs(u)$ è piccolo, la somma $sigma+sqrt(dot)$ in @radice sottrae due numeri quasi uguali. Moltiplicando per il coniugato si ottiene la forma equivalente $K^2=2u^2\/(sqrt(sigma^2+4D^2R^2u^2)-sigma)$, che non soffre di cancellazione. Se invece $sigma>0$ e $u=0$, @biquad ammette $K^2=sigma\/(D^2 R^2)$, ma quella radice è spuria: $sigma>0$ significa che l'asse della forza non incontra la superficie.
 
-#nota("Esito riproducibile")[Su una copia con la soluzione al posto dello scheletro, `tests/test_its.py` dà 13 prove superate e 4 fallite. Le quattro varianti di `test_fingertip_pose` passano `orientation` e `displacement`, assenti dal costruttore. L’errore precede il calcolo del contatto. Nessuna prova fisica è stata eseguita.]
-Una misura interna conserva la risultante, ma perde la distribuzione locale. Per osservarne l’evoluzione conviene guardare direttamente la pelle del sensore.
+=== Esempio numerico completo
+
+#nota("Esempio costruito")[Ellissoide con semiassi $10,10,20$ mm, quindi $R=1$ e $A="diag"(0.1,0.1,0.05)$ mm⁻¹. La cella misura $bold(f)=(-1,2,-4)^T$ N e $bold(m)=(-30.8,8,12.8)^T$ N mm. Cerchiamo il contatto.]
+
+Si calcolano le grandezze intermedie. $D=5 dot 10^(-4)$ mm⁻³. $norm(A bold(f))^2=0.01+0.04+0.04=0.09$. $norm(A^(-1) bold(m))^2=308^2+80^2+256^2=166800$. $u=30.8+16-51.2=-4.4$. Quindi
+$ sigma=25 dot 10^(-8) dot 166800-0.09=-0.0483, quad sqrt(sigma^2+4 D^2 u^2)=0.0485, $
+$ K^2=(-0.0483+0.0485)/(2 dot 25 dot 10^(-8))=400, quad K=+20, $
+con segno positivo perché $u<0$. Sostituendo in @centro si trova $bold(c)=(6,0,16)^T$ mm. Controlli: $36\/100+256\/400=1$, il punto è sulla superficie. $A^2 bold(c)=(0.06,0,0.04)^T$ e $bold(f)^T A^2 bold(c)=-0.22<0$, il contatto è compressivo. $bold(q)=20 A^2 bold(c)=(1.2,0,0.8)^T$ N mm e $bold(c) times bold(f)=(-32,8,12)^T$, la cui somma restituisce $bold(m)$. La normale è $(0.832,0,0.555)^T$, la compressione $-bold(f)^T bold(n)=3.05$ N.
+
+=== Torsione nulla: l’asse della forza
+
+Se $u=0$ e il contatto è compressivo, @radice dà $K=0$ e $Gamma=-S(bold(f))$ ha rango due. La formula @centro diventa indeterminata, ma il problema è più semplice. Senza coppia locale vale $bold(m)=bold(c) times bold(f)$. Moltiplicando vettorialmente per $bold(f)$ si ha $bold(f) times bold(m)=norm(bold(f))^2 bold(c)-(bold(f)^T bold(c)) bold(f)$, da cui
+$ bold(c)=bold(c)_0+t bold(f), quad bold(c)_0=(bold(f) times bold(m))/norm(bold(f))^2, quad norm(A bold(f))^2 t^2+2 (bold(c)_0^T A^2 bold(f)) t+norm(A bold(c)_0)^2-R^2=0 . $ <asse>
+Il punto $bold(c)_0$ è il piede della perpendicolare dall'origine alla retta d'azione. Il parametro $t$ si trova intersecando la retta con l'ellissoide. Un discriminante negativo segnala misure incompatibili. Due radici distinte corrispondono all'ingresso e all'uscita della retta. Lungo il verso di $bold(f)$, che entra nel corpo, il contatto compressivo è la *prima* intersezione, cioè la radice minore. Un discriminante nullo è una tangenza e viola $bold(f)^T bold(n)<0$. La forza nulla non definisce alcuna retta e in pratica si impone una soglia: il codice del laboratorio usa 0,2 N nel programma principale.
+
+== Soluzione iterativa per superfici generiche <sec-iterativa>
+#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 292–295 / loc. 67–70.")
+
+=== Il residuo e il suo Jacobiano
+
+Quando la punta non è un ellissoide si torna al sistema di @ridotto-its e lo si tratta come ricerca degli zeri di una funzione non lineare. Si raccolgono le incognite in $bold(x)=(c_1,c_2,c_3,K\/2)^T$ e si definisce il residuo $bold(g)(bold(x))$ con
+$ g_1 &=x_4 partial S\/partial x_1-f_2 x_3+f_3 x_2-m_1, quad & g_2 &=x_4 partial S\/partial x_2-f_3 x_1+f_1 x_3-m_2, \
+ g_3 &=x_4 partial S\/partial x_3-f_1 x_2+f_2 x_1-m_3, quad & g_4 &=S(x_1,x_2,x_3) . $
+Si cerca $bold(g)(bold(x))=bold(0)$. Serve soltanto che $S$ sia abbastanza regolare, anche senza forma chiusa. La slide chiama questa scrittura forma per il metodo di rilassamento.
+
+Le slide non riportano il Jacobiano. Derivando per blocchi, e usando $bold(c) times bold(f)=-S(bold(f))bold(c)$, si ottiene
+$ J_g (bold(x))=mat(x_4 H_S (bold(c))-S(bold(f)),nabla S(bold(c));nabla S(bold(c))^T,0) , $ <jac-its>
+dove $H_S$ è l'hessiana di $S$. Per l'ellissoide $H_S=2A^2$ e il blocco in alto a sinistra è $K A^2-S(bold(f))=Gamma(K)$. Il metodo iterativo e quello chiuso guardano la stessa matrice.
+
+*Newton–Raphson e discesa del gradiente.* Linearizzando $bold(g)(bold(x)+bold(d)) approx bold(g)(bold(x))+J_g bold(d)$ si possono seguire due strade. Imporre l'annullamento del modello lineare dà il passo di Newton. Ridurre il costo $L=bold(g)^T bold(g)\/2$ dà un passo lungo l'antigradiente,
+$ J_g bold(d)_"N"=-bold(g), quad nabla L=J_g^T bold(g), quad bold(d)_"G"=-eta J_g^T bold(g), quad eta>0 . $ <newton>
+Il passo di Newton converge quadraticamente vicino a una radice con Jacobiano invertibile, ma richiede la soluzione di un sistema a ogni iterazione. La direzione del gradiente è sempre di discesa al primo ordine, poiché $nabla L^T bold(d)_"G"=-eta norm(J_g^T bold(g))^2<=0$, ma un passo $eta$ troppo grande fa crescere il costo e uno troppo piccolo rallenta. La p. 294 indica il secondo come scelta più robusta.
+
+#nota("Controllo sul condizionamento")[La p. 294 afferma che il Newton–Raphson diretto è costoso o mal condizionato soprattutto con coppia locale piccola. Il blocco $x_4 H_S-S(bold(f))$ è in effetti singolare per $x_4=0$. La matrice completa @jac-its, però, ha determinante $-nabla S^T "adj"(x_4 H_S-S(bold(f))) nabla S$, che per $x_4=0$ vale $-(bold(f)^T nabla S)^2$ ed è non nullo per ogni contatto compressivo. La difficoltà riguarda quindi gli schemi che invertono il solo blocco, la diversa scala fra le equazioni e i contatti quasi radenti. Il numero di condizionamento dipende inoltre dalle unità scelte.]
+
+*Prova numerica costruita.* Sui dati dell'esempio precedente, partendo dal polo $bold(c)=(0,0,20)^T$ mm con $x_4=0$, il passo di Newton con @jac-its produce
+
+#table(columns:(.6fr,2.6fr,1.3fr,1.3fr),table.header([$k$],[$(c_1,c_2,c_3)$ in mm, $x_4$],[$norm(bold(g)_(1:3))$],[$abs(g_4)$]),
+[0],[(0; 0; 20), 0],[32,1],[0],
+[1],[(7; −2,3; 20), 11],[1,62],[0,54],
+[2],[(6,166; −0,326; 16,647), 9,794],[0,056],[0,074],
+[3],[(6,0057; −0,0103; 16,019), 9,968],[1,4 · 10⁻³],[2,2 · 10⁻³],
+[4],[(6,0000; 0,0000; 16,000), 10,000],[8 · 10⁻⁶],[2 · 10⁻⁶])
+
+La radice ha $x_4=K\/2=10$, coerente con $K=20$. Il numero di errori decimali si raddoppia circa a ogni passo, il comportamento quadratico atteso. Con un punto iniziale lontano o una superficie non convessa la successione potrebbe convergere a un'altra radice, anche trattiva: la p. 295 ricorda che l'unicità geometrica non garantisce la convergenza numerica. Si inizializza di solito con la stima del campione precedente, o con la soluzione chiusa di un ellissoide che approssima la punta, e si controllano a posteriori residui e segno di $bold(f)^T bold(n)$.
+
+== Dispositivi e applicazioni <sec-applicazioni>
+#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 296–320 / loc. 71–95.")
+
+=== Il Tactile Toolbox e la prova di localizzazione
+
+Il Tactile Toolbox delle pp. 296–299 è un programma che legge celle della famiglia ATI, risolve il problema intrinseco, mostra in tempo reale superficie e contatto e stima i coefficienti di attrito statico lineare e torsionale. La @fig-toolbox mostra una schermata con un'interfaccia piana. Le barre riportano forza normale, forza tangenziale e coppia normale, la tabella il punto di contatto, la forza e il momento.
+
+#ill("toolbox", 82%, [Schermata del Tactile Toolbox su un'interfaccia piana. Fonte 03b, p. 298.]) <fig-toolbox>
+
+La schermata è un ottimo esercizio di verifica, perché contiene sia i dati sia il risultato. Per il piano $z=h=10$ mm con normale $+z$ la coppia locale è lungo $z$ e le prime due componenti del momento contengono solo il braccio: $m_x=c_y f_z-h f_y$ e $m_y=h f_x-c_x f_z$. Ne segue
+$ c_x=(h f_x-m_y)/f_z, quad c_y=(h f_y+m_x)/f_z, quad xi=m_z-(c_x f_y-c_y f_x) . $ <piano-chiuso>
+Con $bold(f)=(0.192757,1.06492,-3.85197)^T$ N e $bold(m)=(56.2905,-45.3981,-7.11126)^T$ N mm si trova $c_x=-12.286$ mm e $c_y=-17.378$ mm, cioè i valori mostrati nel riquadro. La coppia locale vale circa $2.62$ N mm, diversa anche nel segno da $m_z=-7.11$ N mm. La compressione è $3.85$ N e il rapporto tangenziale su normale circa $0.28$, quindi per non scorrere serve $mu>=0.28$.
+
+La valutazione delle pp. 300 usa un'interfaccia di $46 times 46$ mm con otto punti di riferimento a passo 13 mm. Nella @fig-loc-num i punti neri sono le posizioni nominali, le nuvole le ricostruzioni e i punti rossi le loro medie. Gli assi sono $x$ e $y$ in mm.
+
+#ill("loc-num", 78%, [Punti nominali e ricostruiti, con distanza media e deviazione standard. Fonte 03b, p. 300.]) <fig-loc-num>
+
+Le distanze medie vanno da 0,72 a 1,17 mm, con media degli otto valori 0,89 mm, mentre le deviazioni standard stanno fra 0,01 e 0,21 mm. L'errore medio è molto più grande della dispersione. Si tratta quindi soprattutto di uno scarto sistematico, compatibile con errori di allineamento fra terna del sensore e pezzo, di geometria o di taratura. Una media di molte letture ridurrebbe il rumore ma non questo contributo. La slide non isola le cause.
+
+=== Il manipolando strumentato
+
+Il manipolando delle pp. 301–302 (Altobelli, Bianchi e altri, ICORR 2015) serve a studiare la presa umana a più dita. Usa 3+1 celle a sei assi, sensori di posizione e provini intercambiabili. Le superfici possono essere rigide, cedevoli non deformabili, cioè montate su un elemento elastico ma con forma invariata, oppure cedevoli e deformabili. Si possono così variare gli indizi cutanei a parità di compito. La distinzione fra le ultime due ha conseguenze sul calcolo: con forma invariata l'algoritmo resta valido nel riferimento della faccia, con deformazione serve quanto vedremo nel § 4.7.
+
+Poiché l'oggetto si muove, ogni cella misura anche il peso di ciò che porta a valle, con un effetto che dipende dall'orientamento. Con massa $m_o$, baricentro $bold(rho)$ nella terna del sensore e rotazione $R$ dal sensore alla terna inerziale, in condizioni quasi statiche si ha
+$ bold(f)_"mis"=bold(b)_f+m_o R^T bold(g), quad bold(m)_"mis"=bold(b)_m+bold(rho) times (m_o R^T bold(g)) . $ <gravita-its>
+È una ricostruzione: la slide dice che si compensano gli offset e si stimano i parametri inerziali per diverse pose, senza scrivere il modello. Le incognite $bold(b)_f,bold(b)_m,m_o,bold(rho)$ compaiono linearmente se si usa $m_o bold(rho)$ come parametro, quindi bastano letture a vuoto in più orientamenti e i minimi quadrati del § 3.3. Il residuo di questa compensazione finisce direttamente in $bold(f)$ e $bold(m)$, e per @errore-braccio pesa di più ai piccoli carichi.
+
+=== ThimbleSense: l’ITS indossabile
+
+Come misurare forze e punti di contatto sulle dita di una persona senza coprire il polpastrello con un sensore? Il principio di @fig-braccio-its si applica con un guscio esterno che riceve il contatto e un supporto interno solidale al dito, collegati *solo* attraverso la cella. La @fig-thimble mostra il progetto finale di ThimbleSense (Battaglia e altri, IEEE Transactions on Haptics, 2016).
+
+#ill("thimble", 88%, [Supporto interno (rosso), cella (blu) e supporto esterno (verde). Fonte 03b, p. 306.]) <fig-thimble>
+
+L'intercapedine fra i due supporti è essenziale. Se il guscio esterno toccasse quello interno, una parte del carico passerebbe dal contatto meccanico senza attraversare il trasduttore e il bilancio di @its sarebbe falsato. La @tab-thimble riporta i dati della p. 307.
+
+#figure(table(columns:(1.5fr,1fr),table.header([Grandezza],[Valore]),
+[Cella],[ATI Nano 17 (9,1 g)],[Forza massima],[35 N],[Coppie massime $T_x,T_y,T_z$],[250 N mm],
+[Massa complessiva],[22 g],[Materiale indicato in tabella],[Al 7076],[Ingombro],[42 × 22 × 21 mm],
+[Spessore guscio esterno / interno],[1 / 0,5 mm],[Intercapedine],[1 mm]),
+caption:[Dati di ThimbleSense. Fonte 03b, p. 307.]) <tab-thimble>
+
+La p. 308 mostra un'analisi agli elementi finiti con 35 N e 35,355 N applicati. La deformazione totale massima è circa $0.974$ mm, di poco inferiore all'intercapedine di 1 mm. Se quei casi rappresentano le condizioni più severe, al carico massimo i due gusci restano separati, ma con un margine di poche decine di micrometri. È il compromesso di progetto: un guscio più rigido o un gioco più ampio allontanano il rischio di contatto parassita, ma aumentano massa e ingombro su un dito. La lettura del margine è una deduzione dalle figure, la slide non la commenta.
+
+La cella non sa dove si trovi il dito nello spazio. Nelle pp. 309–310 un supporto con LED e una corona di telecamere di un sistema di cattura del moto ricostruiscono la posa di ciascun ditale. Combinando posa e centroide si esprimono punti e forze in una terna comune, cioè proprio ciò che serve per costruire la matrice di presa di @presa su prese reali di una palla, un uovo o una bottiglia.
+
+=== Mani robotiche e riflesso di presa
+
+Le pp. 311–317 montano ThimbleSense sulla DLR Hand II e sulla Pisa/IIT SoftHand. Il problema discusso è lo scorrimento. Stringere più forte è la risposta più semplice, ma danneggia gli oggetti fragili. L'alternativa è un comportamento riflesso simile a quello umano, che aumenta la chiusura solo quando e quanto serve (Ajoudani e altri, ICRA 2016). Occorre perciò misurare la forza sulle falangi distali. Nel linguaggio del § 4.1, la distanza dal bordo del cono si legge da @cono-hf come $mu f_z-norm(bold(f)_t)$: quando si riduce verso zero si aumenta la forza normale prima che il dito scorra. La mano sottoattuata ha un solo motore, quindi il riflesso modifica un comando globale di chiusura e non le singole forze di contatto.
+
+=== Exosense
+
+Il sistema ottico di tracciamento vincola ThimbleSense al laboratorio. Exosense (Battaglia e altri, ICRA 2018) lo sostituisce con un esoscheletro passivo della mano: catene cinematiche con encoder magnetici su ogni dito, una base sul dorso, una IMU e una dima di calibrazione (pp. 318–320). La posa dei polpastrelli si ottiene per cinematica diretta dagli angoli misurati. Si guadagna portabilità. Si pagano la massa aggiunta, la calibrazione della catena e la propagazione degli errori angolari lungo i segmenti, che per piccoli errori $delta theta_j$ produce uno spostamento dell'ordine di $sum_j ell_j delta theta_j$.
+
+== Come cambia la stima su una superficie morbida? <sec-morbida>
+#fonte("03b_Force_Sensing_pp226-333.pdf · orig. 321–333 / loc. 96–108. Ciotti et al., ICRA 2019, citato alle pp. 323 e 330.")
+
+=== Che cosa smette di valere
+
+Tutto il procedimento usa la superficie nota $S$. Su un materiale morbido la superficie reale sotto carico è $S_d$, in generale sconosciuta. La @fig-deform-its riassume il problema delle pp. 321–322.
+
+#ill("deform-its", 56%, [Profilo nominale $S(r)$ e profilo deformato $S_d (r)$. Fonte 03b, p. 322.]) <fig-deform-its>
+
+Il metodo convenzionale continua a restituire il centroide riferito a $S$, ancora utile se la zona di contatto soddisfa le condizioni di localizzazione del § 4.2. All'aumentare della penetrazione, però, $S$ rappresenta sempre peggio la configurazione fisica, l'attrito restringe le condizioni in cui la soluzione è affidabile e $S_d$ può diventare localmente non convessa, perdendo la garanzia di unicità. L'errore non è casuale: cresce con la forza.
+
+=== Il modello a ellissoide contratto
+
+L'idea di Ciotti e coautori è usare la *forza* misurata per stimare di quanto la superficie si è ritirata. Con deformazione $Delta bold(d)=(Delta d_x,Delta d_y,Delta d_z)^T$ e una legge $bold(f)=bold(h)(Delta bold(d))$ identificata sperimentalmente, si sostituisce all'ellissoide di semiassi $a,b,c$ quello di semiassi ridotti,
+$ S'(bold(c);Delta bold(d))=c_x^2/(a-Delta d_x)^2+c_y^2/(b-Delta d_y)^2+c_z^2/(c-Delta d_z)^2-1=0, $
+$ A'="diag"(1/(a-Delta d_x),1/(b-Delta d_y),1/(c-Delta d_z)), quad (bold(f)-bold(h)(Delta bold(d)))^T bold(n)=0 . $ <morbida>
+Le formule richiedono semiassi ridotti positivi. L'ultima equazione impone che la componente normale della forza misurata coincida con quella prevista dalla legge di deformazione. Nelle slide la lettera $c$ indica sia il terzo semiasse sia il centroide $bold(c)$: il grassetto li distingue.
+
+Sono proposte tre strategie (p. 331).
+
++ *Forma chiusa.* Si inverte $bold(h)$ per ottenere $Delta bold(d)$, si costruisce $A'$ e si applicano @radice e @centro con $R=1$. È rapida e deterministica, ma la geometria deformata è approssimata.
++ *Iterativa.* Lo stato è $bold(x)=(bold(c)^T,K,Delta bold(d)^T)^T$ e il residuo $bold(g)_"soft"$ raccoglie le tre equazioni di momento, con $K partial S'\/partial bold(c)$ al posto di $x_4 nabla S$, la superficie $S'$ e la compatibilità normale. Si usa Levenberg–Marquardt, inizializzato con il centroide sulla superficie rigida.
++ *Ibrida.* Lo stesso solutore è inizializzato con il risultato della forma chiusa.
+
+*Il passo di Levenberg–Marquardt.* Le slide citano l'algoritmo senza scriverlo. Nella forma standard, richiamata qui come complemento, il passo risolve
+$ (J_g^T J_g+lambda I) bold(d)=-J_g^T bold(g) , $ <lm>
+con $lambda>0$ adattato in base alla riduzione del costo. Per $lambda$ piccolo si ritrova il passo di Gauss–Newton, per $lambda$ grande un passo breve lungo l'antigradiente di @newton. La matrice è definita positiva anche quando $J_g$ non ha rango pieno o non è quadrata.
+
+#nota("Chiusura del modello: questione aperta")[Il vettore $bold(x)$ delle pp. 327–329 ha sette componenti, tre di $bold(c)$, una per $K$ e tre di $Delta bold(d)$, mentre il residuo ha cinque righe. Cinque equazioni non determinano sette incognite. La chiusura richiede un'ipotesi ulteriore che le slide non esplicitano. Una lettura plausibile, suggerita dal fatto che a p. 330 si identifica la sola relazione fra forza e penetrazione $Delta d_z$, è che la deformazione sia descritta da un solo scalare, oppure da tre componenti legate da una direzione nota: le incognite diventerebbero cinque. È un'interpretazione, non un'affermazione della fonte. Il termine @lm rende comunque calcolabile un passo anche per un sistema sottodeterminato, ma in quel caso la soluzione dipende dal punto iniziale. Il lavoro originale non è presente nel repository e la questione va verificata su di esso.]
+
+=== Identificazione di $h$ e risultati
+
+Due provini ellissoidali di silicone, indicati S0 e S20, sono compressi con una macchina di prova Zwick/Roell ProLine Z005 in configurazione perpendicolare e con due inclinazioni della base. Nella @fig-fit le ascisse sono affondamenti in mm, le ordinate forze in N, i punti neri i dati, la retta blu il modello lineare e la curva rossa il quadratico.
+
+#ill("fit", 70%, [Caratteristiche forza–penetrazione dei provini S0 e S20. Fonte 03b, p. 330, Ciotti e altri, 2019.]) <fig-fit>
+
+Per S0 le leggi riportate sono $f=1.3 thin Delta d_z$ e $f=0.089 thin Delta d_z^2+0.5 thin Delta d_z$. Per S20 sono $f=0.91 thin Delta d_z$ e $f=0.053 thin Delta d_z^2+0.23 thin Delta d_z$. La retta sovrastima la forza nel primo tratto e la sottostima alle penetrazioni maggiori: la rigidezza locale $d f\/d Delta d_z$ cresce con il carico. Per la forma chiusa serve l'inversa, con la radice positiva nel caso $f=a delta^2+b delta$,
+$ delta=(-b+sqrt(b^2+4 a f))/(2 a) . $ <inverti-h>
+*Esempio costruito sulle leggi di S0.* A 2 N la retta prevede 1,54 mm di penetrazione e la parabola 2,70 mm. A 10 N si ottengono 7,69 e 8,16 mm. La scelta del modello sposta la superficie di oltre un millimetro proprio ai piccoli carichi.
+
+La @fig-soft-err riporta l'errore medio assoluto di localizzazione in mm.
+
+#ill("soft-err", 88%, [Errore medio per strategia, provino e legge di deformazione (blu lineare, arancio quadratica). Fonte 03b, p. 332.]) <fig-soft-err>
+
+Per la forma chiusa gli errori con legge lineare e quadratica sono 1,7 e 1,3 mm su S0, 2,3 e 1,3 mm su S20. Per l'ibrido 1,2 e 0,4 mm su S0, 1,5 e 0,5 mm su S20. I valori migliori indicati sono 0,39 e 0,54 mm. Con inizializzazione dal centroide rigido la strategia iterativa converge con $h$ lineare e fallisce con $h$ quadratica; con inizializzazione dalla forma chiusa converge in entrambi i casi. La p. 333 riporta inoltre tempi di convergenza dell'ibrido inferiori a 1 ms, un ciclo ROS a 200 Hz e acquisizione a 50 Hz. Il messaggio della slide è un compromesso: il modello più fedele migliora l'accuratezza ma rende la convergenza più sensibile al punto di partenza. I risultati valgono per provini, inclinazioni e carichi di quello studio. Una legge quasi statica non descrive rilassamento e isteresi, che ritroveremo nel @cap-F.
+
+== Laboratorio del 26 ottobre <sec-lab-26>
+#fonte("03c_Calibration_and_Intrinsic_Tactile_Sensing.pdf · loc. 1–4 · 03d_Avvio_laboratori.pdf · Appunti_Utili/03e_Calibrazione e 03f_ITS, guide, dati e codice.")
+
+L'esercitazione ha due parti: tarare un canale di una cella reale e implementare il calcolo del contatto. Serve Python 3.10 o successivo.
+
+=== Parte 1: taratura dell’asse $F_z$ di una cella ATI Mini 45
+
+*Obiettivo e dati.* Stimare la relazione fra conteggi grezzi e forza. Il file `data/dataset_pesi.csv` contiene 31 campioni con massa nota, in salita e discesa. Il file `main.py` lascia da implementare caricamento, stima, grafici e verifiche; `main_completo.py` è la soluzione.
+
+*Modello e algoritmo.* Si assume $y=a_0+a_1 x$ con $x$ il conteggio e $y=9.81 thin m$ in N. Qui la taratura è scritta nel verso conteggio → forza, utile in esercizio perché fornisce direttamente la forza da una lettura.
+
++ Si costruisce la matrice con una colonna di uno e una colonna $x$.
++ Si risolve con `numpy.linalg.lstsq`, che usa la SVD e non forma $C^T C$. È importante, perché i conteggi sono dell'ordine di $10^7$ e accanto a una colonna di uno il condizionamento è pessimo, con quadrato nelle equazioni normali (§ 3.3).
++ Si calcolano residui e $R^2$, si confrontano salita e discesa alle masse comuni.
++ Si bloccano i parametri e si valutano gli errori $e=hat(y)-y$ sugli oggetti di `dataset_pesi_valid.csv`: media, radice dell'errore quadratico medio (RMSE) e massimo assoluto.
+
+*Risultati riprodotti sui file forniti.* $a_0=-22.30236$ N, $a_1=-9.66031 dot 10^(-7)$ N per conteggio, $R^2=0.998843$. La pendenza negativa è coerente con conteggi più negativi all'aumentare della massa. I residui hanno media nulla, imposta dalle equazioni normali con intercetta libera, deviazione standard campionaria 0,1542 N e massimo assoluto 0,2762 N. A massa nulla il conteggio iniziale è −22 800 685 e quello finale −23 274 339: la differenza corrisponde a 0,4576 N. È il massimo scarto fra salita e discesa e da solo non permette di separare una deriva temporale (termica, di zero) dall'effetto della storia di carico.
+
+Sulla validazione gli errori per palla da tennis, tazza, angolare e Johnson sono 0,037, 0,065, 0,097 e −0,021 N, con media 0,045 N e RMSE 0,062 N. Sono inferiori alla dispersione della taratura, ma quattro oggetti non caratterizzano l'intero intervallo.
+
+=== Parte 2: contatto su ATI Nano 17
+
+*Obiettivo.* Stimare in tempo reale punto di contatto, forze normale e tangenziale e coppia torsionale su un polpastrello di forma nota. In `its/its_solver.py` il caso dell'ellissoide è fornito; vanno scritti sfera, cilindro circolare e piano. Unità N, mm, N mm.
+
+*Ingressi e uscite.* La classe `ITSSolver` riceve la superficie con `set_surface` e una lettura $(bold(f),bold(m))$ con `solve_contact_sensing_problem`. Restituisce un `ContactResult` con punto, normale, compressione $-bold(f)^T bold(n)$, forza tangenziale $bold(f)-(bold(f)^T bold(n))bold(n)$ e torsione $(bold(m)-bold(c) times bold(f))^T bold(n)$, oppure un risultato non valido con la causa. La funzione comune `_build_result` rifiuta valori non finiti e contatti non compressivi.
+
+*Caso sfera.* Con $A=I$ e $R$ il raggio, @radice e @centro diventano
+$ sigma=norm(bold(m))^2-R^2 norm(bold(f))^2, quad bold(c)=(K^2 bold(m)+K bold(f) times bold(m)+u bold(f))/(K(K^2+norm(bold(f))^2)) . $
+*Caso cilindro*, asse $z$, raggio $R$. La formula si ricava direttamente. La normale è $(c_x,c_y,0)^T\/R$ e quindi la coppia locale non ha componente $z$: $m_z=(bold(c) times bold(f))_z$. Posto $bold(b)=(f_x,f_y,0)^T$ e $bold(c)_perp=(c_x,c_y,0)^T$, si ha $u=K bold(b)^T bold(c)_perp$ e $m_z=(bold(c)_perp times bold(b))_z$. L'identità di Lagrange dà $(u\/K)^2+m_z^2=R^2 norm(bold(b))^2$, da cui
+$ K=(-u)/sqrt(R^2 norm(bold(b))^2-m_z^2), quad bold(c)=(K^2 (0,0,m_z)^T+K bold(b) times bold(m)+u bold(f))/(K norm(bold(b))^2) . $ <cilindro-chiuso>
+Un radicando non positivo indica misure incompatibili. Il denominatore si annulla per una forza parallela all'asse, che su un cilindro illimitato non può essere compressiva.
+
+*Caso piano*: si usano le relazioni @piano-chiuso nella forma $bold(c)=((0,0,f_z)^T times bold(m)+h f_z bold(f))\/f_z^2$, rifiutando $abs(f_z)$ quasi nullo.
+
+*Procedimento sul sensore.* Si azzera la cella senza contatto (il programma media 100 campioni), si scartano le letture sotto soglia, si sceglie la superficie che corrisponde al puntale montato e si premono punti noti, controllando che il marcatore rosso segua il dito. Il collegamento usa il protocollo RDT su UDP della Net F/T; va impostata l'unità di coppia configurata nel dispositivo, perché un errore fra N m e N mm sposta il contatto di un fattore mille.
+
+*Prove eseguite in questa revisione.* Su una copia isolata del codice, sostituendo lo scheletro con la soluzione, `pytest` esegue 21 prove: 17 superate e 4 fallite, di cui 13 superate e 4 fallite in `tests/test_its.py`. I quattro fallimenti riguardano `test_fingertip_pose`, che passa al costruttore i parametri `orientation` e `displacement` inesistenti: l'errore precede il calcolo del contatto. Separatamente, la formula @centro è stata controllata su 9661 contatti sintetici su ellissoidi casuali, con errore massimo di ricostruzione $2.3 dot 10^(-6)$ mm. Nessuna prova fisica è stata eseguita: richiede la cella.
+
+*Analisi degli errori.* Offset non azzerato e peso del puntale entrano in $bold(f)$ e $bold(m)$; la geometria dichiarata e la posizione dell'origine della superficie rispetto alla terna del sensore entrano direttamente in $bold(c)$; ai piccoli carichi il rapporto segnale-rumore degrada secondo @errore-braccio. Un doppio contatto viene interpretato come un unico centroide, per @centroide-piano anche in un punto non toccato.
+
+== Preparazione all'esame orale
+
+=== Che cosa saper esporre, ricostruire e disegnare
+
+Concetti: i tre modelli di contatto, matrice di presa e forze interne, dualità $J$/$J^T$, centroide di contatto, ipotesi di compressione, convessità e unicità. Formule da ricostruire: @presa, @cono-hf, @coppie-presa, @its, @ellisse, @det-gamma, @biquad, @radice, @asse. Dimostrazioni: centroide nell'inviluppo convesso, unicità su corpo convesso, riduzione alla biquadratica. Figure da disegnare: cono di attrito, mensola con carico in posizione ignota, ellissoide con $bold(f),bold(p),bold(q),bold(c)$, retta che attraversa un corpo non convesso, architettura di un ditale con intercapedine.
+
+=== Errori concettuali frequenti
+
+- Confondere il momento misurato $bold(m)$ con la coppia locale $bold(q)$: differiscono per $bold(c) times bold(f)$.
+- Credere che $G bold(t)=-bold(w)$ determini le forze: restano le forze interne.
+- Dire che il centroide è il baricentro geometrico dell'impronta: è pesato dalle pressioni.
+- Dire che due soluzioni reali dell'intersezione sono entrambe ammissibili: una richiede trazione.
+- Dire che l'unicità geometrica garantisce la convergenza del metodo iterativo.
+
+=== Domande con risposta modello
+
+*Che cosa distingue la misura tattile intrinseca da quella estrinseca?* L'intrinseca pone il trasduttore dietro la superficie, lungo il percorso del carico, e ricava il contatto dalle sei componenti del torsore e dalla geometria nota. Ottiene risultante, centroide e coppia locale con pochi canali, banda elevata e cablaggio semplice, ma non la distribuzione delle pressioni né due contatti separati. L'estrinseca distribuisce gli elementi sensibili sulla superficie o osserva la sua deformazione. *Domanda successiva: che cosa accade con due contatti?* Il sistema restituisce un unico torsore equivalente, e il punto calcolato può non coincidere con nessuno dei due.
+
+*Come si risolve il problema sull'ellissoide?* Scrivo superficie, bilancio di forza, bilancio di momento e parallelismo fra coppia locale e normale. Il gradiente è lineare in $bold(c)$, quindi il momento diventa $Gamma(K)bold(c)=bold(m)$. Il determinante è $K(K^2D^2+norm(A bold(f))^2)$. Se $bold(f)^T bold(m)!=0$ inverto, sostituisco nel vincolo e ottengo una biquadratica; scelgo l'unica radice reale con segno che rende compressivo il contatto. Se $bold(f)^T bold(m)=0$ interseco l'asse della forza. *Perché il prodotto $bold(f)^T bold(m)$ è così importante?* È invariante al cambio di polo e rivela la coppia locale senza conoscere la posizione.
+
+*Perché serve la convessità?* Per convessità la corda fra due candidati sta da un lato dei piani tangenti, il che, con la compressione, porta a una contraddizione. Se il corpo ha una rientranza esiste una retta che entra due volte, e una stessa forza lungo quella retta dà due letture identiche. *Sotto quali ipotesi?* Superficie regolare, contatto non adesivo, modello SF.
+
+*Quando useresti il metodo iterativo?* Per superfici senza forma chiusa o per modelli che aggiungono incognite, come la deformazione. Costa di più, richiede un'inizializzazione e un controllo della convergenza, e va verificato a posteriori. *Come lo implementeresti su un robot?* Azzeramento e compensazione di gravità, soglia sulla forza, soluzione chiusa come inizializzazione, poche iterazioni di @lm partendo dalla stima precedente, scarto dei risultati con residuo alto o $bold(f)^T bold(n)>=0$.
+
+*Domanda trasversale: che cosa unisce questo capitolo ai precedenti e ai successivi?* La taratura del § 3.3 produce il torsore che qui si inverte; il condizionamento della cella si propaga sul punto di contatto. Il cono di attrito e la matrice di presa tornano nel controllo della presa. La geometria deformabile, qui stimata con una legge forza–penetrazione, nel @cap-F sarà osservata con un sensore ottico.
+
 #ripasso
 
-*Perché la torsione non si ricava da $m$ da solo?* Il momento al polo contiene anche $c times f$. Solo il prodotto con $f$ elimina il braccio senza conoscere $c$.
+*La torsione si ricava da $bold(m)$ da solo?* No, contiene anche il momento del braccio.
 
-*Come separare due intersezioni reali?* Si controlla il segno con la normale uscente. Nel modello unilaterale si conserva quella compressiva.
-
-*Un centroide accurato implica pressione nota?* Distribuzioni diverse possono produrre la stessa forza e lo stesso momento. L’inversione recupera la loro rappresentazione equivalente.
+*Una localizzazione accurata implica pressione nota?* No, distribuzioni diverse possono avere la stessa risultante e lo stesso momento.
