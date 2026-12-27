@@ -68,7 +68,7 @@ python main.py tactip_pin_expansion.mp4 --method hs
 python main.py tactip_pin_expansion.mp4 --method lk
 python main.py tactip_pin_expansion.mp4 --method lk --lk_impl scratch --lk_iterations 1
 ```
-*Immagini tattili.* La guida 07a usa Pixi per ROS 2 Humble su Windows. Copiare il singolo workspace in un percorso breve senza spazi, fuori dalle cartelle sincronizzate. Installato Pixi, verificare `pixi --version`. Dal workspace eseguire nell’ordine `pixi install`, `pixi run build` e `pixi run launch`. In un secondo terminale usare `pixi run topics` per cercare `/camera`. Questi sono controlli previsti dalla guida. Le prove numeriche qui riportate non comprendono l’avvio di ROS 2 o l’uso di video.
+*Immagini tattili.* La guida 07a usa Pixi per ROS 2 Humble su Windows. Copiare il singolo workspace in un percorso breve senza spazi, fuori dalle cartelle sincronizzate. Installato Pixi, verificare `pixi --version`. Dal workspace eseguire nell’ordine `pixi install`, `pixi run build` e `pixi run launch`. In un secondo terminale usare `pixi run topics` per cercare `/camera`. Questi sono controlli previsti dalla guida. ROS 2 non è stato avviato per questa dispensa. La prova del laboratorio del 23 novembre rielabora i video forniti con uno script separato.
 == Orientamento nelle letture facoltative
 #fonte("Appunti_Approfondimento/README.md e inventario complementi.csv · prefissi relativi alla sola cartella degli approfondimenti")
 #table(columns:(1fr,1.55fr,3fr),[Capitolo],[File],[Punto di ingresso],

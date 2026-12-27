@@ -55,8 +55,8 @@ Appunti_Utili/04a_Optical_Flow/tactip_pin_expansion.mp4,,E,5.12,"Censito, nessun
 Appunti_Utili/07a_Sensori_Tattili/README.md,,F,"6.10, 10.1",Guida di laboratorio o sua copia
 Appunti_Utili/07a_Sensori_Tattili/README.pdf,3,F,"6.10, 10.1",Guida di laboratorio o sua copia
 Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/tactip_2.webm,,F,6.10,"Censito, nessun intervallo video usato"
-Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/tactip_3.mp4,,F,6.10,"Censito, nessun intervallo video usato"
-Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/video_prova.mp4,,F,6.10,"Censito, nessun intervallo video usato"
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/tactip_3.mp4,,F,6.10,Aperto nella prova · solo 17 cerchi rilevati
+Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/data/video_prova.mp4,,F,6.10,"Rielaborato con script separato, senza ROS 2 · § 6"
 Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/pixi.lock,,F,6.10,Materiale di supporto censito
 Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/pixi.toml,,F,6.10,Materiale di supporto censito
 Appunti_Utili/07a_Sensori_Tattili/ros2_ws_esercitazione/src/tactip_processing/launch/live_tactip.launch.py,,F,6.10,Materiale di supporto censito
@@ -114,8 +114,8 @@ Appunti_Approfondimento/05a_Enabling_Intrinsic_Tactile_Sensing_with_Soft_Optical
 Appunti_Approfondimento/07a_transient_ionogels.pdf,16,F,6.9,Consultata p. 1 · composizione
 Appunti_Approfondimento/08a_Refs.docx,,G,7.9,"Elenco di riferimenti consultato, libro non esaminato"
 Appunti_Approfondimento/09a_Time-domain_passivity_control_of_haptic_interfaces.pdf,10,H,8.1–8.3,Censimento bibliografico · lettura facoltativa
-Appunti_Approfondimento/09b_Stable_teleoperation_with_time-domain_passivity_control.pdf,9,H,8.2–8.4,Censimento bibliografico · lettura facoltativa
-Appunti_Approfondimento/09c_Bilateral_Telemanipulation_With_Time_Delays_A_Two-Layer_Approach_Combining_Passivity_and_Transparency.pdf,16,H,8.4,Passaggio evidenziato a p. 3 (743)
+Appunti_Approfondimento/09b_Stable_teleoperation_with_time-domain_passivity_control.pdf,9,H,8.2–8.4,Consultato in parte · casi a due porte (§ V e § IV)
+Appunti_Approfondimento/09c_Bilateral_Telemanipulation_With_Time_Delays_A_Two-Layer_Approach_Combining_Passivity_and_Transparency.pdf,16,H,8.4,"Consultato in parte · equazioni dei serbatoi, pp. 743–746"
 Appunti_Approfondimento/09d_Notes.docx,,H,8.4,Nota letta prima di 09c
 Appunti_Approfondimento/09e_Enhancing_the_Performance_of_Passive_Teleoperation_Systems_via_Cutaneous_Feedback.pdf,13,H,8.6,Censimento bibliografico · lettura facoltativa
 Appunti_Approfondimento/README.md,,guida,1.1,Guida letta per orientamento

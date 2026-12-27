@@ -1,8 +1,89 @@
 # Verifica progressiva
 
-PDF di 162 pagine. A 4–24, B 25–69, C 70–100, D 101–122, E 123–130, F 131–136, G 137–142, H 143–150. Glossario e laboratori 151–153, formule 154–158, figure 159–162. Verificati 1980 collegamenti con pagina interna valida, 273 gruppi numerati e 121 figure (119 immagini e due ricostruzioni native Typst). Nessun avviso di compilazione, PDF identico dopo estrazione separata dello ZIP.
+PDF di 230 pagine, A4. Inizio dei capitoli: A p. 5, B 26, C 71, D 102, E 132, F 160, G 178, H 193; glossario 216, indice delle formule 219. 352 equazioni numerate e 200 figure. Compilazione con il modulo Python typst 0.15.2.
 
-Lettura individuale di 01 e 02-01, 77 pagine. In A ci sono 19 figure, tre tabelle numerate, 14 gruppi di equazioni e sette domande svolte. 65 pagine didattiche verificate, nove organizzative e tre integrate con conteggi da chiarire. Con 02-02, 02-03 e 02-04 pp. 167–225 oltre a 03 completo e 03b pp. 226–279 si raggiungono 318 letture, 288 verifiche didattiche, 24 pagine organizzative e sei da chiarire. Restano 615 pagine senza nuova lettura individuale. Il secondo confronto globale è pendente. Nessuna nuova prova di laboratorio. Controllo grafico del capitolo e degli indici finali. Corretti ritaglio di 01 p. 10, pedice della pressione, decimali nelle frazioni e impaginazione del passaggio alle caratteristiche dinamiche.
+## Controlli del ciclo D–H
+
+Le verifiche numeriche riguardano gli esempi indicati, non tutte le formule dei capitoli.
+
+- D. Soluzione chiusa sull'ellissoide su 9661 casi casuali, errore massimo 2,3 × 10⁻⁶. Prove ITS in copia isolata: 17 superate e 4 fallite (`test_fingertip_pose`).
+- E. Laboratorio del 10 novembre su dati sintetici: `compute_divergence` restituisce 4 invece di 2; `draw_sparse_divergence` usa u+v. Interfaccia grafica non eseguita.
+- F. Ricalcolati legge di potenza, Pt100 (R(500)=281 Ω), ponte (178 contro 199 mV), termistore, KDE, confusione 106/120 e RMSE. Laboratorio del 23 novembre rielaborato con script separato, senza ROS 2, su `video_prova.mp4`: 127 marcatori, passo 20 px, V ai fotogrammi 11/21/31/41 pari a 0,89/6,4/13,7/21,4. La taratura quadratica predefinita dà 3,0/169/767/1882 mm, valori impossibili; la legge di potenza 0,81/2,8/4,4/5,8 mm. In `tactip_3.mp4` si rilevano solo 17 cerchi. Lo script non è incluso nel repository.
+- G. Nyquist (K<6, margine di guadagno 15,56 dB, margine di fase 90°, ritardo massimo 1,57 s), esempio di contatto, Llewellyn, conversione H↔h. Il canale ritardato ideale non è passivo (approfondimento).
+- H. Tabella a una porta di cinque campioni, ritardo del canale (−8 mJ), parete virtuale (0,5 mJ). Codice TDPC del capitolo eseguito sui quattro stati a due porte, coerente con la tabella. SUS ricalcolato dalle medie: 85,0; media pesata 85,2. Laboratorio del 14 dicembre non eseguito su hardware: nel repository mancano codice e dati.
+
+Controllo visivo delle pagine di D e H sul PDF finale o sulla versione precedente alle sole correzioni di ritaglio. Per E–G il controllo visivo è avvenuto durante la stesura.
+
+## Incongruenze delle fonti e dubbi aperti
+
+Nessuna è stata corretta in silenzio. Sono dubbi da confermare con il docente, salvo dove il testo dimostra il risultato.
+
+| File, pagine originali | Punto dubbio |
+|---|---|
+| 02-01, 20 | Totale diverso dalla somma a p. 33 |
+| 02-01, 27 | Confronto con p. 33 aperto |
+| 02-01, 33 | Unità di conteggio e aree non specificate |
+| 02-01, 34 | Confrontare con p. 62 a parità di stimolo |
+| 02-01, 41 | Differenze degli estremi in linea |
+| 02-01, 58 | SSIM o trasformazione non precisata |
+| 02-01, 62 | Range diversi da p. 34, criteri non uniformati |
+| 02-02, 69 | La forma lineare della slide trascura il quadrato |
+| 02-02, 92 | La slide non definisce la base percentuale |
+| 02-03, 125 | Titolo errato, non invertente |
+| 02-03, 126, 127 | Titolo errato |
+| 02-03, 128 | Titolo errato confermato dal guadagno |
+| 02-03, 131 | Riga 7, due coefficienti 14,60 contro 14,591794 |
+| 02-03, 132 | Croci senza legenda, valori ricavati dagli angoli |
+| 02-03, 134 | Corretta la lettura del segno in bozza |
+| 02-03, 143 | Titolo REF 550 diverso dallo schema |
+| 02-03, 149 | Traccia VBR− verso IN+ e ramo aperto, collegamento reale non desumibile |
+| 02-03, 151 | Il simbolo R cambia significato |
+| 02-03, 157 | Retroazioni disegnate incomplete, alimentazioni e riferimenti fisici non specificati |
+| 02-03, 165 | I 20 bit in condizioni favorevoli non sono garantiti a 2 kS/s |
+| 02-04, 188 | Kp>1 non vale in generale se definito come rapporto effettivo |
+| 02-04, 214 | i=3,5 sulla slide, non chiarito se includa la posizione intermedia nel caso a tre griglie |
+| 03, 10 | L'intersezione nulla da sola è insufficiente |
+| 03b, 278 | Verso risolto con i prodotti scalari dell'appendice 2 |
+| 03b, 327, 328, 329 | Cinque equazioni per sette incognite |
+| 04-02, 90 | Divergenza scritta come ∇·n invece di ∇·Φ |
+| 04-02, 91 | Ordine delle curve CASR opposto alla disuguaglianza; etichetta S2 ripetuta |
+| 04-02, 96 | Legenda con S5 da verificare |
+| 04-02, 103 | Due elenchi di requisiti identici |
+| 04-02, 122, 123 | Didascalie dei colori dei guanti scambiate |
+| 04-03, 187 | “Tre volte per 20 oggetti” non spiega le 111 prese |
+| 05, 27 | Segno di D−D0 diverso da p. 12 |
+| 05, 30 | Cinque posizioni A–E contro “tre” dichiarate; corsa del grafico diversa da 4 mm |
+| 05, 31 | Curva di taratura diversa dal codice 07a |
+| 06, 25 | Intervallo esteso del tipo B incoerente |
+| 06, 37 | Parentesi del partitore di Wheatstone da verificare |
+| 06, 39 | Cambio di polarità del ponte |
+| 06, 41 | ΔR(500) letto ≈200 Ω contro ≈181 Ω calcolati |
+| 08, 11 | Impedenza scritta Z=F/X, altrove F/V |
+| 08, 46 | Valori di K in legenda sono numeratori |
+| 08, 65 | “Scala di forza equivalente” ambigua |
+| 08, 68 | Testo sulle due forze uguali da chiarire |
+| 08, 88 | Ordine del prodotto matriciale diverso dalla derivazione |
+| 08, 109 | “Robustly stable” più forte di quanto provato |
+| 09, 3 | Verso della potenza in figura incoerente con la disuguaglianza |
+| 09, 42 | Tabella usa W(n−1); caso S=0 non coperto |
+| 09, 59 | Frase troncata |
+| 09, 63 | Percentuali di prevalenza non verificate |
+| 09, 82 | Segno e riferimento del vincolo virtuale diversi da p. 86 |
+| 09, 84 | Accuratezza 0,963 dalla matrice contro 0,954 dichiarata |
+| 09, 86 | ε non definito; v=0 e d=c non specificati |
+| 09, 95 | Unità di σ e P non dichiarate |
+| 09, 96 | “−3 dB a 3 Hz” incompatibile col grafico |
+| 09, 100 | Estremi delle soglie non assegnati |
+| 09, 102 | Test statistico non dichiarato |
+| 09, 106 | Quantizzazione descritta come ritardo di integrazione |
+
+Altri punti senza pagina univoca: in 05 il testo parla di media e deviazione standard ma i grafici sono boxplot; «Lukas-Kanade»; in 06 «Pt90Rh13» (attesa Pt87Rh13), tipo B Pt80Rh20 contro Pt70Rh30 standard; in 07 isteresi dello ionogel «<2 °C» contro circa 1 °C letto. In 04-01 i codici di laboratorio mostrano il fattore 2 sulla divergenza.
+
+---
+
+# Verifiche del ciclo precedente (A–C e § 4.1–4.3)
+
+Quanto segue è conservato dal ciclo precedente. I numeri di pagina del PDF, i conteggi parziali e i punti di ripresa citati si riferiscono alla versione di allora.
 
 ## Riscontri di A
 
